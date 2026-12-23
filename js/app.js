@@ -2,10 +2,10 @@ import './armazem.js';
 import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarSimulado, registrarPapo, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSimulado, registrarPapo, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
-import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
+import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
 import { noAppAndroid } from './android.js';
 import { SONS, CLIPS, serieFala, resumoFala } from './pronuncia.js';
 import { ROTULO_NIVEL, REDUCOES, FRASAIS, resumoSemana, sugestaoSemana } from './fluencia.js';
@@ -21,16 +21,16 @@ import { textoDaSurpresa, textoDoRecorde } from './facil.js';
 import { somarSemana, textoMinutos, textoGrupo, lembreteMinutos, balancoDaSemana, textoDeHoje, textoDaSequencia, textoDaComparacao, textoDoAcerto, textoDoPico, textoDoApoio, textoDaNota, textoDosDias, textoDoRitmo, textoDaLacuna, textoDaMeta, textoDaDuracao, textoDaUltima, textoDaPrimeira, textoDoHiato, textoDoCostume, textoDaMarca, textoDoAuge, textoDoSete, textoDaSoma, textoDoPorDia, textoDaParte, textoDoFora, textoDoTotal, textoDoLote, textoDoSaldo, textoDoPasso, textoDoMaior, textoDoMenor, textoDaDiferenca, textoDoMeio, textoDaVariedade, textoDaModa, textoDaRepeticao, textoDaExtensao, textoDoVao, textoDaProporcao, textoDaCobertura, textoDoIntervalo, textoDaCadencia, textoDaDensidade, textoDoPeso, textoDaSobra, textoDoResto, textoDoGrao, textoDoCurto, textoDoLongo, textoDoSalto, textoDaMediana, textoDoMosaico, textoDoTurno, textoDaVirada, textoDaFaixa, textoDaAbertura, textoDaEstacao, textoDoFecho, textoDaAusencia, textoDaPratica, textoDoReforco, textoDoRecado, textoDaVez, textoDoRetorno, textoDaFicha, textoDoBaralho, textoDaSombraDia, textoDaPergunta, textoDaEscuta, textoDoSom, textoDoVerbo, textoDoNumero, textoDaReducao, textoDaExpressao, textoDoIdioma, METAS_MINUTOS } from './semana.js';
 import { filaEspacada, diasAoAcertar, textoVolta, resumoDaFila } from './espaco.js';
 import { CATEGORIAS as GRUPOS_HUB, TREINOS, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, textoDaEstreia, textoDoGrupo, textoDaEstrela, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
-import { CATEGORIAS, FRASES, frasesDaCategoria, itemDaFrase, avaliarFrase, escolherSombra, montarDesafioFala, falaConta, xpDaFala, ordenarSombra, textoDaSombra } from './frases.js';
+import { FRASES } from './frases.js';
 import { dicaDoDia, dicaContextual, rotuloChave, textoDoPadrao, ROTULOS } from './dicas.js';
-import { h, aleatorio, amostra, embaralhar } from './util.js';
+import { h, aleatorio, amostra } from './util.js';
 import { trilhasVocab, progressoTrilha, palavrasVocabAprendidas, temLicaoVocab } from './vocabulario.js';
 import { nuvemConfigurada, sessaoAtual, entrar, criarConta, sair, baixarProgresso, aoMudarAuth, googleAtivo, entrarComGoogle, vincularGoogle, desvincularGoogle, provedoresDaConta, traduzirErro, apagarConta, SENHA_MINIMA } from './nuvem.js';
 import { logSalvo, limparLog, modoDebug, contextoDoLog } from './erros.js';
 import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
 import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
-import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, CHAVE_DESAFIO, timerDeTela, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirIntervaloFala, definirSemRede } from './nucleo.js';
+import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, CHAVE_DESAFIO, timerDeTela, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirSemRede } from './nucleo.js';
 import { reconhecerFala, chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, fecharNota, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, pintarCenaLista } from './motor-cenas.js';
 import { telaSondas, pintarSonda, telaSementes, pintarSemente, telaRegistros, pintarRegistro, telaRastros, pintarRastro, telaParadas, pintarParada, telaPods, pintarPod, telaLints, pintarLint, telaOrigens, pintarOrigem, telaLinks, pintarLink, telaCpus, pintarCpu, telaCopias, pintarCopia, telaEstouros, pintarEstouro, sondaSessao, sementeSessao, registroSessao, rastroSessao, paradaSessao, podSessao, lintSessao, origemSessao, linkSessao, cpuSessao, copiaSessao, estouroSessao } from './cenas-operacao.js';
@@ -59,6 +59,7 @@ import { opiniaoSessao, descreverSessao, rapidoSessao, telaOpinioes, pintarOpini
 import { remotoSessao, contoSessao, numeroSessao, claroSessao, enfaseSessao, telaRemoto, pintarRemoto, telaContos, pintarConto, telaNumeros, abrirNumero, pintarNumero, telaClaros, pintarClaro, telaEnfases, pintarEnfase } from './treinos-escuta.js';
 import { tecnicoSessao, idiomaSessao, diaSessao, deslizeSessao, espacoSessao, telaTecnicos, pintarTecnico, telaIdiomas, abrirIdioma, pintarIdioma, cartaoPerguntaDia, telaPerguntaDia, pintarPerguntaDia, cartaoDeslizes, telaDeslizes, pintarDeslize, telaEspacos, pintarEspaco } from './treinos-tecnico.js';
 import { misturaSessao, sotaqueSessao, desafioSessao, passeioSessao, telaPasseio, pintarPasseio, telaSotaques, pintarSotaque, telaDesafio, pintarDesafio, telaMisturas, pintarMistura } from './treinos-passeio.js';
+import { sombraSessao, abrirSombra, pintarSombra, categoriaAtual, pratica, falaSessao, telaFrases, telaCategoria, abrirPratica, pintarPratica, abrirFala, pintarFala, definirSombraSessao } from './telas-frases.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -1350,7 +1351,7 @@ function dicaDoExercicio(ex) {
   return 'Escolha uma opção';
 }
 
-function telaExercicio() {
+export function telaExercicio() {
   limparTela();
   window.scrollTo(0, 0);
   definirTelaAtiva('licao');
@@ -3835,7 +3836,6 @@ function avisarMetricas() {
 }
 
 let dialogo = null;
-let sombraSessao = null;
 
 function botaoConversa() {
   const feitas = CENARIOS.filter(c => (estado.conversas?.[c.id]?.vezes ?? 0) > 0).length;
@@ -4260,143 +4260,6 @@ function pintarRamo() {
   focarTela();
 }
 
-function abrirSombra(origem) {
-  const base = origem === 'baralho'
-    ? escolherSombra({ soBaralho: true, vencidas: frasesVencidas(), qtd: 8 })
-    : escolherSombra({ aprendidas: itensAprendidos(), vencidas: frasesVencidas(), qtd: 8 });
-  const frases = ordenarSombra(base, diaLocalAgora());
-  sombraSessao = { frases, i: 0, notas: [], erros: [], feedback: null, revelado: false, concluido: false, fim: null, origem: origem || '' };
-  pintarSombra();
-}
-
-function pintarSombra() {
-  if (!sombraSessao) return telaConversa();
-  if (sombraSessao.concluido) return pintarFim(sombraSessao.fim);
-  calar();
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('sombra');
-  registrarRota('sombra');
-  const frase = sombraSessao.frases[sombraSessao.i];
-  if (!frase) {
-    app.innerHTML = '';
-    app.append(
-      topoVoltar('🗣️ Sombra', () => voltarTela()),
-      h('p', { class: 'ia-aviso', role: 'status' }, 'Ainda não há frase para ouvir neste aparelho.')
-    );
-    focarTela();
-    return;
-  }
-  const campo = campoResposta('Repita em inglês...');
-  const ouvir = () => falar(frase.en);
-  app.innerHTML = '';
-  const miolo = [
-    topoVoltar('🗣️ Sombra', () => voltarTela()),
-    h('div', { class: 'revisao-sub' }, `Frase ${sombraSessao.i + 1} de ${sombraSessao.frases.length}`),
-    h('button', {
-      class: 'btn btn-branco',
-      type: 'button',
-      'aria-label': 'Ouvir a frase na voz do aparelho',
-      onclick: ouvir
-    }, 'OUVIR')
-  ];
-  if (sombraSessao.feedback) {
-    const aval = sombraSessao.feedback;
-    miolo.push(h('div', { class: 'card', role: 'status', 'data-foco': '1' },
-      h('div', { class: 'nota-grande' }, String(aval.nota)),
-      h('p', {}, textoDaSombra(aval)),
-      h('p', { class: 'sombra-frase', lang: 'en' }, aval.partes.map(p => h('span', { class: p.ok ? 'sombra-ok' : 'sombra-falta' }, p.t + ' ')))
-    ));
-    if (aval.sobras?.length) miolo.push(h('p', { class: 'ia-aviso' }, 'Sobrou: ' + aval.sobras.join(', ')));
-    if (frase.pt) miolo.push(h('p', { class: 'fala-pt' }, frase.pt));
-    miolo.push(h('button', {
-      class: 'btn btn-verde',
-      type: 'button',
-      onclick() {
-        if (sombraSessao.i + 1 >= sombraSessao.frases.length) concluirSombra();
-        else {
-          sombraSessao.i++;
-          sombraSessao.feedback = null;
-          sombraSessao.revelado = false;
-          pintarSombra();
-        }
-      }
-    }, sombraSessao.i + 1 >= sombraSessao.frases.length ? 'CONCLUIR' : 'PRÓXIMA'));
-  } else {
-    if (sombraSessao.revelado) {
-      miolo.push(h('p', { class: 'sombra-frase', lang: 'en' }, frase.en));
-    } else {
-      miolo.push(h('p', { class: 'ia-aviso' }, 'Ouça e repita. Se o aparelho não falar, mostre a frase.'));
-      miolo.push(h('button', {
-        class: 'btn btn-branco',
-        type: 'button',
-        onclick() {
-          sombraSessao.revelado = true;
-          pintarSombra();
-        }
-      }, 'MOSTRAR A FRASE'));
-    }
-    miolo.push(campo.status, campo.mic, campo.entrada);
-    const verificar = h('button', { class: 'btn btn-verde', type: 'button', disabled: true }, 'COMPARAR');
-    campo.entrada.addEventListener('input', () => {
-      verificar.disabled = !campo.entrada.value.trim();
-    });
-    const enviar = () => {
-      if (!campo.entrada.value.trim() || sombraSessao.feedback) return;
-      const aval = pontuarSombra(frase.en, campo.entrada.value);
-      sombraSessao.notas.push(aval.nota);
-      sombraSessao.feedback = aval;
-      if (aval.nota >= 80) sons.acerto();
-      else {
-        sons.erro();
-        sombraSessao.erros.push({ en: frase.en, pt: frase.pt || '' });
-      }
-      pintarSombra();
-    };
-    campo.entrada.addEventListener('keydown', e => {
-      if (e.key === 'Enter') enviar();
-    });
-    verificar.addEventListener('click', enviar);
-    miolo.push(verificar);
-    timerDeTela(ouvir, 280);
-  }
-  app.append(h('div', {}, miolo));
-  focarTela();
-  if (!sombraSessao.feedback) campo.entrada.focus();
-}
-
-function concluirSombra() {
-  if (!sombraSessao || sombraSessao.concluido) return pintarFim(sombraSessao?.fim);
-  const notas = sombraSessao.notas;
-  const nota = notas.length ? Math.round(notas.reduce((s, n) => s + n, 0) / notas.length) : 0;
-  const acertos = notas.filter(n => n >= 80).length;
-  if (sombraSessao.origem === 'baralho') {
-    sombraSessao.frases.forEach((f, i) => {
-      if (FRASES.some(p => p.en === f.en)) agendarFrase(f.en, (notas[i] ?? 0) >= 80);
-    });
-  }
-  const xp = 5 + notas.reduce((s, n) => s + Math.round(n / 10), 0);
-  const evento = registrarSombra({
-    xp,
-    acertos,
-    respostas: notas.length,
-    nota,
-    perfeita: acertos === notas.length && notas.length > 0,
-    comboMax: 0,
-    errosFala: sombraSessao.erros || []
-  });
-  sombraSessao.concluido = true;
-  sombraSessao.fim = {
-    titulo: 'Sombra concluída!',
-    sub: 'Nota média da rodada',
-    nota,
-    xp: xp + evento.bonusMissoes,
-    evento,
-    painel: true
-  };
-  pintarFim(sombraSessao.fim);
-}
-
 function telaParceiro() {
   if (noAppAndroid) return telaConversa();
   calar();
@@ -4505,10 +4368,6 @@ function telaParceiro() {
   focarTela();
 }
 
-let categoriaAtual = null;
-let pratica = null;
-let falaSessao = null;
-
 function cartaoFala() {
   const feito = estado.falaDia === diaLocalAgora();
   return h('button', { class: 'card revisao fala-atalho', type: 'button', onclick: abrirFala },
@@ -4521,393 +4380,6 @@ function cartaoFala() {
     ),
     h('span', { class: 'revisao-seta' }, feito ? '✓' : '🗣️')
   );
-}
-
-function rotuloAgenda(en) {
-  const agenda = estado.itens[en];
-  if (!agenda) return 'Nova';
-  if (typeof agenda.proxima === 'string' && agenda.proxima <= diaLocalAgora()) return 'Vence hoje';
-  const dias = INTERVALOS[Math.max(0, Math.min(agenda.caixa ?? 0, INTERVALOS.length - 1))] ?? 1;
-  return `Caixa de ${dias} dia${dias > 1 ? 's' : ''}`;
-}
-
-function telaFrases() {
-  calar();
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('frases');
-  registrarRota('frases');
-  const novas = FRASES.filter(f => !estado.itens[f.en]).length;
-  const vencidas = frasesVencidas().length;
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('💬 Frases', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Frases curtas para não travar. Pratique uma e ela entra na caixa de 1 dia. Quando vencer, a Revisão Turbo cobra de novo. A sombra também usa este baralho.'),
-    h('div', { class: 'fila-botoes' },
-      novas
-        ? h('button', { class: 'btn btn-verde', type: 'button', onclick: estudarNovas }, 'ESTUDAR NOVAS')
-        : '',
-      vencidas
-        ? h('button', { class: 'btn btn-verde', type: 'button', onclick: iniciarRevisaoFrases }, `REVISAR ${vencidas}`)
-        : '',
-      h('button', { class: 'btn btn-branco', type: 'button', onclick: () => abrirSombra('baralho') }, 'SOMBREAR')
-    ),
-    h('div', { class: 'rotulo', role: 'heading', 'aria-level': '2' }, 'BARALHO'),
-    ...CATEGORIAS.map(c => {
-      const lista = frasesDaCategoria(c.id);
-      const naAgenda = lista.filter(f => estado.itens[f.en]).length;
-      return h('button', { class: 'card revisao', type: 'button', onclick: () => telaCategoria(c.id) },
-        h('span', { class: 'revisao-emoji' }, c.emoji),
-        h('div', { class: 'revisao-textos' },
-          h('div', { class: 'revisao-titulo' }, c.titulo),
-          h('div', { class: 'revisao-sub' }, naAgenda
-            ? `${naAgenda} de ${lista.length} na revisão. Ex.: ${c.exemplo}`
-            : c.exemplo)
-        ),
-        h('span', { class: 'revisao-seta' }, '›')
-      );
-    })
-  );
-  focarTela();
-}
-
-function telaCategoria(id) {
-  const cat = CATEGORIAS.find(c => c.id === id);
-  if (!cat) return telaFrases();
-  categoriaAtual = id;
-  calar();
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('categoria');
-  registrarRota('categoria');
-  app.innerHTML = '';
-  app.append(
-    topoVoltar(cat.emoji + ' ' + cat.titulo, () => voltarTela(telaFrases)),
-    ...frasesDaCategoria(id).map(f => h('div', { class: 'card' },
-      h('div', { class: 'nivel-titulo', lang: 'en' }, f.en),
-      h('div', { class: 'fala-pt' }, f.pt),
-      h('p', { class: 'ia-aviso' }, f.uso),
-      h('span', { class: 'pilula' }, rotuloAgenda(f.en)),
-      h('div', { class: 'fila-botoes' },
-        h('button', { class: 'btn btn-branco', type: 'button', onclick: () => falar(f.en) }, 'OUVIR'),
-        h('button', { class: 'btn btn-verde', type: 'button', onclick: () => abrirPratica([f], 'categoria') }, 'PRATICAR')
-      )
-    ))
-  );
-  focarTela();
-}
-
-function estudarNovas() {
-  const novas = embaralhar(FRASES.filter(f => !estado.itens[f.en])).slice(0, 5);
-  if (!novas.length) return telaFrases();
-  abrirPratica(novas, 'frases');
-}
-
-function iniciarRevisaoFrases() {
-  const itens = frasesVencidas().slice(0, 8);
-  if (!itens.length) return telaFrases();
-  const pool = FRASES.map(itemDaFrase);
-  const fila = gerarExercicios(itens, pool, Math.min(8, Math.max(4, itens.length * 2)));
-  definirSessao({
-    tipo: 'revisao', pool, fila, itens,
-    idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  });
-  telaExercicio();
-}
-
-function abrirPratica(fila, voltar) {
-  pratica = { fila, i: 0, feedback: null, concluido: false, voltar: voltar || 'frases' };
-  pintarPratica();
-}
-
-function pintarPratica() {
-  if (!pratica) return telaFrases();
-  calar();
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('pratica');
-  registrarRota('pratica');
-  const voltar = () => voltarTela(pratica?.voltar === 'categoria' && categoriaAtual
-    ? () => telaCategoria(categoriaAtual)
-    : telaFrases);
-  app.innerHTML = '';
-  if (pratica.concluido) {
-    app.append(
-      topoVoltar('💬 Frases', voltar),
-      h('div', { class: 'card' },
-        h('div', { class: 'nivel-titulo' }, 'Na agenda'),
-        h('p', {}, 'A frase entra na revisão. Acertar sobe a caixa. Errar traz ela de volta amanhã. A Revisão Turbo e a sombra passam a incluir essas frases.')
-      ),
-      h('button', { class: 'btn btn-verde', type: 'button', onclick: voltar }, 'VOLTAR AO BARALHO')
-    );
-    focarTela();
-    return;
-  }
-  const frase = pratica.fila[pratica.i];
-  const miolo = [
-    topoVoltar('💬 ' + (frase.cat ? (CATEGORIAS.find(c => c.id === frase.cat)?.titulo || 'Frase') : 'Frase'), voltar),
-    h('div', { class: 'revisao-sub' }, `Frase ${pratica.i + 1} de ${pratica.fila.length}`)
-  ];
-  if (pratica.feedback) {
-    const aval = pratica.feedback;
-    miolo.push(h('div', { class: 'nota-grande' }, String(aval.nota)));
-    if (aval.partes?.length) {
-      miolo.push(h('p', { class: 'sombra-frase', lang: 'en' }, aval.partes.map(p =>
-        h('span', { class: p.ok ? 'sombra-ok' : 'sombra-falta' }, p.t + ' ')
-      )));
-    }
-    if (!aval.ok) miolo.push(h('p', {}, 'Melhor jeito: ', h('strong', { lang: 'en' }, aval.melhor)));
-    miolo.push(h('p', { class: 'ia-aviso' }, frase.uso));
-    const agenda = estado.itens[frase.en];
-    const dias = INTERVALOS[Math.max(0, Math.min(agenda?.caixa ?? 0, INTERVALOS.length - 1))] ?? 1;
-    miolo.push(h('p', {}, `Caixa de ${dias} dia${dias > 1 ? 's' : ''}.`));
-    miolo.push(h('button', { class: 'btn btn-branco', type: 'button', onclick: () => falar(frase.en) }, 'OUVIR'));
-    miolo.push(h('button', {
-      class: 'btn btn-verde',
-      type: 'button',
-      onclick() {
-        if (pratica.i + 1 >= pratica.fila.length) {
-          pratica.concluido = true;
-          pintarPratica();
-        } else {
-          pratica.i++;
-          pratica.feedback = null;
-          pintarPratica();
-        }
-      }
-    }, pratica.i + 1 >= pratica.fila.length ? 'CONCLUIR' : 'PRÓXIMA'));
-  } else {
-    miolo.push(h('p', { class: 'ia-aviso' }, 'Como se diz, em inglês:'));
-    miolo.push(h('p', { class: 'sombra-frase' }, frase.pt));
-    const campo = campoResposta('Escreva em inglês...');
-    miolo.push(campo.status, campo.mic, campo.entrada);
-    const verificar = h('button', { class: 'btn btn-verde', type: 'button', disabled: true }, 'VERIFICAR');
-    campo.entrada.addEventListener('input', () => {
-      verificar.disabled = !campo.entrada.value.trim();
-    });
-    const enviar = () => {
-      if (!campo.entrada.value.trim() || pratica.feedback) return;
-      const aval = avaliarFrase(frase, campo.entrada.value);
-      agendarFrase(frase.en, aval.ok);
-      pratica.feedback = aval;
-      if (aval.ok) sons.acerto();
-      else sons.erro();
-      pintarPratica();
-    };
-    campo.entrada.addEventListener('keydown', e => {
-      if (e.key === 'Enter') enviar();
-    });
-    verificar.addEventListener('click', enviar);
-    miolo.push(verificar);
-    app.append(h('div', {}, miolo));
-    focarTela();
-    campo.entrada.focus();
-    return;
-  }
-  app.append(h('div', {}, miolo));
-  focarTela();
-}
-
-function abrirFala() {
-  const plano = montarDesafioFala(diaLocalAgora());
-  falaSessao = {
-    passos: plano.passos,
-    duracaoMs: plano.duracaoMs,
-    inicio: Date.now(),
-    i: 0,
-    respostas: [],
-    erros: [],
-    feedback: null,
-    revelado: false,
-    concluido: false,
-    fim: null
-  };
-  pintarFala();
-}
-
-function ligarRelogio(el) {
-  const tick = () => {
-    if (!falaSessao || falaSessao.concluido) return;
-    const resta = falaSessao.duracaoMs - (Date.now() - falaSessao.inicio);
-    const segundos = Math.max(0, Math.ceil(resta / 1000));
-    el.textContent = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, '0')}`;
-    if (resta <= 0) finalizarFala(true);
-  };
-  tick();
-  definirIntervaloFala(setInterval(tick, 250));
-}
-
-function seguirFala() {
-  if (!falaSessao || falaSessao.concluido) return;
-  if (falaSessao.i + 1 >= falaSessao.passos.length) finalizarFala(false);
-  else {
-    falaSessao.i++;
-    falaSessao.feedback = null;
-    falaSessao.revelado = false;
-    pintarFala();
-  }
-}
-
-function anotarFala(ok, nota, aval) {
-  if (!falaSessao || falaSessao.feedback || falaSessao.concluido) return;
-  const passo = falaSessao.passos[falaSessao.i];
-  falaSessao.respostas.push({ tipo: passo.tipo, ok, nota, en: passo.en || '' });
-  if (!ok) {
-    const en = aval?.melhor || passo.en || '';
-    const pt = passo.voce?.pt || passo.pt || '';
-    if (en) falaSessao.erros.push({ en, pt });
-  }
-  falaSessao.feedback = aval;
-  if (ok) sons.acerto();
-  else sons.erro();
-  pintarFala();
-}
-
-function finalizarFala(estourou) {
-  if (!falaSessao || falaSessao.concluido) return;
-  falaSessao.concluido = true;
-  const respostas = falaSessao.respostas;
-  const conta = falaConta(respostas, falaSessao.passos.length, estourou);
-  const acertos = respostas.filter(r => r.ok).length;
-  const nota = respostas.length ? Math.round(acertos / respostas.length * 100) : 0;
-  let evento = null;
-  let xp = 0;
-  if (conta) {
-    xp = xpDaFala(respostas, true);
-    evento = registrarFala({
-      completo: true,
-      xp,
-      acertos,
-      respostas: respostas.length,
-      nota,
-      perfeita: false,
-      comboMax: 0,
-      errosFala: falaSessao.erros || [],
-      agendamentos: respostas
-        .filter(r => r.en && (r.tipo === 'frase' || r.tipo === 'sombra') && FRASES.some(f => f.en === r.en))
-        .map(r => ({ en: r.en, acertou: !!r.ok }))
-    });
-    xp += evento?.bonusMissoes ?? 0;
-  }
-  falaSessao.fim = {
-    titulo: conta ? 'Desafio concluído!' : 'Tempo esgotado',
-    sub: conta
-      ? 'Diálogo, sombra e frases no mesmo treino.'
-      : 'O mix ficou incompleto, então a sequência de hoje não mudou.',
-    nota,
-    xp,
-    evento,
-    destino: telaInicial,
-    painel: true
-  };
-  pintarFim(falaSessao.fim);
-}
-
-function pintarFala() {
-  if (!falaSessao || falaSessao.concluido) return falaSessao?.fim ? pintarFim(falaSessao.fim) : telaInicial();
-  calar();
-  limparTela();
-  app.innerHTML = '';
-  window.scrollTo(0, 0);
-  definirTelaAtiva('fala');
-  registrarRota('fala');
-  const passo = falaSessao.passos[falaSessao.i];
-  const rotulo = passo.tipo === 'dialogo' ? 'Diálogo' : passo.tipo === 'sombra' ? 'Sombra' : 'Frase';
-  const timer = h('span', { class: 'pilula fala-timer', role: 'timer', 'aria-label': 'Tempo restante' }, '5:00');
-  const miolo = [
-    topoVoltar('⏱️ 5 minutos', () => voltarTela(telaInicial)),
-    h('div', { class: 'fila-botoes' },
-      h('span', { class: 'revisao-sub' }, `${rotulo} · passo ${falaSessao.i + 1} de ${falaSessao.passos.length}`),
-      timer
-    )
-  ];
-  if (passo.tipo === 'dialogo') {
-    miolo.push(h('div', { class: 'revisao-sub' }, `${passo.emoji} ${passo.titulo} · ${passo.onde}`));
-    miolo.push(h('div', { class: 'fala fala-npc' },
-      h('div', { class: 'fala-en', lang: 'en' }, passo.npc.en),
-      h('div', { class: 'fala-pt' }, passo.npc.pt)
-    ));
-    miolo.push(h('button', { class: 'btn btn-branco', type: 'button', onclick: () => falar(passo.npc.en) }, 'OUVIR DE NOVO'));
-  }
-  if (falaSessao.feedback) {
-    if (passo.tipo === 'dialogo') miolo.push(cartaoTutor(falaSessao.feedback));
-    else {
-      const aval = falaSessao.feedback;
-      miolo.push(h('div', { class: 'nota-grande' }, String(aval.nota)));
-      if (aval.partes?.length) {
-        miolo.push(h('p', { class: 'sombra-frase', lang: 'en' }, aval.partes.map(p =>
-          h('span', { class: p.ok ? 'sombra-ok' : 'sombra-falta' }, p.t + ' ')
-        )));
-      }
-      if (aval.sobras?.length) miolo.push(h('p', { class: 'ia-aviso' }, 'Sobrou: ' + aval.sobras.join(', ')));
-      if (passo.pt) miolo.push(h('p', { class: 'fala-pt' }, passo.pt));
-      if (passo.tipo === 'frase' && !aval.ok) {
-        miolo.push(h('p', {}, 'Melhor jeito: ', h('strong', { lang: 'en' }, aval.melhor || passo.en)));
-      }
-    }
-    miolo.push(h('button', {
-      class: 'btn btn-verde',
-      type: 'button',
-      onclick: seguirFala
-    }, falaSessao.i + 1 >= falaSessao.passos.length ? 'CONCLUIR' : 'CONTINUAR'));
-    app.append(h('div', {}, miolo));
-    ligarRelogio(timer);
-    focarTela();
-    return;
-  }
-  if (passo.tipo === 'sombra') {
-    miolo.push(h('button', { class: 'btn btn-branco', type: 'button', onclick: () => falar(passo.en) }, 'OUVIR'));
-    if (falaSessao.revelado) miolo.push(h('p', { class: 'sombra-frase', lang: 'en' }, passo.en));
-    else {
-      miolo.push(h('p', { class: 'ia-aviso' }, 'Ouça e repita. Se o aparelho não falar, mostre a frase.'));
-      miolo.push(h('button', {
-        class: 'btn btn-branco',
-        type: 'button',
-        onclick() {
-          falaSessao.revelado = true;
-          pintarFala();
-        }
-      }, 'MOSTRAR A FRASE'));
-    }
-    timerDeTela(() => falar(passo.en), 280);
-  } else if (passo.tipo === 'frase') {
-    miolo.push(h('p', { class: 'ia-aviso' }, 'Como se diz, em inglês:'));
-    miolo.push(h('p', { class: 'sombra-frase' }, passo.pt));
-    if (passo.uso) miolo.push(h('p', { class: 'fala-pt' }, passo.uso));
-  } else {
-    miolo.push(h('p', { class: 'ia-aviso' }, passo.voce.pt));
-    timerDeTela(() => falar(passo.npc.en), 280);
-  }
-  const campo = campoResposta(passo.tipo === 'sombra' ? 'Repita em inglês...' : 'Escreva em inglês...');
-  miolo.push(campo.status, campo.mic, campo.entrada);
-  const verificar = h('button', { class: 'btn btn-verde', type: 'button', disabled: true }, passo.tipo === 'sombra' ? 'COMPARAR' : 'VERIFICAR');
-  campo.entrada.addEventListener('input', () => {
-    verificar.disabled = !campo.entrada.value.trim();
-  });
-  const enviar = () => {
-    const texto = campo.entrada.value.trim();
-    if (!texto || falaSessao.feedback) return;
-    if (passo.tipo === 'dialogo') {
-      const aval = avaliarResposta(passo.voce, texto);
-      anotarFala(aval.ok, aval.nota, aval);
-    } else if (passo.tipo === 'sombra') {
-      const aval = pontuarSombra(passo.en, texto);
-      anotarFala(aval.nota >= 80, aval.nota, aval);
-    } else {
-      const aval = avaliarFrase(passo, texto);
-      anotarFala(aval.ok, aval.nota, aval);
-    }
-  };
-  campo.entrada.addEventListener('keydown', e => {
-    if (e.key === 'Enter') enviar();
-  });
-  verificar.addEventListener('click', enviar);
-  miolo.push(verificar);
-  app.append(h('div', {}, miolo));
-  ligarRelogio(timer);
-  focarTela();
-  campo.entrada.focus();
 }
 
 let papoEsperando = null;
@@ -7045,7 +6517,7 @@ function cartaoSombra() {
     class: 'btn btn-branco',
     type: 'button',
     onclick() {
-      sombraSessao = {
+      definirSombraSessao({
         frases: [{ en: info.en, pt: info.pt }],
         i: 0,
         notas: [],
@@ -7055,7 +6527,7 @@ function cartaoSombra() {
         concluido: false,
         fim: null,
         origem: 'sombra'
-      };
+      });
       pintarSombra();
     }
   }, 'OUVIR') : '';
