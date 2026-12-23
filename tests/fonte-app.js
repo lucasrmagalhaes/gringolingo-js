@@ -7,7 +7,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 const PASTA = new URL('../js/', import.meta.url);
 const NOME_DE_MODULO = /^(app|nucleo|fala-comum|motor-cenas|mapa-treinos|(telas|treinos|cenas|hub)-[a-z-]+)\.js$/;
 const DECLARACAO = /^(?:export )?(?:async )?(?:function|let|const) (\w+)/;
-const SETTER = /^export function definir\w+\(valor\) \{\n {2}(?:return )?(\w+) = valor;\n\}$/;
+const IMPORT = /^import (?:[^;]* from )?'[^';]+';$/;
+const SETTER = /^export function definir(\w+)\(valor\) \{\n {2}(?:return )?(\w+) = valor;\n\}$/;
 const SOLTAS = new Map([
   ["document.addEventListener('pointerdown'", '@pointerdown'],
   ['iniciar();', '@iniciar']
@@ -28,8 +29,9 @@ export function separar(texto, nome) {
   let comentario = [];
   for (const linha of texto.split('\n')) {
     if (/^import /.test(linha)) {
-      if (atual || comentario.length) comentario = [];
-      atual = null;
+      if (!IMPORT.test(linha)) throw new Error(`${nome}: a linha do import tem mais que o import: ${linha}`);
+      if (pedacos.length) throw new Error(`${nome}: import depois de declaração: ${linha}`);
+      comentario = [];
       continue;
     }
     if (/^\/\//.test(linha)) {
@@ -50,11 +52,14 @@ export function separar(texto, nome) {
     comentario = [];
     pedacos.push(atual);
   }
+  if (comentario.length) throw new Error(`${nome}: comentário solto no fim do arquivo`);
   return pedacos.map(p => ({ chave: p.chave, texto: p.linhas.join('\n').trimEnd() }));
 }
 
+// definirNome só conta como setter se gravar em nome. Gravando em outra variável, é defeito.
 export function setterDe(pedaco) {
-  return pedaco.texto.match(SETTER)?.[1] ?? null;
+  const [, nome, alvo] = pedaco.texto.match(SETTER) ?? [];
+  return alvo && nome === alvo[0].toUpperCase() + alvo.slice(1) ? alvo : null;
 }
 
 export function remontar(modulos, ordem) {

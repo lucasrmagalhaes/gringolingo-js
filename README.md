@@ -656,8 +656,8 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 | `js/telas-painel.js` | Painel da fala, resumo da semana, plano e histórico. |
 | `js/mapa-treinos.js` | Liga cada treino do hub à tela que ele abre. |
 | `js/hub-treinos.js` | O hub: unidades, busca, favoritos, guia e a trilha de 30 dias. |
-| `js/hub-cartoes-semana.js` | Cartões do hub com a conta da semana, do balanço ao lote. |
-| `js/hub-cartoes-ritmo.js` | Cartões do hub com o ritmo da fala, do saldo ao fecho. |
+| `js/hub-cartoes-semana.js` | Cartões do hub com a conta da semana, do balanço ao total. |
+| `js/hub-cartoes-ritmo.js` | Cartões do hub com o ritmo da fala, do lote ao fecho. |
 | `js/hub-cartoes-memoria.js` | Cartões do hub que pedem uma prática, da ausência ao idioma. |
 | `js/treinos-fluencia.js` | Teste de nível, perguntas, fala rápida, phrasal verbs e fala livre. |
 | `js/treinos-tecnico.js` | Inglês de trabalho, idioms, pergunta do dia, deslizes e as mais erradas. |

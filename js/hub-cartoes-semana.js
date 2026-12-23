@@ -1,4 +1,4 @@
-// Cartões do hub com a conta da semana, do balanço ao lote.
+// Cartões do hub com a conta da semana, do balanço ao total.
 
 import { estado, deslizesVencidos, resumoPadroes } from './game.js';
 import { textoDaPalavra } from './caderno.js';

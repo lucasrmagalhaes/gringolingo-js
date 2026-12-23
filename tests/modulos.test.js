@@ -99,6 +99,14 @@ describe('auxiliar que remonta o código do app', () => {
     assert.throws(() => separar('alerta();\n', 'd.js'), /topo desconhecida/);
   });
 
+  test('acusa setter que grava na variável errada e código que sumiria do texto', () => {
+    const trocado = um.texto.replace('n = valor', 'm = valor').replace('let n = 0;', 'let n = 0;\n\nlet m = 0;');
+    assert.throws(() => remontar([{ nome: 'a.js', texto: trocado }], ['n', 'm', 'um']), /definirN não está em/);
+    assert.throws(() => separar("import { x } from './b.js'; alerta();\n", 'e.js'), /mais que o import/);
+    assert.throws(() => separar("let a = 1;\nimport './b.js';\n", 'f.js'), /import depois/);
+    assert.throws(() => separar('let a = 1;\n// fim\n', 'g.js'), /comentário solto/);
+  });
+
   test('marca ausente é erro, não trecho vazio', () => {
     assert.throws(() => posicao('abc', 'z'), /marca ausente/);
     assert.throws(() => fatia('abc', 'a', 'z'), /marca ausente/);
