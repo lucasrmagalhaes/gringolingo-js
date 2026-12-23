@@ -139,7 +139,7 @@ describe('webhook, fanout e ingest', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.21'/);
     assert.match(data, /versao: '3\.20'/);
-    assert.match(sw, /gringolingo-v160/);
+    assert.match(sw, /gringolingo-v161/);
     assert.match(sw, /\.\/js\/webhook\.js/);
     assert.match(turno, /webhook\.js/);
     for (const nome of ['pintarWebhook', 'pintarFanout', 'pintarIngest']) {

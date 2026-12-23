@@ -128,7 +128,7 @@ describe('resultado, desafio e lembrete', () => {
 
   test('toda tela de resultado se registra para a volta', () => {
     for (const nome of ['telaResultado', 'telaChefaoPerdido', 'telaFimRelampago', 'pintarFim']) {
-      assert.match(funcao(nome), new RegExp(`mostrarResultado = \\(\\) => ${nome}\\(`));
+      assert.match(funcao(nome), new RegExp(`definirMostrarResultado\\(\\(\\) => ${nome}\\(`));
     }
   });
 

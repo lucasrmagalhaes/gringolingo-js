@@ -2,10 +2,10 @@ import './armazem.js';
 import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarGestor, registrarFinal, registrarViagem, registrarMistura, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarSimulado, registrarModelo, registrarFuro, registrarRotina, registrarPapo, registrarFuturo, registrarCultura, registrarAumento, registrarRota as registrarFalaRota, registrarVivo, registrarProduto, registrarFecho, registrarEspaco, registrarMapa, registrarDuro, registrarProposta, registrarNarrar, registrarBanco, registrarRecusa, registrarSprint, registrarSeguro, registrarMeetup, registrarCompleta, registrarRodada, registrarMigra, registrarEstreia, registrarFoco, registrarPoker, registrarLeigo, registrarRecruta, registrarCulpa, registrarRaio, registrarOferta, registrarPedido, registrarCobertura, registrarLoom, registrarCaderno, registrarGrafico, registrarHandoff, registrarElevador, registrarJunta, registrarPista, registrarCalma, registrarFolga, registrarAberta, registrarRespeito, registrarDebito, registrarIndicacao, registrarUx, registrarForum, registrarVisto, registrarMes, registrarFacil, registrarEscolhaStack, registrarSabado, armarSurpresa, resumoSurpresa, registrarBrecha, registrarMuda, registrarGaucho, registrarRadar, registrarAplauso, registrarGripe, registrarPm, registrarLaudo, registrarRumo, registrarAcesso, registrarLicenca, registrarJargao, registrarBandeira, registrarGelo, registrarLimite, registrarCanario, registrarDespedida, registrarRepeticao, registrarCarga, registrarBoletim, registrarDono, registrarManual, registrarVerde, registrarCertificado, registrarRebase, registrarConsulta, registrarReplica, registrarEnsaio, registrarDisco, registrarPagina, registrarSquash, registrarCircuito, registrarJob, registrarColheita, registrarSessao, registrarTanque, registrarSonda, registrarSemente, registrarRegistro, registrarRastro, registrarParada, registrarPod, registrarLint, registrarOrigem, registrarLink, registrarCpu, registrarCopia, registrarEstouro, registrarImpasse, registrarDominio, registrarMorta, registrarPonteiro, registrarEleicao, registrarFreio, registrarPausa, registrarDeriva, registrarDescritor, registrarReserva, registrarVarredura, registrarPorta, registrarInodo, registrarSaida, registrarManada, registrarGotejo, registrarFrio, registrarCadeado, registrarCota, registrarCiclo, registrarZumbi, registrarCisao, registrarRajada, registrarBrasa, registrarDatagrama, registrarPasse, registrarCarimbo, registrarPilha, registrarCano, registrarGiro, registrarCompacta, registrarDiario, registrarVagao, registrarCorrida, registrarIndice, registrarPercentil, registrarSegredo, registrarFantasma, registrarInteiro, registrarFiltro, registrarOrdem, registrarProva, registrarOrfao, registrarAceno, registrarGasto, registrarInstavel, registrarDuplicado, registrarApagao, registrarReplay, registrarEco, registrarLeque, registrarSaga, registrarCaixa, registrarApagado, registrarEspera, registrarCursor, registrarFila, registrarDisjuntor, registrarAluguel, registrarPulso, registrarPiscina, registrarBalde, registrarCerca, registrarTremor, registrarPortaria, registrarCola, registrarAnteparo, registrarDescarte, registrarCronometro, registrarAmostra, registrarNicho, registrarLacre, registrarSemaforo, registrarBarreira, registrarTrinco, registrarRecuo, registrarVigia, registrarAmpulheta, registrarCarona, registrarVeneno, registrarFarol, registrarAncora, registrarMalha, registrarFenda, registrarCofre, registrarAudiencia, registrarRevogacao, registrarQuorum, registrarMaioria, registrarArbitro, registrarLider, registrarMandato, registrarSeguidor, registrarOrquestrador, registrarCoreografia, registrarCompensacao, registrarPrimario, registrarEspelho, registrarAscensao, registrarTravessia, registrarRetaguarda, registrarContorno, registrarRumor, registrarReparo, registrarDeixa, registrarFloco, registrarEpoca, registrarVetor, registrarSujeira, registrarInstantaneo, registrarSerial, registrarFome, registrarInversao, registrarIdade, registrarSidecar, registrarEmbaixador, registrarAdaptador, registrarBizantino, registrarParticao, registrarGeneral, registrarWal, registrarLsn, registrarCheckpoint, registrarNonce, registrarHmac, registrarEnvelope, registrarLease, registrarRenovacao, registrarVencimento, registrarOutbox, registrarInbox, registrarRelay, registrarOffset, registrarLag, registrarAck, registrarSnapshot, registrarRestore, registrarPromote, registrarBloom, registrarCuco, registrarEsboco, registrarMerkle, registrarRadix, registrarTrie, registrarGossip, registrarPhi, registrarAccrual, registrarHint, registrarVacuum, registrarFreeze, registrarBitmap, registrarRoaring, registrarHyper, registrarCrdt, registrarLww, registrarOrset, registrarVector, registrarDot, registrarCausal, registrarShard, registrarRebalance, registrarSplit, registrarWatermark, registrarBarrier, registrarAlign, registrarWitness, registrarVoter, registrarLearner, registrarChecksum, registrarBulkhead, registrarFallback, registrarTombstone, registrarPurge, registrarReclaim, registrarJournal, registrarSegment, registrarSpill, registrarStripe, registrarParity, registrarRebuild, registrarEpoch, registrarBallot, registrarFence, registrarFlush, registrarMemtable, registrarExtent, registrarManifest, registrarHedge, registrarDebounce, registrarSstable, registrarLatch, registrarThrottle, registrarIterator, registrarPager, registrarEvict, registrarHistogram, registrarGauge, registrarBackfill, registrarSkew, registrarHotspot, registrarTail, registrarSlo, registrarSli, registrarProbe, registrarTrace, registrarScrape, registrarRollup, registrarWebhook, registrarFanout, registrarIngest, registrarOtel, registrarSampler, registrarExemplar, registrarEgress, registrarGateway, registrarFailover, registrarOncall, registrarSeverity, registrarIncident, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirOrdemHub, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, temPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarGestor, registrarFinal, registrarViagem, registrarMistura, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarSimulado, registrarModelo, registrarFuro, registrarRotina, registrarPapo, registrarFuturo, registrarCultura, registrarAumento, registrarRota as registrarFalaRota, registrarVivo, registrarProduto, registrarFecho, registrarEspaco, registrarMapa, registrarDuro, registrarProposta, registrarNarrar, registrarBanco, registrarRecusa, registrarSprint, registrarSeguro, registrarMeetup, registrarCompleta, registrarRodada, registrarMigra, registrarEstreia, registrarFoco, registrarPoker, registrarLeigo, registrarRecruta, registrarCulpa, registrarRaio, registrarOferta, registrarPedido, registrarCobertura, registrarLoom, registrarCaderno, registrarGrafico, registrarHandoff, registrarElevador, registrarJunta, registrarPista, registrarCalma, registrarFolga, registrarAberta, registrarRespeito, registrarDebito, registrarIndicacao, registrarUx, registrarForum, registrarVisto, registrarMes, registrarFacil, registrarEscolhaStack, registrarSabado, armarSurpresa, resumoSurpresa, registrarBrecha, registrarMuda, registrarGaucho, registrarRadar, registrarAplauso, registrarGripe, registrarPm, registrarLaudo, registrarRumo, registrarAcesso, registrarLicenca, registrarJargao, registrarBandeira, registrarGelo, registrarLimite, registrarCanario, registrarDespedida, registrarRepeticao, registrarCarga, registrarBoletim, registrarDono, registrarManual, registrarVerde, registrarCertificado, registrarRebase, registrarConsulta, registrarReplica, registrarEnsaio, registrarDisco, registrarPagina, registrarSquash, registrarCircuito, registrarJob, registrarColheita, registrarSessao, registrarTanque, registrarSonda, registrarSemente, registrarRegistro, registrarRastro, registrarParada, registrarPod, registrarLint, registrarOrigem, registrarLink, registrarCpu, registrarCopia, registrarEstouro, registrarImpasse, registrarDominio, registrarMorta, registrarPonteiro, registrarEleicao, registrarFreio, registrarPausa, registrarDeriva, registrarDescritor, registrarReserva, registrarVarredura, registrarPorta, registrarInodo, registrarSaida, registrarManada, registrarGotejo, registrarFrio, registrarCadeado, registrarCota, registrarCiclo, registrarZumbi, registrarCisao, registrarRajada, registrarBrasa, registrarDatagrama, registrarPasse, registrarCarimbo, registrarPilha, registrarCano, registrarGiro, registrarCompacta, registrarDiario, registrarVagao, registrarCorrida, registrarIndice, registrarPercentil, registrarSegredo, registrarFantasma, registrarInteiro, registrarFiltro, registrarOrdem, registrarProva, registrarOrfao, registrarAceno, registrarGasto, registrarInstavel, registrarDuplicado, registrarApagao, registrarReplay, registrarEco, registrarLeque, registrarSaga, registrarCaixa, registrarApagado, registrarEspera, registrarCursor, registrarFila, registrarDisjuntor, registrarAluguel, registrarPulso, registrarPiscina, registrarBalde, registrarCerca, registrarTremor, registrarPortaria, registrarCola, registrarAnteparo, registrarDescarte, registrarCronometro, registrarAmostra, registrarNicho, registrarLacre, registrarSemaforo, registrarBarreira, registrarTrinco, registrarRecuo, registrarVigia, registrarAmpulheta, registrarCarona, registrarVeneno, registrarFarol, registrarAncora, registrarMalha, registrarFenda, registrarCofre, registrarAudiencia, registrarRevogacao, registrarQuorum, registrarMaioria, registrarArbitro, registrarLider, registrarMandato, registrarSeguidor, registrarOrquestrador, registrarCoreografia, registrarCompensacao, registrarPrimario, registrarEspelho, registrarAscensao, registrarTravessia, registrarRetaguarda, registrarContorno, registrarRumor, registrarReparo, registrarDeixa, registrarFloco, registrarEpoca, registrarVetor, registrarSujeira, registrarInstantaneo, registrarSerial, registrarFome, registrarInversao, registrarIdade, registrarSidecar, registrarEmbaixador, registrarAdaptador, registrarBizantino, registrarParticao, registrarGeneral, registrarWal, registrarLsn, registrarCheckpoint, registrarNonce, registrarHmac, registrarEnvelope, registrarLease, registrarRenovacao, registrarVencimento, registrarOutbox, registrarInbox, registrarRelay, registrarOffset, registrarLag, registrarAck, registrarSnapshot, registrarRestore, registrarPromote, registrarBloom, registrarCuco, registrarEsboco, registrarMerkle, registrarRadix, registrarTrie, registrarGossip, registrarPhi, registrarAccrual, registrarHint, registrarVacuum, registrarFreeze, registrarBitmap, registrarRoaring, registrarHyper, registrarCrdt, registrarLww, registrarOrset, registrarVector, registrarDot, registrarCausal, registrarShard, registrarRebalance, registrarSplit, registrarWatermark, registrarBarrier, registrarAlign, registrarWitness, registrarVoter, registrarLearner, registrarChecksum, registrarBulkhead, registrarFallback, registrarTombstone, registrarPurge, registrarReclaim, registrarJournal, registrarSegment, registrarSpill, registrarStripe, registrarParity, registrarRebuild, registrarEpoch, registrarBallot, registrarFence, registrarFlush, registrarMemtable, registrarExtent, registrarManifest, registrarHedge, registrarDebounce, registrarSstable, registrarLatch, registrarThrottle, registrarIterator, registrarPager, registrarEvict, registrarHistogram, registrarGauge, registrarBackfill, registrarSkew, registrarHotspot, registrarTail, registrarSlo, registrarSli, registrarProbe, registrarTrace, registrarScrape, registrarRollup, registrarWebhook, registrarFanout, registrarIngest, registrarOtel, registrarSampler, registrarExemplar, registrarEgress, registrarGateway, registrarFailover, registrarOncall, registrarSeverity, registrarIncident, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, falarSequencia, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES, falarComLocale, falarTrechos } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
-import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, montarRodada, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
+import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
 import { noAppAndroid } from './android.js';
 import { SONS, CLIPS, somPorId, clipPorId, montarItem, corrigirClip, serieFala, resumoFala, TAXA_NORMAL, TAXA_DEVAGAR } from './pronuncia.js';
 import { ITENS_NIVEL, ROTULO_NIVEL, corrigirIndice, contarAcertos, nivelDoTeste, PERGUNTAS, perguntaPorId, avaliarPergunta, REDUCOES, reducaoPorId, FRASAIS, frasalPorId, avaliarFrasal, TEMAS, temaPorId, avaliarLivre, preferirNivel, montarSessao, resumoSemana, sugestaoSemana } from './fluencia.js';
@@ -27,221 +27,11 @@ import { dicaDoDia, dicaContextual, rotuloChave, textoDoPadrao, ROTULOS } from '
 import { h, aleatorio, amostra, embaralhar } from './util.js';
 import { trilhasVocab, progressoTrilha, palavrasVocabAprendidas, temLicaoVocab } from './vocabulario.js';
 import { nuvemConfigurada, sessaoAtual, entrar, criarConta, sair, baixarProgresso, aoMudarAuth, googleAtivo, entrarComGoogle, vincularGoogle, desvincularGoogle, provedoresDaConta, traduzirErro, apagarConta, SENHA_MINIMA } from './nuvem.js';
-import { registrar, logSalvo, limparLog, modoDebug, contextoDoLog } from './erros.js';
+import { logSalvo, limparLog, modoDebug, contextoDoLog } from './erros.js';
 import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
 import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
-let T = null;
-let treinosProntos = false;
-let cargaTreino = null;
-
-function carregarTreinos() {
-  if (cargaTreino) return cargaTreino;
-  cargaTreino = import('./modulos-treino.js').then(m => {
-    T = m;
-    treinosProntos = true;
-  }).catch(erro => {
-    cargaTreino = null;
-    const el = document.getElementById('app');
-    if (el) {
-      let aviso = document.getElementById('aviso-treino');
-      if (!aviso) {
-        aviso = document.createElement('p');
-        aviso.id = 'aviso-treino';
-        aviso.className = 'aviso-fala';
-        aviso.setAttribute('role', 'status');
-        el.prepend(aviso);
-      }
-      aviso.textContent = 'Não consegui abrir o treino. Tente de novo.';
-    }
-    throw erro;
-  });
-  return cargaTreino;
-}
-
-
-const app = document.getElementById('app');
-let sessao = null;
-let mostrarResultado = null;
-let usuarioEmail = null;
-let telaAtiva = 'inicial';
-let syncPendente = false;
-let semRede = typeof navigator !== 'undefined' && navigator.onLine === false;
-let pedidoInstalar = null;
-let authCarregando = false;
-let geracaoAuth = 0;
-let temGoogle = false;
-let provedores = [];
-let atalhosAtivos = null;
-let timerLembrete = null;
-let avisoPendente = null;
-let avisoPerfil = null;
-let desafioAtivo = null;
-let timersDeTela = [];
-let intervaloRelampago = null;
-let intervaloFala = null;
-let intervaloLivre = null;
-let intervaloRapido = null;
-let intervaloDemo = null;
-let intervaloRevisao = null;
-let saidaPedidaEm = 0;
-let saindoDaLicao = false;
-let voltandoTela = false;
-let profundidade = 0;
-let suprimirPop = false;
-
-const CHAVE_DESAFIO = 'gringolingo:desafio';
-
-function timerDeTela(fn, ms) {
-  const id = setTimeout(fn, ms);
-  timersDeTela.push(id);
-  return id;
-}
-
-let recAtivo = null;
-
-function pararReconhecimento() {
-  const rec = recAtivo;
-  recAtivo = null;
-  if (!rec) return;
-  rec.onresult = null;
-  rec.onerror = null;
-  rec.onend = null;
-  try {
-    rec.abort();
-  } catch {
-    try { rec.stop(); } catch {}
-  }
-}
-
-function limparTela() {
-  pararReconhecimento();
-  if (atalhosAtivos) {
-    document.removeEventListener('keydown', atalhosAtivos);
-    atalhosAtivos = null;
-  }
-  timersDeTela.forEach(clearTimeout);
-  timersDeTela = [];
-  clearInterval(intervaloRelampago);
-  intervaloRelampago = null;
-  clearInterval(intervaloFala);
-  intervaloFala = null;
-  clearInterval(intervaloLivre);
-  intervaloLivre = null;
-  clearInterval(intervaloRapido);
-  intervaloRapido = null;
-  clearInterval(intervaloDemo);
-  intervaloDemo = null;
-  clearInterval(intervaloRevisao);
-  intervaloRevisao = null;
-  saidaPedidaEm = 0;
-  saindoDaLicao = false;
-  voltandoTela = false;
-  avancando = false;
-}
-
-const TELAS_POR_NOME = {};
-
-function registrarRota(nome) {
-  const atual = history.state?.tela;
-  if (atual === nome) return;
-  if (atual === 'licao' || atual === 'resultado') {
-    history.replaceState({ tela: nome, prof: profundidade }, '');
-  } else {
-    profundidade++;
-    history.pushState({ tela: nome, prof: profundidade }, '');
-  }
-}
-
-function normalizarHistorico() {
-  if (profundidade > 0) {
-    suprimirPop = true;
-    const voltar = profundidade;
-    profundidade = 0;
-    history.go(-voltar);
-  } else {
-    history.replaceState({ tela: 'inicial', prof: 0 }, '');
-  }
-}
-
-function voltarTela(fallback) {
-  if (voltandoTela) return;
-  if (profundidade > 0) {
-    voltandoTela = true;
-    history.back();
-  } else {
-    (fallback ?? telaInicial)();
-  }
-}
-
-function sessaoTemProgresso() {
-  return !!sessao && (sessao.respostas > 0 || sessao.idxFala > 0);
-}
-
-function anunciarNaLicao(texto) {
-  const feedback = document.querySelector('.area-exercicio ~ .feedback, .feedback');
-  let aviso = document.querySelector('.aviso-saida');
-  if (!aviso) {
-    aviso = document.createElement('span');
-    aviso.className = 'aviso-saida so-leitor';
-    if (feedback) feedback.append(aviso);
-    else {
-      aviso.classList.add('licao-status');
-      aviso.setAttribute('role', 'status');
-      document.getElementById('app')?.append(aviso);
-    }
-  }
-  aviso.textContent = '';
-  requestAnimationFrame(() => { aviso.textContent = texto; });
-}
-
-function pedirSaidaDaLicao(sair) {
-  if (saindoDaLicao) return;
-  if (!sessaoTemProgresso() || Date.now() - saidaPedidaEm < 4000) {
-    saindoDaLicao = true;
-    if (temTts) speechSynthesis.cancel();
-    sair();
-    return;
-  }
-  saidaPedidaEm = Date.now();
-  const btn = document.querySelector('.licao-topo .fechar');
-  if (!btn) return;
-  const original = btn.textContent;
-  const nomeOriginal = btn.getAttribute('aria-label') || 'Sair';
-  btn.textContent = 'SAIR?';
-  btn.setAttribute('aria-label', 'SAIR? Toque de novo para sair da lição');
-  btn.classList.add('fechar-confirmando');
-  anunciarNaLicao('SAIR? Toque de novo para sair. Se não tocar, a pergunta some.');
-  timerDeTela(() => {
-    saidaPedidaEm = 0;
-    if (!btn.isConnected) return;
-    btn.textContent = original;
-    btn.setAttribute('aria-label', nomeOriginal);
-    btn.classList.remove('fechar-confirmando');
-    anunciarNaLicao('A pergunta de saída sumiu. Você continua na lição.');
-  }, 4000);
-}
-
-async function aoVoltarDoNavegador(e) {
-  voltandoTela = false;
-  if (suprimirPop) {
-    suprimirPop = false;
-    return;
-  }
-  profundidade = e.state?.prof ?? 0;
-  if (telaAtiva === 'licao' && sessaoTemProgresso() && !saindoDaLicao && Date.now() - saidaPedidaEm >= 4000) {
-    profundidade++;
-    history.pushState({ tela: 'licao', prof: profundidade }, '');
-    pedirSaidaDaLicao(() => voltarTela());
-    return;
-  }
-  if (telaAtiva === 'licao' && temTts) speechSynthesis.cancel();
-  const nome = e.state?.tela;
-  const leves = new Set(['inicial', 'perfil', 'dicionario', 'vocabulario', 'login', 'privacidade', 'novidades', 'debug', 'licao', 'resultado']);
-  if (nome && !leves.has(nome)) await carregarTreinos().catch(() => {});
-  const render = TELAS_POR_NOME[nome] ?? telaInicial;
-  render();
-}
+import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, intervaloLivre, intervaloRapido, intervaloDemo, intervaloRevisao, profundidade, CHAVE_DESAFIO, timerDeTela, recAtivo, pararReconhecimento, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirRecAtivo, definirIntervaloFala, definirIntervaloLivre, definirIntervaloRevisao, definirIntervaloDemo, definirIntervaloRapido, definirSemRede } from './nucleo.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -266,13 +56,13 @@ function licaoDesbloqueada(u, idx) {
   return idx === 0 || licaoFeita(u.licoes[idx - 1]);
 }
 
-function telaInicial() {
+export function telaInicial() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'inicial';
-  avisoPerfil = null;
-  sessao = null;
+  definirTelaAtiva('inicial');
+  definirAvisoPerfil(null);
+  definirSessao(null);
   normalizarHistorico();
   const nv = nivelInfo();
   app.innerHTML = '';
@@ -479,11 +269,6 @@ function faixaSemana() {
   );
 }
 
-function diaLocalAgora() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
 function cartaoDicaDoDia() {
   const dia = diaLocalAgora();
   if (localStorage.getItem('gringolingo:dica-dia') === dia) return '';
@@ -531,11 +316,11 @@ function iniciarPontosFracos() {
   const itens = fracos.slice(0, 8).map(f => f.item);
   if (!itens.length) return;
   const fila = gerarExercicios(itens, aprendidos, Math.min(8, Math.max(4, itens.length * 2)));
-  sessao = {
+  definirSessao({
     tipo: 'revisao', pool: aprendidos, fila, itens,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  };
+  });
   telaExercicio();
 }
 
@@ -594,11 +379,11 @@ function iniciarMinhaLista() {
     return ax < bx ? -1 : ax > bx ? 1 : 0;
   }).slice(0, 8);
   const fila = gerarExercicios(alvo, pool, Math.min(8, alvo.length * 2), palavrasNovas(alvo));
-  sessao = {
+  definirSessao({
     tipo: 'revisao', pool, fila, itens: alvo,
     idx: 0, planejados: semApresentacoes(fila), acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaExercicio();
 }
 
@@ -629,7 +414,7 @@ function cartaoInstalar() {
           onclick: async () => {
             pedidoInstalar.prompt();
             try { await pedidoInstalar.userChoice; } catch {}
-            pedidoInstalar = null;
+            definirPedidoInstalar(null);
             if (telaAtiva === 'inicial') telaInicial();
           }
         }, 'INSTALAR'),
@@ -697,11 +482,11 @@ function iniciarEscuta() {
   });
   const itens = ordenados.slice(0, 6);
   const fila = gerarEscuta(itens, Math.min(6, Math.max(4, itens.length)));
-  sessao = {
+  definirSessao({
     tipo: 'escuta', pool: aprendidos, fila, itens,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  };
+  });
   telaExercicio();
 }
 
@@ -710,11 +495,11 @@ function iniciarCaixa(indice) {
   if (!itens.length) return;
   const pool = itensAprendidos();
   const fila = gerarExercicios(itens, pool, Math.min(8, Math.max(4, itens.length)));
-  sessao = {
+  definirSessao({
     tipo: 'revisao', pool, fila, itens,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  };
+  });
   telaExercicio();
 }
 
@@ -747,29 +532,29 @@ function botaoVerbos() {
 
 function iniciarVerbos() {
   const fila = gerarVerbos(VERBOS, SUJEITOS, 10);
-  sessao = {
+  definirSessao({
     tipo: 'revisao', verbos: true, pool: fila.map(f => f.item), fila, itens: [],
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaExercicio();
 }
 
 function iniciarRelampago() {
   const aprendidos = itensAprendidos();
-  sessao = {
+  definirSessao({
     tipo: 'relampago', pool: aprendidos, itens: aprendidos,
     fila: [], idx: 0, planejados: 0, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(),
     fim: Date.now() + 60000
-  };
+  });
   telaRelampago();
 }
 
 function telaRelampago() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'licao';
+  definirTelaAtiva('licao');
   registrarRota('licao');
   const s = sessao;
   const item = aleatorio(s.pool);
@@ -833,16 +618,16 @@ function telaRelampago() {
       if (e.key === 'Enter' && entrada.value.trim() && !entrada.disabled) responder();
     });
   }
-  intervaloRelampago = setInterval(() => {
+  definirIntervaloRelampago(setInterval(() => {
     const restante = Math.max(0, s.fim - Date.now());
     barra.firstElementChild.style.width = Math.min(100, restante / 60000 * 100) + '%';
     if (restante <= 0) {
       clearInterval(intervaloRelampago);
-      intervaloRelampago = null;
+      definirIntervaloRelampago(null);
       s.encerrado = true;
       finalizarRelampago();
     }
-  }, 100);
+  }, 100));
 }
 
 function finalizarRelampago() {
@@ -859,9 +644,9 @@ function finalizarRelampago() {
 }
 
 function telaFimRelampago(s, evento, recordeAntes, novoRecorde, deVolta = false) {
-  mostrarResultado = () => telaFimRelampago(s, evento, recordeAntes, novoRecorde, true);
+  definirMostrarResultado(() => telaFimRelampago(s, evento, recordeAntes, novoRecorde, true));
   limparTela();
-  telaAtiva = 'resultado';
+  definirTelaAtiva('resultado');
   registrarRota('resultado');
   app.innerHTML = '';
   app.append(
@@ -917,7 +702,7 @@ function botaoVocabulario() {
 async function telaVocabulario() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'vocabulario';
+  definirTelaAtiva('vocabulario');
   registrarRota('vocabulario');
   app.innerHTML = '';
   const area = h('div', {});
@@ -981,11 +766,11 @@ async function telaVocabulario() {
 function iniciarLicaoVocab(licao, poolTrilha) {
   const pool = [...licao.itens, ...amostra(poolTrilha, 30)];
   const fila = gerarExercicios(licao.itens, pool, Math.max(8, Math.ceil(licao.itens.length * 1.2)), palavrasNovas(licao.itens));
-  sessao = {
+  definirSessao({
     tipo: 'licao', vocabLicao: licao, vocabPool: poolTrilha, licao, pool, fila, itens: licao.itens,
     idx: 0, planejados: semApresentacoes(fila), acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaExercicio();
 }
 
@@ -1014,7 +799,7 @@ function botaoDicionario() {
 function telaDicionario() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'dicionario';
+  definirTelaAtiva('dicionario');
   registrarRota('dicionario');
   app.innerHTML = '';
   const busca = h('input', {
@@ -1266,20 +1051,20 @@ function nodoHistoria(u, aberta) {
 function iniciarHistoria(u, historia) {
   const falasDoJogador = historia.falas.filter(f => f.de === 'voce');
   const pool = UNIDADES.slice(0, UNIDADES.indexOf(u) + 1).flatMap(x => x.licoes.flatMap(l => l.itens));
-  sessao = {
+  definirSessao({
     tipo: 'licao', historia, unidade: u,
     licao: { id: 'historia:' + u.id, titulo: historia.titulo },
     pool, itens: falasDoJogador, fila: [], idxFala: 0,
     idx: 0, planejados: falasDoJogador.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaHistoria();
 }
 
 function telaHistoria() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'licao';
+  definirTelaAtiva('licao');
   registrarRota('licao');
   const s = sessao;
   const historia = s.historia;
@@ -1400,15 +1185,14 @@ function nodoChefao(u, aberta) {
 function iniciarChefao(u) {
   const itens = u.licoes.flatMap(l => l.itens);
   const fila = gerarDificeis(itens, itens, 12);
-  sessao = {
+  definirSessao({
     tipo: 'licao', chefao: true, unidade: u, licao: { id: 'chefao:' + u.id, titulo: 'Chefão ' + u.titulo },
     pool: itens, fila, itens, vidas: 3,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaExercicio();
 }
-
 
 function iniciarLicao(u, l) {
   if (l.dica && !estado.licoes[l.id]) {
@@ -1421,7 +1205,7 @@ function iniciarLicao(u, l) {
 function telaDica(u, l) {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'dica';
+  definirTelaAtiva('dica');
   registrarRota('licao');
   app.innerHTML = '';
   const botao = h('button', { class: 'btn btn-verde', type: 'button', onclick: () => comecarLicao(u, l) }, 'ENTENDI, BORA!');
@@ -1447,11 +1231,11 @@ function semApresentacoes(fila) {
 function comecarLicao(u, l) {
   const pool = u.licoes.flatMap(x => x.itens);
   const fila = gerarExercicios(l.itens, pool, Math.max(8, Math.ceil(l.itens.length * 1.2)), palavrasNovas(l.itens));
-  sessao = {
+  definirSessao({
     tipo: 'licao', unidade: u, licao: l, pool, fila, itens: l.itens,
     idx: 0, planejados: semApresentacoes(fila), acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaExercicio();
 }
 
@@ -1471,11 +1255,11 @@ function iniciarRevisao() {
     if (!itens.some(x => x.en === c.en)) itens.push(c);
   }
   const fila = gerarExercicios(itens, aprendidos, Math.min(8, itens.length * 2));
-  sessao = {
+  definirSessao({
     tipo: 'revisao', pool: aprendidos, fila, itens,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  };
+  });
   telaExercicio();
 }
 
@@ -1542,7 +1326,7 @@ function dicaDoExercicio(ex) {
 function telaExercicio() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'licao';
+  definirTelaAtiva('licao');
   registrarRota('licao');
   const ex = sessao.fila[sessao.idx];
   const info = progressoDaLicao();
@@ -1686,7 +1470,7 @@ function telaExercicio() {
 
 function ligarAtalhos(areaEx, btnVerificar, feedback, aoDica, aoOuvir) {
   if (atalhosAtivos) document.removeEventListener('keydown', atalhosAtivos);
-  atalhosAtivos = e => {
+  definirAtalhosAtivos(e => {
     if (telaAtiva !== 'licao') return;
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.repeat) {
@@ -1729,7 +1513,7 @@ function ligarAtalhos(areaEx, btnVerificar, feedback, aoDica, aoOuvir) {
         opcoes[n - 1].click();
       }
     }
-  };
+  });
   document.addEventListener('keydown', atalhosAtivos);
 }
 
@@ -1888,11 +1672,9 @@ function linhaDiff(diff) {
   );
 }
 
-let avancando = false;
-
 function continuar() {
   if (avancando) return;
-  avancando = true;
+  definirAvancando(true);
   sessao.idx++;
   if (sessao.chefao && sessao.vidas <= 0) {
     finalizar(true);
@@ -1958,10 +1740,10 @@ function repetirSessao(s) {
 }
 
 function telaResultado(estrelas, precisao, evento, s = sessao, deVolta = false) {
-  mostrarResultado = () => telaResultado(estrelas, precisao, evento, s, true);
+  definirMostrarResultado(() => telaResultado(estrelas, precisao, evento, s, true));
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'resultado';
+  definirTelaAtiva('resultado');
   registrarRota('resultado');
   const novasBadges = evento.badges;
   app.innerHTML = '';
@@ -2072,10 +1854,10 @@ function botaoDesafiar(s, estrelas) {
 }
 
 function telaChefaoPerdido(s, deVolta = false) {
-  mostrarResultado = () => telaChefaoPerdido(s, true);
+  definirMostrarResultado(() => telaChefaoPerdido(s, true));
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'resultado';
+  definirTelaAtiva('resultado');
   registrarRota('resultado');
   app.innerHTML = '';
   if (!deVolta) sons.erro();
@@ -2144,9 +1926,9 @@ function overlayNivel(nv) {
 function telaLogin(aviso) {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'login';
+  definirTelaAtiva('login');
   registrarRota('login');
-  avisoPerfil = null;
+  definirAvisoPerfil(null);
   checarGoogle();
   app.innerHTML = '';
   const email = h('input', { class: 'entrada', type: 'email', name: 'email', placeholder: 'seu@email.com', autocomplete: 'email' });
@@ -2263,7 +2045,7 @@ function lerDesafio() {
 }
 
 function esquecerDesafio() {
-  desafioAtivo = null;
+  definirDesafioAtivo(null);
   localStorage.removeItem(CHAVE_DESAFIO);
 }
 
@@ -2318,73 +2100,11 @@ function erroNaUrl() {
   return 'Não deu pra entrar: ' + traduzirErro(descricao);
 }
 
-function reduzirMovimento() {
-  return matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function transicao(render, direcao = 'padrao') {
-  if (reduzirMovimento() || !document.startViewTransition) {
-    render();
-    return;
-  }
-  document.documentElement.dataset.transicao = direcao;
-  try {
-    const vt = document.startViewTransition(render);
-    vt.ready?.catch(() => {});
-    vt.finished
-      .catch(() => {})
-      .finally(() => delete document.documentElement.dataset.transicao);
-  } catch {
-    delete document.documentElement.dataset.transicao;
-    render();
-  }
-}
-
-function pintarBarraDoSistema() {
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (!meta) return;
-  meta.setAttribute('content', temaAtual() === 'escuro' ? '#131F24' : '#58CC02');
-}
-
-function focarTela() {
-  const alvo = app.querySelector('[data-foco]') || app.querySelector('h1, .enunciado, .logo, .nivel-titulo');
-  if (!alvo) return;
-  alvo.setAttribute('tabindex', '-1');
-  alvo.focus({ preventScroll: true });
-}
-
-function temaAtual() {
-  return document.documentElement.dataset.tema === 'escuro' ? 'escuro' : 'claro';
-}
-
-function alternarTema() {
-  const novo = temaAtual() === 'escuro' ? 'claro' : 'escuro';
-  const trocar = () => {
-    localStorage.setItem('gringolingo:tema', novo);
-    document.documentElement.dataset.tema = novo;
-    pintarBarraDoSistema();
-    repintarTelaAtual();
-  };
-  transicao(trocar, 'tema');
-}
-
-function botaoTema() {
-  const escuro = temaAtual() === 'escuro';
-  return h('button', {
-    class: 'pilula btn-perfil',
-    type: 'button',
-    'aria-label': escuro ? 'Mudar para o tema claro' : 'Mudar para o tema escuro',
-    'aria-pressed': escuro ? 'true' : 'false',
-    title: escuro ? 'Mudar para o tema claro' : 'Mudar para o tema escuro',
-    onclick: alternarTema
-  }, escuro ? '☀️' : '🌙');
-}
-
 function checarGoogle() {
   if (!nuvemConfigurada || temGoogle) return;
   googleAtivo().then(ativo => {
     if (!ativo || temGoogle) return;
-    temGoogle = true;
+    definirTemGoogle(true);
     if (telaAtiva === 'login') {
       const slot = document.querySelector('.login-slot-google');
       const msg = document.querySelector('.login-msg');
@@ -2396,23 +2116,23 @@ function checarGoogle() {
 }
 
 async function aposLogin(interativo) {
-  const g = ++geracaoAuth;
-  authCarregando = !interativo;
+  const g = definirGeracaoAuth(geracaoAuth + 1);
+  definirAuthCarregando(!interativo);
   let s = null;
   try {
     s = await sessaoAtual();
   } catch {}
   if (g !== geracaoAuth) return;
-  authCarregando = false;
-  usuarioEmail = s?.user?.email ?? null;
+  definirAuthCarregando(false);
+  definirUsuarioEmail(s?.user?.email ?? null);
   if (!usuarioEmail) {
     ativarSync(false);
-    syncPendente = false;
-    provedores = [];
+    definirSyncPendente(false);
+    definirProvedores([]);
     finalizarAuth(interativo);
     return;
   }
-  provedores = (s.user.identities ?? []).map(i => i.provider);
+  definirProvedores((s.user.identities ?? []).map(i => i.provider));
   try {
     const remoto = await baixarProgresso();
     if (g !== geracaoAuth) return;
@@ -2420,7 +2140,7 @@ async function aposLogin(interativo) {
     definirContaLocal(s.user.id);
     ativarSync(true);
     mesclarEstado(remoto);
-    syncPendente = statusDaSync({ online: navigator.onLine !== false }) !== 'sincronizado';
+    definirSyncPendente(statusDaSync({ online: navigator.onLine !== false }) !== 'sincronizado');
     tentarReenviar();
     atualizarItensExtras();
   } catch (e) {
@@ -2429,10 +2149,10 @@ async function aposLogin(interativo) {
     if (semLigacao && usuarioEmail) {
       enfileirarMudanca();
       ativarSync(true);
-      syncPendente = true;
+      definirSyncPendente(true);
     } else {
       ativarSync(false);
-      syncPendente = true;
+      definirSyncPendente(true);
     }
   }
   finalizarAuth(interativo);
@@ -2441,9 +2161,9 @@ async function aposLogin(interativo) {
 function finalizarAuth(interativo) {
   if (avisoPendente) {
     const a = avisoPendente;
-    avisoPendente = null;
+    definirAvisoPendente(null);
     if (usuarioEmail) {
-      avisoPerfil = a;
+      definirAvisoPerfil(a);
       telaPerfil();
     } else {
       telaLogin(a);
@@ -2454,7 +2174,7 @@ function finalizarAuth(interativo) {
   else repintarTelaAtual();
 }
 
-function repintarTelaAtual() {
+export function repintarTelaAtual() {
   if (telaAtiva === 'inicial') telaInicial();
   else if (telaAtiva === 'conversa') telaConversa();
   else if (telaAtiva === 'perfil') telaPerfil();
@@ -2464,14 +2184,14 @@ function repintarTelaAtual() {
 function telaPerfil() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'perfil';
+  definirTelaAtiva('perfil');
   registrarRota('perfil');
   checarGoogle();
   if (temGoogle && usuarioEmail) {
     provedoresDaConta().then(p => {
       if (telaAtiva !== 'perfil') return;
       if (JSON.stringify(p) !== JSON.stringify(provedores)) {
-        provedores = p;
+        definirProvedores(p);
         telaPerfil();
       }
     });
@@ -2593,7 +2313,7 @@ function telaPontosFracos() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'fracos';
+  definirTelaAtiva('fracos');
   registrarRota('fracos');
   const aprendidos = itensAprendidos();
   const padroes = resumoPadroes(8);
@@ -2644,11 +2364,11 @@ function treinarPadrao(chave) {
   if (!itens.length) return;
   const fila = gerarExercicios(itens, aprendidos, Math.min(8, Math.max(4, itens.length * 2)));
   if (!fila.length) return;
-  sessao = {
+  definirSessao({
     tipo: 'revisao', pool: aprendidos, fila, itens,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  };
+  });
   telaExercicio();
 }
 
@@ -2657,7 +2377,7 @@ function telaPapo() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'papo';
+  definirTelaAtiva('papo');
   registrarRota('papo');
   papoSessao = null;
   const cena = T.montarPapo(diaLocalAgora());
@@ -2696,7 +2416,7 @@ function telaSimulado() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'simulado';
+  definirTelaAtiva('simulado');
   registrarRota('simulado');
   simuladoSessao = null;
   const cena = T.montarSimulado(diaLocalAgora());
@@ -2814,7 +2534,7 @@ function telaCompleta() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'completa';
+  definirTelaAtiva('completa');
   registrarRota('completa');
   completaSessao = null;
   const cena = T.montarCompleta(diaLocalAgora());
@@ -2941,7 +2661,7 @@ function telaFoco() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'foco';
+  definirTelaAtiva('foco');
   registrarRota('foco');
   focoSessao = null;
   const foco = T.FOCOS.find(f => f.id === focoEscolhido) || T.FOCOS[0];
@@ -3255,7 +2975,7 @@ function pintarCaderno() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'caderno';
+  definirTelaAtiva('caderno');
   registrarRota('caderno');
   const lista = termosDaFala(estado.errosFala);
   app.innerHTML = '';
@@ -3491,7 +3211,7 @@ function pintarJunta() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'junta';
+  definirTelaAtiva('junta');
   registrarRota('junta');
   if (!juntaSessao || juntaSessao.concluido) {
     const plano = planoDaJunta();
@@ -3828,7 +3548,7 @@ function pintarMes() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'mes';
+  definirTelaAtiva('mes');
   registrarRota('mes');
   const plano = montarMes(estado.painel, diaLocalAgora());
   app.innerHTML = '';
@@ -3926,7 +3646,7 @@ function telaSurpresa() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'surpresa';
+  definirTelaAtiva('surpresa');
   registrarRota('surpresa');
   const info = resumoSurpresa(diaLocalAgora());
   const treino = info.treino;
@@ -8240,7 +7960,6 @@ function pintarAdaptador() {
   });
 }
 
-
 function telaBizantinos() {
   listarCena(
     'bizantino',
@@ -8318,7 +8037,6 @@ function pintarGeneral() {
     tituloFim: 'General no alvo!'
   });
 }
-
 
 function telaWals() {
   listarCena(
@@ -8398,7 +8116,6 @@ function pintarCheckpoint() {
   });
 }
 
-
 function telaNonces() {
   listarCena(
     'nonce',
@@ -8477,7 +8194,6 @@ function pintarEnvelope() {
   });
 }
 
-
 function telaLeases() {
   listarCena(
     'lease',
@@ -8555,7 +8271,6 @@ function pintarVencimento() {
     tituloFim: 'Vencimento no alvo!'
   });
 }
-
 
 function telaOutboxes() {
   listarCena(
@@ -9025,7 +8740,6 @@ function pintarAccrual() {
   });
 }
 
-
 function telaHints() {
   listarCena(
     'hint',
@@ -9104,7 +8818,6 @@ function pintarFreeze() {
   });
 }
 
-
 function telaBitmaps() {
   listarCena(
     'bitmap',
@@ -9182,7 +8895,6 @@ function pintarHyper() {
     tituloFim: 'Hyper no alvo!'
   });
 }
-
 
 function telaCrdts() {
   listarCena(
@@ -10695,7 +10407,7 @@ function pintarAberta() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'abertas';
+  definirTelaAtiva('abertas');
   registrarRota('abertas');
   const perguntas = abertaSessao?.perguntas || montarAbertas(diaLocalAgora());
   if (!abertaSessao || abertaSessao.concluido) {
@@ -10839,7 +10551,7 @@ function cartaoMetricas() {
 function telaPrivacidade() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'privacidade';
+  definirTelaAtiva('privacidade');
   registrarRota('privacidade');
   app.innerHTML = '';
   const bloco = (titulo, ...linhas) => h('div', { class: 'card' },
@@ -10890,7 +10602,7 @@ function telaPrivacidade() {
 function telaNovidades() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'novidades';
+  definirTelaAtiva('novidades');
   registrarRota('novidades');
   localStorage.setItem('gringolingo:versao-vista', VERSAO_APP);
   app.innerHTML = '';
@@ -11258,7 +10970,7 @@ function agendarLembrete() {
   const alvo = new Date();
   alvo.setHours(hh, mm, 0, 0);
   if (alvo <= agora) alvo.setDate(alvo.getDate() + 1);
-  timerLembrete = setTimeout(() => {
+  definirTimerLembrete(setTimeout(() => {
     if (!estado.lembrete) return;
     try {
       new Notification('GringoLingo 🦜', {
@@ -11267,7 +10979,7 @@ function agendarLembrete() {
       });
     } catch {}
     agendarLembrete();
-  }, alvo - agora);
+  }, alvo - agora));
 }
 
 function cartaoConta() {
@@ -11288,14 +11000,14 @@ function cartaoConta() {
         naNuvem = true;
       } catch {}
     }
-    geracaoAuth++;
+    definirGeracaoAuth(geracaoAuth + 1);
     try {
       await sair();
     } catch {}
     ativarSync(false);
-    usuarioEmail = null;
-    syncPendente = false;
-    authCarregando = false;
+    definirUsuarioEmail(null);
+    definirSyncPendente(false);
+    definirAuthCarregando(false);
     limparLog();
     if (naNuvem) resetarEstado();
     telaInicial();
@@ -11352,10 +11064,10 @@ function linhaApagarConta() {
     botao.textContent = 'APAGANDO…';
     try {
       await apagarConta();
-      geracaoAuth++;
+      definirGeracaoAuth(geracaoAuth + 1);
       ativarSync(false);
-      usuarioEmail = null;
-      syncPendente = false;
+      definirUsuarioEmail(null);
+      definirSyncPendente(false);
       resetarEstado();
       limparLog();
       telaInicial();
@@ -11389,7 +11101,7 @@ function linhaGoogle() {
     try {
       if (vinculado) {
         await desvincularGoogle();
-        provedores = await provedoresDaConta();
+        definirProvedores(await provedoresDaConta());
         telaPerfil();
         return;
       }
@@ -11505,7 +11217,7 @@ function registrarServiceWorker() {
 function telaDebug() {
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'debug';
+  definirTelaAtiva('debug');
   registrarRota('debug');
   const log = logSalvo();
   app.innerHTML = '';
@@ -11556,10 +11268,6 @@ function avisarMetricas() {
 let dialogo = null;
 let sombraSessao = null;
 
-function calar() {
-  if (temTts) speechSynthesis.cancel();
-}
-
 function botaoConversa() {
   const feitas = CENARIOS.filter(c => (estado.conversas?.[c.id]?.vezes ?? 0) > 0).length;
   const nivel = estado.nivelFala ? ` Nível de fala ${estado.nivelFala}.` : '';
@@ -11608,7 +11316,7 @@ function reconhecerFala(status, entrada) {
     entrada.focus();
     return;
   }
-  recAtivo = rec;
+  definirRecAtivo(rec);
   rec.lang = 'en-US';
   rec.maxAlternatives = 3;
   rec.interimResults = false;
@@ -11628,12 +11336,12 @@ function reconhecerFala(status, entrada) {
     entrada.focus();
   };
   rec.onend = () => {
-    if (recAtivo === rec) recAtivo = null;
+    if (recAtivo === rec) definirRecAtivo(null);
   };
   try {
     rec.start();
   } catch {
-    if (recAtivo === rec) recAtivo = null;
+    if (recAtivo === rec) definirRecAtivo(null);
     status.textContent = 'O microfone não abriu. Escreva a frase no lugar.';
     entrada.focus();
   }
@@ -11747,7 +11455,7 @@ function telaConversa() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'conversa';
+  definirTelaAtiva('conversa');
   registrarRota('conversa');
   const recorde = estado.stats.recordeSombra ?? 0;
   app.innerHTML = '';
@@ -11911,7 +11619,7 @@ function pintarDialogo() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'dialogo';
+  definirTelaAtiva('dialogo');
   registrarRota('dialogo');
   const rodada = dialogo.rodadas[dialogo.i];
   const npc = rodada.npc[rodada.npc.length - 1];
@@ -12010,7 +11718,7 @@ function pintarRamo() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'dialogo';
+  definirTelaAtiva('dialogo');
   registrarRota('dialogo');
   const no = noDaCena(dialogo.cenario, dialogo.noId);
   if (!no) return concluirDialogo();
@@ -12110,7 +11818,7 @@ function pintarSombra() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'sombra';
+  definirTelaAtiva('sombra');
   registrarRota('sombra');
   const frase = sombraSessao.frases[sombraSessao.i];
   if (!frase) {
@@ -12234,11 +11942,11 @@ function concluirSombra() {
 
 function pintarFim(fim) {
   if (!fim) return telaConversa();
-  mostrarResultado = () => pintarFim(fim);
+  definirMostrarResultado(() => pintarFim(fim));
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'resultado';
+  definirTelaAtiva('resultado');
   history.replaceState({ tela: 'resultado', prof: profundidade }, '');
   const badges = fim.evento?.badges ?? [];
   const missoes = fim.evento?.missoes ?? [];
@@ -12276,7 +11984,7 @@ function telaParceiro() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'parceiro';
+  definirTelaAtiva('parceiro');
   registrarRota('parceiro');
   if (!iaPronta()) {
     app.innerHTML = '';
@@ -12409,7 +12117,7 @@ function telaFrases() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'frases';
+  definirTelaAtiva('frases');
   registrarRota('frases');
   const novas = FRASES.filter(f => !estado.itens[f.en]).length;
   const vencidas = frasesVencidas().length;
@@ -12452,7 +12160,7 @@ function telaCategoria(id) {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'categoria';
+  definirTelaAtiva('categoria');
   registrarRota('categoria');
   app.innerHTML = '';
   app.append(
@@ -12482,11 +12190,11 @@ function iniciarRevisaoFrases() {
   if (!itens.length) return telaFrases();
   const pool = FRASES.map(itemDaFrase);
   const fila = gerarExercicios(itens, pool, Math.min(8, Math.max(4, itens.length * 2)));
-  sessao = {
+  definirSessao({
     tipo: 'revisao', pool, fila, itens,
     idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  };
+  });
   telaExercicio();
 }
 
@@ -12500,7 +12208,7 @@ function pintarPratica() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'pratica';
+  definirTelaAtiva('pratica');
   registrarRota('pratica');
   const voltar = () => voltarTela(pratica?.voltar === 'categoria' && categoriaAtual
     ? () => telaCategoria(categoriaAtual)
@@ -12609,7 +12317,7 @@ function ligarRelogio(el) {
     if (resta <= 0) finalizarFala(true);
   };
   tick();
-  intervaloFala = setInterval(tick, 250);
+  definirIntervaloFala(setInterval(tick, 250));
 }
 
 function seguirFala() {
@@ -12684,7 +12392,7 @@ function pintarFala() {
   limparTela();
   app.innerHTML = '';
   window.scrollTo(0, 0);
-  telaAtiva = 'fala';
+  definirTelaAtiva('fala');
   registrarRota('fala');
   const passo = falaSessao.passos[falaSessao.i];
   const rotulo = passo.tipo === 'dialogo' ? 'Diálogo' : passo.tipo === 'sombra' ? 'Sombra' : 'Frase';
@@ -12788,7 +12496,6 @@ let papoEsperando = null;
 const esperandoPapo = () => papoEsperando === conversaDoPapo();
 let pronunciaSessao = null;
 let ouvidoSessao = null;
-
 const LETRAS_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const NOMES_SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -12801,7 +12508,7 @@ function telaPronuncia() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'pronuncia';
+  definirTelaAtiva('pronuncia');
   registrarRota('pronuncia');
   pronunciaSessao = null;
   app.innerHTML = '';
@@ -12847,7 +12554,7 @@ function pintarPronuncia() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'pronuncia';
+  definirTelaAtiva('pronuncia');
   registrarRota('pronuncia');
   const item = pronunciaSessao.fila[pronunciaSessao.i];
   const ouvir = taxa => falar(item.fala, taxa);
@@ -12943,7 +12650,7 @@ function telaOuvido() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'ouvido';
+  definirTelaAtiva('ouvido');
   registrarRota('ouvido');
   ouvidoSessao = null;
   app.innerHTML = '';
@@ -12991,7 +12698,7 @@ function pintarOuvido() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'ouvido';
+  definirTelaAtiva('ouvido');
   registrarRota('ouvido');
   const clip = ouvidoSessao.fila[ouvidoSessao.i];
   const ouvir = taxa => falarSequencia(clip.linhas, taxa);
@@ -13151,7 +12858,7 @@ function telaPainel() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'painel';
+  definirTelaAtiva('painel');
   registrarRota('painel');
   const serie = serieFala(estado.painel, diaLocalAgora());
   const resumo = resumoFala(serie);
@@ -13210,7 +12917,6 @@ function telaPainel() {
   );
   focarTela();
 }
-
 
 let nivelSessao = null;
 let perguntaSessao = null;
@@ -15292,7 +14998,6 @@ function cartaoMosaico() {
   );
 }
 
-
 function cartaoTurno() {
   const info = textoDoTurno(estado.painel, diaLocalAgora());
   return h('div', {
@@ -15310,7 +15015,6 @@ function cartaoTurno() {
     }, 'VER A SEMANA') : ''
   );
 }
-
 
 function cartaoVirada() {
   const info = textoDaVirada(estado.painel, diaLocalAgora());
@@ -15330,7 +15034,6 @@ function cartaoVirada() {
   );
 }
 
-
 function cartaoFaixa() {
   const info = textoDaFaixa(estado.painel, diaLocalAgora());
   return h('div', {
@@ -15348,7 +15051,6 @@ function cartaoFaixa() {
     }, 'VER A SEMANA') : ''
   );
 }
-
 
 function cartaoAbertura() {
   const info = textoDaAbertura(estado.painel, diaLocalAgora());
@@ -15433,7 +15135,6 @@ function cartaoAusencia() {
   );
 }
 
-
 function cartaoPratica() {
   const info = textoDaPratica(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
   const comecar = info.id ? h('button', {
@@ -15458,7 +15159,6 @@ function cartaoPratica() {
     verSemana
   );
 }
-
 
 function cartaoReforco() {
   const info = textoDoReforco(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
@@ -15485,7 +15185,6 @@ function cartaoReforco() {
   );
 }
 
-
 function cartaoRecado() {
   const info = textoDoRecado(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
   const comecar = info.id ? h('button', {
@@ -15511,7 +15210,6 @@ function cartaoRecado() {
   );
 }
 
-
 function cartaoVez() {
   const info = textoDaVez(TREINOS, estado.estrelas, estado.stats);
   const comecar = info.id ? h('button', {
@@ -15530,7 +15228,6 @@ function cartaoVez() {
     comecar
   );
 }
-
 
 function cartaoRetorno() {
   const info = textoDoRetorno(estado.agendaFala, diaLocalAgora(), estado.errosFala);
@@ -16218,7 +15915,7 @@ function telaNivel() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'nivel';
+  definirTelaAtiva('nivel');
   registrarRota('nivel');
   nivelSessao = null;
   const nivel = estado.nivelFala;
@@ -16251,7 +15948,7 @@ function pintarNivel() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'nivel';
+  definirTelaAtiva('nivel');
   registrarRota('nivel');
   const item = ITENS_NIVEL[nivelSessao.i];
   app.innerHTML = '';
@@ -16335,7 +16032,7 @@ function telaPerguntas() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'pergunta';
+  definirTelaAtiva('pergunta');
   registrarRota('pergunta');
   perguntaSessao = null;
   const lista = preferirNivel(PERGUNTAS, estado.nivelFala);
@@ -16369,7 +16066,7 @@ function pintarPergunta() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'pergunta';
+  definirTelaAtiva('pergunta');
   registrarRota('pergunta');
   const cena = perguntaSessao.cena;
   const rodada = cena.rodadas[perguntaSessao.i];
@@ -16463,7 +16160,7 @@ function telaReducoes() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'reducao';
+  definirTelaAtiva('reducao');
   registrarRota('reducao');
   reducaoSessao = null;
   const lista = preferirNivel(REDUCOES, estado.nivelFala);
@@ -16501,7 +16198,7 @@ function pintarReducao() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'reducao';
+  definirTelaAtiva('reducao');
   registrarRota('reducao');
   const item = reducaoSessao.fila[reducaoSessao.i];
   const ouvir = taxa => falar(item.fala, taxa);
@@ -16615,7 +16312,7 @@ function telaFrasais() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'verbo';
+  definirTelaAtiva('verbo');
   registrarRota('verbo');
   frasalSessao = null;
   const lista = preferirNivel(FRASAIS, estado.nivelFala);
@@ -16650,7 +16347,7 @@ function pintarFrasal() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'verbo';
+  definirTelaAtiva('verbo');
   registrarRota('verbo');
   const item = frasalSessao.fila[frasalSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -16738,7 +16435,7 @@ function telaLivres() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'livre';
+  definirTelaAtiva('livre');
   registrarRota('livre');
   livreSessao = null;
   const lista = preferirNivel(TEMAS, estado.nivelFala);
@@ -16774,10 +16471,10 @@ function relogioLivre(segundos) {
 
 function ligarCronometroLivre() {
   clearInterval(intervaloLivre);
-  intervaloLivre = setInterval(() => {
+  definirIntervaloLivre(setInterval(() => {
     if (!livreSessao || livreSessao.feedback) {
       clearInterval(intervaloLivre);
-      intervaloLivre = null;
+      definirIntervaloLivre(null);
       return;
     }
     livreSessao.restante = Math.max(0, livreSessao.restante - 1);
@@ -16785,16 +16482,16 @@ function ligarCronometroLivre() {
     if (el) el.textContent = relogioLivre(livreSessao.restante);
     if (livreSessao.restante <= 0) {
       clearInterval(intervaloLivre);
-      intervaloLivre = null;
+      definirIntervaloLivre(null);
       enviarLivre();
     }
-  }, 1000);
+  }, 1000));
 }
 
 function enviarLivre() {
   if (!livreSessao || livreSessao.feedback) return;
   clearInterval(intervaloLivre);
-  intervaloLivre = null;
+  definirIntervaloLivre(null);
   const aval = avaliarLivre(livreSessao.tema, livreSessao.texto);
   livreSessao.feedback = aval;
   if (aval.ok) sons.acerto();
@@ -16833,7 +16530,7 @@ function pintarLivre() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'livre';
+  definirTelaAtiva('livre');
   registrarRota('livre');
   const tema = livreSessao.tema;
   app.innerHTML = '';
@@ -16922,7 +16619,7 @@ function telaResumo() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'resumo';
+  definirTelaAtiva('resumo');
   registrarRota('resumo');
   const hojeIso = diaLocalAgora();
   const resumo = resumoSemana(estado.painel, hojeIso);
@@ -17128,7 +16825,7 @@ function cartaoFonte() {
 
 function ligarTeclasDaFala() {
   if (atalhosAtivos) document.removeEventListener('keydown', atalhosAtivos);
-  atalhosAtivos = e => {
+  definirAtalhosAtivos(e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     const tag = document.activeElement?.tagName;
     const digitando = tag === 'INPUT' || tag === 'TEXTAREA';
@@ -17157,7 +16854,7 @@ function ligarTeclasDaFala() {
         opcao.click();
       }
     }
-  };
+  });
   document.addEventListener('keydown', atalhosAtivos);
 }
 
@@ -17344,7 +17041,7 @@ function pintarCenaFala(sessao, cfg) {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = cfg.rota;
+  definirTelaAtiva(cfg.rota);
   registrarRota(cfg.rota);
   const cena = sessao.cena;
   const rodada = cena.rodadas[sessao.i];
@@ -17462,7 +17159,7 @@ function telaTecnicos() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'tecnico';
+  definirTelaAtiva('tecnico');
   registrarRota('tecnico');
   tecnicoSessao = null;
   const lista = preferirNivel(CENAS_TECNICAS, estado.nivelFala);
@@ -17504,7 +17201,7 @@ function telaIdiomas() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'idioma';
+  definirTelaAtiva('idioma');
   registrarRota('idioma');
   idiomaSessao = null;
   const lista = preferirNivel(IDIOMAS, estado.nivelFala);
@@ -17540,7 +17237,7 @@ function pintarIdioma() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'idioma';
+  definirTelaAtiva('idioma');
   registrarRota('idioma');
   const item = idiomaSessao.fila[idiomaSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -17689,7 +17386,7 @@ function telaDeslizes() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'deslize';
+  definirTelaAtiva('deslize');
   registrarRota('deslize');
   deslizeSessao = null;
   const fila = deslizesVencidos();
@@ -17737,7 +17434,7 @@ function pintarDeslize() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'deslize';
+  definirTelaAtiva('deslize');
   registrarRota('deslize');
   const item = deslizeSessao.fila[deslizeSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -17839,7 +17536,7 @@ function telaEspacos() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'espaco';
+  definirTelaAtiva('espaco');
   registrarRota('espaco');
   espacoSessao = null;
   const info = infoEspaco();
@@ -17888,7 +17585,7 @@ function pintarEspaco() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'espaco';
+  definirTelaAtiva('espaco');
   registrarRota('espaco');
   const item = espacoSessao.fila[espacoSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -17986,7 +17683,7 @@ function telaRemoto() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'remoto';
+  definirTelaAtiva('remoto');
   registrarRota('remoto');
   remotoSessao = null;
   app.innerHTML = '';
@@ -18029,7 +17726,7 @@ function telaContos() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'conto';
+  definirTelaAtiva('conto');
   registrarRota('conto');
   contoSessao = null;
   const lista = preferirNivel(CONTOS, estado.nivelFala);
@@ -18071,7 +17768,7 @@ function telaNumeros() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'numero';
+  definirTelaAtiva('numero');
   registrarRota('numero');
   numeroSessao = null;
   const lista = preferirNivel(NUMEROS, estado.nivelFala);
@@ -18107,7 +17804,7 @@ function pintarNumero() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'numero';
+  definirTelaAtiva('numero');
   registrarRota('numero');
   const item = numeroSessao.fila[numeroSessao.i];
   const ouvir = taxa => falar(item.fala, taxa);
@@ -18225,7 +17922,7 @@ function telaRelatos() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'relato';
+  definirTelaAtiva('relato');
   registrarRota('relato');
   relatoSessao = null;
   const lista = preferirNivel(T.RELATOS, estado.nivelFala);
@@ -18258,7 +17955,7 @@ function telaCortesias() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'cortesia';
+  definirTelaAtiva('cortesia');
   registrarRota('cortesia');
   cortesiaSessao = null;
   const lista = preferirNivel(T.CORTESIAS, estado.nivelFala);
@@ -18291,7 +17988,7 @@ function telaAquecer() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'aquecer';
+  definirTelaAtiva('aquecer');
   registrarRota('aquecer');
   aquecerSessao = null;
   const lista = preferirNivel(T.AQUECIMENTOS, estado.nivelFala);
@@ -18324,7 +18021,7 @@ function telaClaros() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'claro';
+  definirTelaAtiva('claro');
   registrarRota('claro');
   claroSessao = null;
   const lista = preferirNivel(T.CLAROS, estado.nivelFala);
@@ -18360,7 +18057,7 @@ function pintarClaro() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'claro';
+  definirTelaAtiva('claro');
   registrarRota('claro');
   const item = claroSessao.fila[claroSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -18466,7 +18163,7 @@ function telaListaFala(rota, titulo, aviso, lista, abrir) {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = rota;
+  definirTelaAtiva(rota);
   registrarRota(rota);
   app.innerHTML = '';
   app.append(
@@ -18775,7 +18472,7 @@ function telaPasseio() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'passeio';
+  definirTelaAtiva('passeio');
   registrarRota('passeio');
   const cena = T.montarPasseio(diaLocalAgora());
   app.innerHTML = '';
@@ -19263,7 +18960,7 @@ function escutarPasseio(geracao, entrada) {
       rec = null;
     }
     if (rec) {
-      recAtivo = rec;
+      definirRecAtivo(rec);
       rec.lang = 'en-US';
       rec.maxAlternatives = 1;
       rec.interimResults = false;
@@ -19275,15 +18972,15 @@ function escutarPasseio(geracao, entrada) {
         entregarPasseio(geracao, ouvido);
       };
       rec.onerror = () => {
-        if (recAtivo === rec) recAtivo = null;
+        if (recAtivo === rec) definirRecAtivo(null);
       };
       rec.onend = () => {
-        if (recAtivo === rec) recAtivo = null;
+        if (recAtivo === rec) definirRecAtivo(null);
       };
       try {
         rec.start();
       } catch {
-        if (recAtivo === rec) recAtivo = null;
+        if (recAtivo === rec) definirRecAtivo(null);
       }
     }
   }
@@ -19320,7 +19017,7 @@ function pintarPasseio() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'passeio';
+  definirTelaAtiva('passeio');
   registrarRota('passeio');
   const cena = sessao.cena;
   const rodada = cena.rodadas[sessao.i];
@@ -19758,7 +19455,7 @@ function pintarSotaque() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'sotaque';
+  definirTelaAtiva('sotaque');
   registrarRota('sotaque');
   const cena = sessao.cena;
   const rodada = cena.rodadas[sessao.i];
@@ -19840,7 +19537,7 @@ function telaDesafio() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'desafio';
+  definirTelaAtiva('desafio');
   registrarRota('desafio');
   const resumo = resumoDesafio(diaLocalAgora());
   app.innerHTML = '';
@@ -20066,7 +19763,7 @@ function telaMisturas() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'mistura';
+  definirTelaAtiva('mistura');
   registrarRota('mistura');
   const n = T.catalogoFaladas().length;
   app.innerHTML = '';
@@ -20097,7 +19794,7 @@ function abrirMistura() {
 function fecharRevisao() {
   if (!misturaSessao || misturaSessao.concluido) return;
   clearInterval(intervaloRevisao);
-  intervaloRevisao = null;
+  definirIntervaloRevisao(null);
   const respostas = misturaSessao.notas.length;
   const acertos = misturaSessao.acertos;
   if (!respostas) {
@@ -20144,7 +19841,7 @@ function fecharRevisao() {
 
 function ligarCronometroRevisao() {
   clearInterval(intervaloRevisao);
-  intervaloRevisao = null;
+  definirIntervaloRevisao(null);
   const el = document.querySelector('[data-cronometro-revisao]');
   const restaDe = () => Math.max(0, Math.ceil((revisaoPrazo - Date.now()) / 1000));
   const pintar = () => {
@@ -20155,17 +19852,17 @@ function ligarCronometroRevisao() {
     if (misturaSessao && !misturaSessao.feedback && !misturaSessao.concluido) fecharRevisao();
     return;
   }
-  intervaloRevisao = setInterval(() => {
+  definirIntervaloRevisao(setInterval(() => {
     if (restaDe() > 0) {
       pintar();
       return;
     }
     clearInterval(intervaloRevisao);
-    intervaloRevisao = null;
+    definirIntervaloRevisao(null);
     pintar();
     if (!misturaSessao || misturaSessao.concluido || misturaSessao.feedback) return;
     fecharRevisao();
-  }, 1000);
+  }, 1000));
 }
 
 function pintarMistura() {
@@ -20356,7 +20053,7 @@ function telaEnfases() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'enfase';
+  definirTelaAtiva('enfase');
   registrarRota('enfase');
   enfaseSessao = null;
   const lista = preferirNivel(T.ENFASES, estado.nivelFala);
@@ -20394,7 +20091,7 @@ function pintarEnfase() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'enfase';
+  definirTelaAtiva('enfase');
   registrarRota('enfase');
   const item = enfaseSessao.fila[enfaseSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -20510,7 +20207,7 @@ function telaOpinioes() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'opiniao';
+  definirTelaAtiva('opiniao');
   registrarRota('opiniao');
   opiniaoSessao = null;
   const lista = preferirNivel(OPINIOES, estado.nivelFala);
@@ -20552,7 +20249,7 @@ function telaDescricoes() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'descrever';
+  definirTelaAtiva('descrever');
   registrarRota('descrever');
   descreverSessao = null;
   const lista = preferirNivel(CENAS_FALA, estado.nivelFala);
@@ -20594,7 +20291,7 @@ function telaRapidos() {
   limparTela();
   descartarVoz();
   window.scrollTo(0, 0);
-  telaAtiva = 'rapido';
+  definirTelaAtiva('rapido');
   registrarRota('rapido');
   rapidoSessao = null;
   const lista = preferirNivel(RAPIDOS, estado.nivelFala);
@@ -20639,16 +20336,16 @@ function ligarCronometroDemo(segundos) {
   };
   pintar();
   if (resta <= 0) return;
-  intervaloDemo = setInterval(() => {
+  definirIntervaloDemo(setInterval(() => {
     resta -= 1;
     if (resta <= 0) {
       clearInterval(intervaloDemo);
-      intervaloDemo = null;
+      definirIntervaloDemo(null);
       if (el) el.textContent = '0:00';
       return;
     }
     pintar();
-  }, 1000);
+  }, 1000));
 }
 
 function ligarCronometroRapido(aoZero) {
@@ -20660,17 +20357,17 @@ function ligarCronometroRapido(aoZero) {
     el.textContent = `0:${String(resta).padStart(2, '0')}`;
   };
   pintar();
-  intervaloRapido = setInterval(() => {
+  definirIntervaloRapido(setInterval(() => {
     resta -= 1;
     if (resta <= 0) {
       clearInterval(intervaloRapido);
-      intervaloRapido = null;
+      definirIntervaloRapido(null);
       if (el) el.textContent = '0:00';
       aoZero();
       return;
     }
     pintar();
-  }, 1000);
+  }, 1000));
 }
 
 function pintarRapido() {
@@ -20678,7 +20375,7 @@ function pintarRapido() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
-  telaAtiva = 'rapido';
+  definirTelaAtiva('rapido');
   registrarRota('rapido');
   const item = rapidoSessao.fila[rapidoSessao.i];
   const campo = campoResposta('Escreva em inglês...');
@@ -20726,7 +20423,7 @@ function pintarRapido() {
       if (!rapidoSessao || rapidoSessao.feedback) return;
       rapidoSessao.feedback = { pendente: true };
       clearInterval(intervaloRapido);
-      intervaloRapido = null;
+      definirIntervaloRapido(null);
       await finalizarGravacao();
       if (telaAtiva !== 'rapido' || !rapidoSessao) {
         if (rapidoSessao?.feedback?.pendente) rapidoSessao.feedback = null;
@@ -21204,9 +20901,9 @@ async function iniciar() {
     resultado: () => (mostrarResultado ?? telaInicial)()
   });
   window.addEventListener('popstate', aoVoltarDoNavegador);
-  desafioAtivo = lerDesafio();
-  avisoPendente = nuvemConfigurada ? erroNaUrl() : null;
-  authCarregando = nuvemConfigurada;
+  definirDesafioAtivo(lerDesafio());
+  definirAvisoPendente(nuvemConfigurada ? erroNaUrl() : null);
+  definirAuthCarregando(nuvemConfigurada);
   if (modoDebug()) {
     telaDebug();
     return;
@@ -21227,18 +20924,18 @@ async function iniciar() {
   };
   window.addEventListener('online', () => {
     if (navigator.onLine === false) return;
-    semRede = false;
+    definirSemRede(false);
     tentarReenviar();
     pintarStatus();
   });
   window.addEventListener('offline', () => {
-    semRede = true;
+    definirSemRede(true);
     if (syncLigado()) enfileirarMudanca();
     pintarStatus();
   });
   window.addEventListener('beforeinstallprompt', evento => {
     evento.preventDefault();
-    pedidoInstalar = evento;
+    definirPedidoInstalar(evento);
     if (telaAtiva === 'inicial' && !jaInstalado()) telaInicial();
   });
   document.addEventListener('visibilitychange', () => {
@@ -21249,7 +20946,7 @@ async function iniciar() {
   });
   observarPendencia(pendente => {
     if (syncPendente === pendente) return;
-    syncPendente = pendente;
+    definirSyncPendente(pendente);
     pintarStatus();
   });
   if (!nuvemConfigurada) return;
@@ -21258,12 +20955,12 @@ async function iniciar() {
     window.addEventListener('storage', e => {
       if (e.key !== 'gringolingo') return;
       if (e.newValue === null) {
-        geracaoAuth++;
+        definirGeracaoAuth(geracaoAuth + 1);
         limparEstadoMemoria();
         ativarSync(false);
-        usuarioEmail = null;
-        syncPendente = false;
-        authCarregando = false;
+        definirUsuarioEmail(null);
+        definirSyncPendente(false);
+        definirAuthCarregando(false);
         repintarTelaAtual();
         return;
       }
@@ -21276,11 +20973,11 @@ async function iniciar() {
     });
     await aoMudarAuth(evento => {
       if (evento === 'SIGNED_OUT' && usuarioEmail) {
-        geracaoAuth++;
-        usuarioEmail = null;
+        definirGeracaoAuth(geracaoAuth + 1);
+        definirUsuarioEmail(null);
         ativarSync(false);
-        syncPendente = false;
-        authCarregando = false;
+        definirSyncPendente(false);
+        definirAuthCarregando(false);
         repintarTelaAtual();
       }
     });
@@ -21290,7 +20987,7 @@ async function iniciar() {
       return;
     }
   } catch {}
-  authCarregando = false;
+  definirAuthCarregando(false);
   finalizarAuth(false);
 }
 

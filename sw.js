@@ -1,4 +1,4 @@
-const VERSAO = 'gringolingo-v160';
+const VERSAO = 'gringolingo-v161';
 
 const ESSENCIAIS = [
   './',
@@ -8,6 +8,7 @@ const ESSENCIAIS = [
   './css/fontes/nunito-latin.woff2',
   './js/android.js',
   './js/app.js',
+  './js/nucleo.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',
