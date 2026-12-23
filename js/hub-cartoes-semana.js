@@ -7,7 +7,8 @@ import { resumoDaFila } from './espaco.js';
 import { TREINOS, treinoRecomendado, textoDaEstreia, textoDoGrupo, textoDaEstrela } from './hub.js';
 import { h } from './util.js';
 import { diaLocalAgora } from './nucleo.js';
-import { filtroHub, abrirTreino, pintarListaHub, definirFiltroHub } from './app.js';
+import { filtroHub, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
+import { abrirTreino } from './app.js';
 
 export function cartaoBalanco() {
   const b = balancoDaSemana(estado.painel, diaLocalAgora(), estado.metaMinutos);

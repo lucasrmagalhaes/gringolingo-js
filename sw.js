@@ -50,6 +50,7 @@ const ESSENCIAIS = [
   './js/telas-painel.js',
   './js/telas-conta.js',
   './js/telas-perfil.js',
+  './js/hub-treinos.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',

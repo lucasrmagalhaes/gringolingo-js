@@ -19,7 +19,8 @@ import { abrirIdioma, telaPerguntaDia } from './treinos-tecnico.js';
 import { pintarSombra, telaFrases, abrirPratica, definirSombraSessao } from './telas-frases.js';
 import { iniciarRevisao } from './telas-licao.js';
 import { iniciarVerbos } from './telas-revisao.js';
-import { filtroHub, abrirTreino, pintarListaHub, definirFiltroHub } from './app.js';
+import { filtroHub, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
+import { abrirTreino } from './app.js';
 
 export function cartaoAusencia() {
   const info = textoDaAusencia(estado.painel, diaLocalAgora());
