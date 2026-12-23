@@ -11,7 +11,7 @@ import { app, sessao, intervaloRelampago, timerDeTela, limparTela, registrarRota
 import { palavrasNovas, semApresentacoes, iniciarRevisao, palcoDoExercicio, classeDoPalco, telaExercicio, anotarDeslize } from './telas-licao.js';
 import { overlayNivel, confete } from './telas-resultado.js';
 import { telaPontosFracos } from './telas-perfil.js';
-import { telaInicial } from './app.js';
+import { telaInicial } from './telas-inicio.js';
 
 export function botaoPontosFracos() {
   const fracos = palavrasFracas(itensAprendidos());

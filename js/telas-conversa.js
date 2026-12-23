@@ -12,7 +12,7 @@ import { abrirSombra, telaFrases, abrirFala } from './telas-frases.js';
 import { telaPainel } from './telas-painel.js';
 import { telaPerfil } from './telas-perfil.js';
 import { pintarListaHub, blocoFluencia } from './hub-treinos.js';
-import { botaoPerfil } from './app.js';
+import { botaoPerfil } from './telas-inicio.js';
 
 export let dialogo = null;
 

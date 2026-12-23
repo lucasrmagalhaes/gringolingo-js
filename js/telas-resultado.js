@@ -10,7 +10,7 @@ import { h, aleatorio } from './util.js';
 import { app, sessao, desafioAtivo, CHAVE_DESAFIO, timerDeTela, limparTela, registrarRota, reduzirMovimento, definirMostrarResultado, definirTelaAtiva, definirDesafioAtivo } from './nucleo.js';
 import { iniciarLicaoVocab, atualizarItensExtras } from './telas-dicionario.js';
 import { iniciarHistoria, iniciarChefao, iniciarLicao } from './telas-licao.js';
-import { telaInicial } from './app.js';
+import { telaInicial } from './telas-inicio.js';
 
 export function finalizar(derrotado) {
   const s = sessao;

@@ -10,7 +10,7 @@ import { app, timerDeTela, limparTela, registrarRota, voltarTela, diaLocalAgora,
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim } from './fala-comum.js';
 import { telaExercicio } from './telas-licao.js';
 import { telaConversa } from './telas-conversa.js';
-import { telaInicial } from './app.js';
+import { telaInicial } from './telas-inicio.js';
 
 export let sombraSessao = null;
 

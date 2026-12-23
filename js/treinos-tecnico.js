@@ -11,7 +11,7 @@ import { app, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, c
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala } from './motor-cenas.js';
 import { telaConversa } from './telas-conversa.js';
-import { telaInicial } from './app.js';
+import { telaInicial } from './telas-inicio.js';
 
 export let tecnicoSessao = null;
 export let idiomaSessao = null;
