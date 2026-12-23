@@ -138,7 +138,7 @@ describe('egress, gateway e failover', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.23'/);
     assert.match(data, /versao: '3\.22'/);
-    assert.match(sw, /gringolingo-v159/);
+    assert.match(sw, /gringolingo-v160/);
     assert.match(sw, /\.\/js\/egress\.js/);
     assert.match(turno, /egress\.js/);
     for (const nome of ['pintarEgress', 'pintarGateway', 'pintarFailover']) {

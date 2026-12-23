@@ -6,6 +6,7 @@ import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVe
 import { sons, falar, falarSequencia, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES, falarComLocale, falarTrechos } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, montarRodada, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
+import { noAppAndroid } from './android.js';
 import { SONS, CLIPS, somPorId, clipPorId, montarItem, corrigirClip, serieFala, resumoFala, TAXA_NORMAL, TAXA_DEVAGAR } from './pronuncia.js';
 import { ITENS_NIVEL, ROTULO_NIVEL, corrigirIndice, contarAcertos, nivelDoTeste, PERGUNTAS, perguntaPorId, avaliarPergunta, REDUCOES, reducaoPorId, FRASAIS, frasalPorId, avaliarFrasal, TEMAS, temaPorId, avaliarLivre, preferirNivel, montarSessao, resumoSemana, sugestaoSemana } from './fluencia.js';
 import { CENAS_TECNICAS, cenaTecnicaPorId, avaliarTecnico, IDIOMAS, idiomaPorId, avaliarIdioma, perguntaDoDia, avaliarDia } from './tecnico.js';
@@ -2548,7 +2549,7 @@ function telaPerfil() {
     cartaoTropecos(),
     cartaoVoz(),
     cartaoFonte(),
-    cartaoIa(),
+    noAppAndroid ? '' : cartaoIa(),
     cartaoLembrete(),
     cartaoBackup(),
     cartaoCompartilhar(),
@@ -10827,7 +10828,7 @@ function cartaoMetricas() {
   return h('div', { class: 'card metricas-card' },
     h('div', { class: 'metricas-textos' },
       h('div', { class: 'nivel-titulo' }, '📊 Contagem anônima de uso'),
-      h('div', { class: 'privacidade-linha' }, 'Para saber se o app está sendo usado, ele registra apenas duas coisas: que alguém abriu o app hoje e que alguém concluiu uma lição.'),
+      h('div', { class: 'privacidade-linha' }, 'Para saber se o app está sendo usado, ele registra apenas três coisas: que alguém abriu o app hoje, que alguém concluiu uma lição e que alguém instalou o app pelo navegador.'),
       h('div', { class: 'privacidade-linha' }, 'Não vai junto nenhum identificador. Sem conta, sem cookie, sem localização, sem nada que ligue o registro a você. Nem eu consigo saber que foi você.'),
       h('div', { class: 'privacidade-linha' }, ligadas ? 'Está ligada. Pode desligar quando quiser.' : 'Está desligada. Nada é enviado.')
     ),
@@ -10856,11 +10857,16 @@ function telaPrivacidade() {
       'Também ficam aqui a sua escolha de tema, de voz e de velocidade da fala, e o registro de erros do diagnóstico (?debug).',
       'O registro de erros nunca sai do aparelho: não é enviado para lugar nenhum, e some quando você sai da conta.'
     ),
-    bloco('☁️ O que vai para a nuvem (só se você criar conta)',
-      'Sem conta, nada sai do seu aparelho. O app funciona 100% offline.',
-      'Com conta, sobem apenas dois dados: o seu e-mail (para o login) e o mesmo pacote de progresso, guardado no Supabase.',
-      'A senha nunca é vista pelo app: quem cuida dela é o Supabase Auth. Se você entra com Google, nem senha existe.',
+    bloco('☁️ O que vai para a nuvem se você criar conta',
+      'Sem conta, o seu progresso não sai do aparelho.',
+      'Com conta, o Supabase guarda o seu e-mail, um identificador da conta e o mesmo pacote de progresso. Se você entra com Google, ele também envia o seu perfil básico, como nome e foto.',
+      'O app não guarda a sua senha: quem cuida dela é o Supabase Auth. Se você entra com Google, nem senha existe.',
       'Cada pessoa só enxerga a própria linha. Isso é garantido no banco, não só no aplicativo.'
+    ),
+    bloco('🎤 O que sai quando você usa um recurso',
+      'Microfone: quem transforma a fala em texto é o navegador, que pode enviar o áudio ao serviço de voz dele. O app só recebe o texto, e dá para responder por escrito.',
+      'Comparar a sua voz: a gravação de até 8 segundos fica no aparelho.',
+      ...(noAppAndroid ? [] : ['Parceiro de conversa: se você ligar, as mensagens vão para o Gemini, do Google, com a sua chave.'])
     ),
     bloco('🙋 O que você controla',
       'Exportar: baixe todo o seu progresso em um arquivo JSON, no cartão de Backup do perfil.',
@@ -10870,9 +10876,12 @@ function telaPrivacidade() {
     cartaoMetricas(),
     bloco('🚫 O que o app não faz',
       'Não usa cookies, nem rastreadores, nem publicidade.',
-      'Não coleta localização, contatos, microfone gravado ou qualquer dado além do descrito acima.',
-      'O reconhecimento de voz do exercício de falar é processado pelo próprio navegador; o app só recebe o texto.',
-      'Não vende nem compartilha seus dados. Como em qualquer site, os servidores que entregam o app (GitHub Pages, a fonte do Google e, com conta, o Supabase) veem o IP da requisição; nenhum deles recebe seu progresso além do descrito acima. O código é aberto. Dá para conferir cada linha.'
+      'Não coleta localização, contatos ou qualquer dado além do descrito acima.',
+      'Não vende seus dados. Como em qualquer site, os servidores do app (Vercel ou GitHub Pages, e o Supabase) veem o IP da requisição. O código é aberto. Dá para conferir cada linha.'
+    ),
+    h('div', { class: 'card sobre-botoes' },
+      h('a', { class: 'pilula btn-perfil sobre-link', href: 'privacidade.html' }, 'Política de privacidade'),
+      h('a', { class: 'pilula btn-perfil sobre-link', href: 'excluir-conta.html' }, 'Excluir a conta')
     )
   );
   focarTela();
@@ -11784,13 +11793,13 @@ function telaConversa() {
       ),
       h('span', { class: 'revisao-seta' }, '›')
     ),
-    h('button', { class: 'card revisao', type: 'button', onclick: telaParceiro },
+    noAppAndroid ? '' : h('button', { class: 'card revisao', type: 'button', onclick: telaParceiro },
       h('span', { class: 'revisao-emoji' }, '🤖'),
       h('div', { class: 'revisao-textos' },
         h('div', { class: 'revisao-titulo' }, 'Parceiro'),
         h('div', { class: 'revisao-sub' }, iaPronta()
           ? 'Conversa livre no seu nível. A chave está só neste aparelho.'
-          : 'Desligado. Sem chave, nada sai do aparelho.')
+          : 'Desligado. Sem chave, nenhuma conversa sai do aparelho.')
       ),
       h('span', { class: 'revisao-seta' }, '›')
     ),
@@ -12263,6 +12272,7 @@ function pintarFim(fim) {
 }
 
 function telaParceiro() {
+  if (noAppAndroid) return telaConversa();
   calar();
   limparTela();
   window.scrollTo(0, 0);
@@ -12349,7 +12359,7 @@ function telaParceiro() {
   app.innerHTML = '';
   app.append(
     topoVoltar('🤖 Parceiro', () => voltarTela()),
-    h('p', { class: 'ia-aviso' }, `Nível ${nivelInfo().numero} · ${nivelInfo().titulo}. A conversa fica só neste aparelho.`),
+    h('p', { class: 'ia-aviso' }, `Nível ${nivelInfo().numero} · ${nivelInfo().titulo}. O que você envia vai para o Gemini, do Google. O histórico fica só neste aparelho.`),
     lista,
     campo.status,
     ...(campo.mic ? [campo.mic] : []),
