@@ -8,7 +8,7 @@ import { gerarExercicios, gerarDificeis, exercicioFacil, montarExercicio, temFal
 import { dicaContextual } from './dicas.js';
 import { h, aleatorio } from './util.js';
 import { app, sessao, telaAtiva, atalhosAtivos, limparTela, registrarRota, voltarTela, pedirSaidaDaLicao, avancando, transicao, focarTela, definirSessao, definirTelaAtiva, definirAtalhosAtivos, definirAvancando } from './nucleo.js';
-import { finalizar } from './app.js';
+import { finalizar } from './telas-resultado.js';
 
 export function iniciarHistoria(u, historia) {
   const falasDoJogador = historia.falas.filter(f => f.de === 'voce');
