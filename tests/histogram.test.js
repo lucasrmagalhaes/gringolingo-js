@@ -145,7 +145,7 @@ describe('histogram, gauge e backfill', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
-    assert.match(sw, /gringolingo-v159/);
+    assert.match(sw, /gringolingo-v160/);
     assert.match(sw, /\.\/js\/histogram\.js/);
     assert.match(turno, /histogram\.js/);
     for (const nome of ['pintarHistogram', 'pintarGauge', 'pintarBackfill']) {

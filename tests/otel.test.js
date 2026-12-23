@@ -138,7 +138,7 @@ describe('otel, sampler e exemplar', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.22'/);
     assert.match(data, /versao: '3\.21'/);
-    assert.match(sw, /gringolingo-v159/);
+    assert.match(sw, /gringolingo-v160/);
     assert.match(sw, /\.\/js\/otel\.js/);
     assert.match(turno, /otel\.js/);
     for (const nome of ['pintarOtel', 'pintarSampler', 'pintarExemplar']) {

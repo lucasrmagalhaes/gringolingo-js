@@ -5180,6 +5180,10 @@ button.revisao:active,
   background-image: none;
 }
 
+.pilula-fogo {
+  background: #C2410C;
+}
+
 .hub-hero {
   display: flex;
   align-items: center;

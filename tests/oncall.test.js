@@ -138,7 +138,7 @@ describe('oncall, severity e incident', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.24'/);
     assert.match(data, /versao: '3\.23'/);
-    assert.match(sw, /gringolingo-v159/);
+    assert.match(sw, /gringolingo-v160/);
     assert.match(sw, /\.\/js\/oncall\.js/);
     assert.match(turno, /oncall\.js/);
     for (const nome of ['pintarOncall', 'pintarSeverity', 'pintarIncident']) {

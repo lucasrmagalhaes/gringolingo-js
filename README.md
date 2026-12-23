@@ -574,7 +574,7 @@ navegador.
 - **O oncall**: o plantão é coberto.
 - **O severity**: o grau é marcado.
 - **O incident**: o caso é aberto.
-- Cache `gringolingo-v159`.
+- Cache `gringolingo-v160`.
 
 ### Hábito e gamificação
 
@@ -774,6 +774,7 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 | `js/audio.js` | Efeitos sonoros sintetizados no WebAudio, vibração e a pronúncia via `speechSynthesis` (escolha de voz e velocidade). |
 | `js/compartilhar.js` | Desenha o card 1080×1080 de progresso no canvas e dispara a Web Share API. |
 | `js/mascote.js` | Desenha o Louro em SVG inline, com poses (neutro, feliz, pensando, dormindo, coroa). |
+| `js/android.js` | Reconhece quando o site abriu dentro do app da Play Store. Lá o Parceiro de conversa fica escondido. |
 | `js/metricas.js` | Métricas anônimas de uso: registra só o nome do evento (`abertura`, `licao`, `conta`, `instalou`) e a data na tabela `eventos` do Supabase. Com aviso no app e desligável no perfil. |
 | `js/erros.js` | Log em anel dos últimos 30 erros no `localStorage`, alimentado por `error` e `unhandledrejection`, exposto em `?debug`. |
 | `js/util.js` | `h()`, embaralhar, amostra, aleatório. É só isso. |
@@ -1089,7 +1090,10 @@ gratuito. Atenção: o GitHub desativa workflows agendados após 60 dias sem com
 
 ```
 index.html                        casca da SPA
+privacidade.html                  política de privacidade pública (exigida pela Play Store)
+excluir-conta.html                como excluir a conta, também pública
 css/style.css                     tema completo (claro e escuro)
+css/pagina.css                    estilo das duas páginas públicas
 css/fontes/                       Nunito auto-hospedada (offline e sem terceiros no carregamento)
 js/                               os módulos da tabela acima
 js/vendor/                        supabase-js 2.112.0 vendorizado (+ _baixar.mjs, que o gera)
