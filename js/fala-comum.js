@@ -7,7 +7,8 @@ import { montarSessao } from './fluencia.js';
 import { podeGravar, urlDaGravacao, soltarUrl, LIMITE_GRAVACAO_MS, rotuloGravacao } from './voz.js';
 import { h } from './util.js';
 import { app, semRede, atalhosAtivos, profundidade, recAtivo, pararReconhecimento, limparTela, voltarTela, focarTela, calar, definirRecAtivo, definirMostrarResultado, definirTelaAtiva, definirAtalhosAtivos } from './nucleo.js';
-import { telaConversa, telaPainel, telaResumo } from './app.js';
+import { telaPainel, telaResumo } from './telas-painel.js';
+import { telaConversa } from './app.js';
 
 export function reconhecerFala(status, entrada) {
   const Reconhecedor = window.SpeechRecognition || window.webkitSpeechRecognition;

@@ -6,7 +6,8 @@ import { SONS, CLIPS, somPorId, clipPorId, montarItem, corrigirClip, TAXA_NORMAL
 import { h, embaralhar } from './util.js';
 import { app, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
 import { topoVoltar, pintarFim, ligarTeclasDaFala } from './fala-comum.js';
-import { telaConversa, telaPainel } from './app.js';
+import { telaPainel } from './telas-painel.js';
+import { telaConversa } from './app.js';
 
 export let pronunciaSessao = null;
 export let ouvidoSessao = null;

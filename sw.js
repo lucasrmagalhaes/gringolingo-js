@@ -47,6 +47,7 @@ const ESSENCIAIS = [
   './js/hub-cartoes-ritmo.js',
   './js/hub-cartoes-semana.js',
   './js/hub-cartoes-memoria.js',
+  './js/telas-painel.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',
