@@ -2,9 +2,9 @@ import './armazem.js';
 import { UNIDADES, BADGES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarRelampago, registrarDialogo, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirMetaFala, definirMetaMinutos, deslizesVencidos, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarDialogo, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirMetaFala, definirMetaMinutos, deslizesVencidos, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, historicoRecente, licoesConcluidas, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES } from './audio.js';
-import { gerarExercicios, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
+import { gerarExercicios } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
 import { noAppAndroid } from './android.js';
 import { SONS, CLIPS, serieFala, resumoFala } from './pronuncia.js';
@@ -23,12 +23,11 @@ import { filaEspacada, resumoDaFila } from './espaco.js';
 import { CATEGORIAS as GRUPOS_HUB, TREINOS, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, textoDaEstreia, textoDoGrupo, textoDaEstrela, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
 import { FRASES } from './frases.js';
 import { dicaDoDia, rotuloChave, textoDoPadrao } from './dicas.js';
-import { h, aleatorio } from './util.js';
+import { h } from './util.js';
 import { nuvemConfigurada, sessaoAtual, entrar, criarConta, sair, baixarProgresso, aoMudarAuth, googleAtivo, entrarComGoogle, vincularGoogle, desvincularGoogle, provedoresDaConta, traduzirErro, apagarConta, SENHA_MINIMA } from './nuvem.js';
 import { limparLog, modoDebug, contextoDoLog } from './erros.js';
-import { itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
-import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, timerLembrete, avisoPendente, avisoPerfil, intervaloRelampago, timerDeTela, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirDesafioAtivo, definirSemRede } from './nucleo.js';
+import { T, carregarTreinos, app, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, timerLembrete, avisoPendente, avisoPerfil, timerDeTela, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, aoVoltarDoNavegador, diaLocalAgora, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirDesafioAtivo, definirSemRede } from './nucleo.js';
 import { chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, descartarVoz } from './fala-comum.js';
 import { telaSondas, pintarSonda, telaSementes, pintarSemente, telaRegistros, pintarRegistro, telaRastros, pintarRastro, telaParadas, pintarParada, telaPods, pintarPod, telaLints, pintarLint, telaOrigens, pintarOrigem, telaLinks, pintarLink, telaCpus, pintarCpu, telaCopias, pintarCopia, telaEstouros, pintarEstouro, sondaSessao, sementeSessao, registroSessao, rastroSessao, paradaSessao, podSessao, lintSessao, origemSessao, linkSessao, cpuSessao, copiaSessao, estouroSessao } from './cenas-operacao.js';
 import { telaFlushes, pintarFlush, telaMemtables, pintarMemtable, telaExtents, pintarExtent, telaManifests, pintarManifest, telaHedges, pintarHedge, telaDebounces, pintarDebounce, telaSstables, pintarSstable, telaLatches, pintarLatch, telaThrottles, pintarThrottle, telaIterators, pintarIterator, telaPagers, pintarPager, telaEvicts, pintarEvict, flushSessao, memtableSessao, extentSessao, manifestSessao, hedgeSessao, debounceSessao, sstableSessao, latchSessao, throttleSessao, iteratorSessao, pagerSessao, evictSessao } from './cenas-lsm.js';
@@ -60,8 +59,9 @@ import { sombraSessao, abrirSombra, pintarSombra, categoriaAtual, pratica, falaS
 import { telaPapo, pintarPapo, telaSimulado, pintarSimulado, telaCompleta, pintarCompleta, telaFoco, pintarFoco, telaSombra, telaCaderno, pintarCaderno, planoDaJunta, telaJunta, pintarJunta, telaMes, telaSurpresa, telaAbertas, pintarAberta, simuladoSessao, papoSessao, completaSessao, focoSessao } from './treinos-montados.js';
 import { cartaoSobre, telaPrivacidade, telaNovidades, registrarServiceWorker, telaDebug, avisarMetricas } from './telas-sistema.js';
 import { botaoVocabulario, telaVocabulario, atualizarItensExtras, botaoDicionario, telaDicionario } from './telas-dicionario.js';
-import { iniciarHistoria, iniciarChefao, iniciarLicao, palavrasNovas, semApresentacoes, iniciarRevisao, palcoDoExercicio, classeDoPalco, telaExercicio, anotarDeslize } from './telas-licao.js';
-import { overlayNivel, lerDesafio, bannerDesafio, confete } from './telas-resultado.js';
+import { iniciarHistoria, iniciarChefao, iniciarLicao, iniciarRevisao, telaExercicio } from './telas-licao.js';
+import { lerDesafio, bannerDesafio } from './telas-resultado.js';
+import { botaoPontosFracos, iniciarPontosFracos, botaoMinhaLista, botaoEscuta, iniciarCaixa, botaoRelampago, botaoVerbos, iniciarVerbos, botaoRevisao } from './telas-revisao.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -322,38 +322,6 @@ function cartaoDicaDoDia() {
   return card;
 }
 
-function botaoPontosFracos() {
-  const fracos = palavrasFracas(itensAprendidos());
-  const padroes = resumoPadroes(1);
-  if (!fracos.length && !padroes.length) return '';
-  const topo = fracos[0];
-  const sub = topo
-    ? `${fracos.length} palavra${fracos.length > 1 ? 's' : ''} para reforçar. A que mais volta: ${topo.item.en}.`
-    : 'Padrões de erro que mais voltam, cada um com um treino.';
-  return h('button', { class: 'card revisao pontos-fracos', type: 'button', onclick: telaPontosFracos },
-    h('span', { class: 'revisao-emoji' }, '🧭'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Pontos fracos'),
-      h('div', { class: 'revisao-sub' }, sub)
-    ),
-    h('span', { class: 'revisao-seta' }, '›')
-  );
-}
-
-function iniciarPontosFracos() {
-  const aprendidos = itensAprendidos();
-  const fracos = palavrasFracas(aprendidos);
-  const itens = fracos.slice(0, 8).map(f => f.item);
-  if (!itens.length) return;
-  const fila = gerarExercicios(itens, aprendidos, Math.min(8, Math.max(4, itens.length * 2)));
-  definirSessao({
-    tipo: 'revisao', pool: aprendidos, fila, itens,
-    idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  });
-  telaExercicio();
-}
-
 function cartaoMissoes() {
   if (!estado.stats.licoes) return '';
   const missoes = missoesDeHoje();
@@ -384,37 +352,6 @@ function cartaoBoasVindas() {
       h('button', { class: 'btn btn-branco', type: 'button', onclick: telaPerguntaDia }, 'PERGUNTA DO DIA')
     )
   );
-}
-
-function botaoMinhaLista() {
-  const favoritas = itensFavoritos();
-  if (!favoritas.length) return '';
-  return h('button', { class: 'card revisao minha-lista', type: 'button', onclick: iniciarMinhaLista },
-    h('span', { class: 'revisao-emoji' }, '⭐'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Minha Lista'),
-      h('div', { class: 'revisao-sub' }, `${favoritas.length} palavra${favoritas.length > 1 ? 's' : ''} que você separou. Bora treinar?`)
-    ),
-    h('span', { class: 'revisao-seta' }, '⚡')
-  );
-}
-
-function iniciarMinhaLista() {
-  const favoritas = itensFavoritos();
-  if (!favoritas.length) return;
-  const pool = [...favoritas, ...itensAprendidos()];
-  const alvo = favoritas.slice().sort((a, b) => {
-    const ax = estado.itens[a.en]?.proxima ?? '';
-    const bx = estado.itens[b.en]?.proxima ?? '';
-    return ax < bx ? -1 : ax > bx ? 1 : 0;
-  }).slice(0, 8);
-  const fila = gerarExercicios(alvo, pool, Math.min(8, alvo.length * 2), palavrasNovas(alvo));
-  definirSessao({
-    tipo: 'revisao', pool, fila, itens: alvo,
-    idx: 0, planejados: semApresentacoes(fila), acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  });
-  telaExercicio();
 }
 
 function jaInstalado() {
@@ -471,261 +408,6 @@ function cartaoInstalar() {
         if (telaAtiva === 'inicial') telaInicial();
       }
     }, 'ENTENDI')
-  );
-}
-
-function botaoEscuta() {
-  if (itensAprendidos().length < 4) return '';
-  if (!temTts) {
-    return h('div', { class: 'card revisao escuta-off' },
-      h('span', { class: 'revisao-emoji' }, '👂'),
-      h('div', { class: 'revisao-textos' },
-        h('div', { class: 'revisao-titulo' }, 'Escuta'),
-        h('div', { class: 'revisao-sub' }, 'Este aparelho não tem voz em inglês. A escuta volta quando a voz existir.')
-      )
-    );
-  }
-  const recorde = estado.stats.recordeEscuta ?? 0;
-  const sub = temFala
-    ? 'Ouça a frase e escreva, ou repita no microfone.'
-    : 'Ouça a frase e escreva. Sem microfone neste navegador.';
-  return h('button', { class: 'card revisao escuta-atalho', type: 'button', onclick: iniciarEscuta },
-    h('span', { class: 'revisao-emoji' }, '👂'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Escuta'),
-      h('div', { class: 'revisao-sub' }, recorde ? `${sub} Recorde: ${recorde} acertos.` : sub)
-    ),
-    h('span', { class: 'revisao-seta' }, '🔊')
-  );
-}
-
-function iniciarEscuta() {
-  if (!temTts) return;
-  const aprendidos = itensAprendidos();
-  if (aprendidos.length < 4) return;
-  const saldo = new Map(palavrasFracas(aprendidos).map(f => [f.item.en, f.saldo]));
-  const vencidos = new Set(itensVencidos().map(i => i.en));
-  const ordenados = [...aprendidos].sort((a, b) => {
-    const vence = (vencidos.has(b.en) ? 1 : 0) - (vencidos.has(a.en) ? 1 : 0);
-    if (vence) return vence;
-    return (saldo.get(b.en) ?? 0) - (saldo.get(a.en) ?? 0);
-  });
-  const itens = ordenados.slice(0, 6);
-  const fila = gerarEscuta(itens, Math.min(6, Math.max(4, itens.length)));
-  definirSessao({
-    tipo: 'escuta', pool: aprendidos, fila, itens,
-    idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  });
-  telaExercicio();
-}
-
-function iniciarCaixa(indice) {
-  const itens = itensNaCaixa(indice).slice(0, 8);
-  if (!itens.length) return;
-  const pool = itensAprendidos();
-  const fila = gerarExercicios(itens, pool, Math.min(8, Math.max(4, itens.length)));
-  definirSessao({
-    tipo: 'revisao', pool, fila, itens,
-    idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
-  });
-  telaExercicio();
-}
-
-function botaoRelampago() {
-  if (itensAprendidos().length < 8) return '';
-  const recorde = estado.stats.recordeRelampago ?? 0;
-  return h('button', { class: 'card revisao relampago-atalho', type: 'button', onclick: iniciarRelampago },
-    h('span', { class: 'revisao-emoji' }, '⚡'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Relâmpago'),
-      h('div', { class: 'revisao-sub' }, recorde
-        ? `60 segundos de respostas rápidas. Seu recorde é ${recorde}`
-        : '60 segundos de respostas rápidas. Quantas você acerta?')
-    ),
-    h('span', { class: 'revisao-seta' }, '⏱️')
-  );
-}
-
-function botaoVerbos() {
-  if (!estado.licoes.b1) return '';
-  return h('button', { class: 'card revisao verbos-atalho', type: 'button', onclick: iniciarVerbos },
-    h('span', { class: 'revisao-emoji' }, '🔤'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Oficina de Verbos'),
-      h('div', { class: 'revisao-sub' }, 'Treine o -s da terceira pessoa: he works, she studies…')
-    ),
-    h('span', { class: 'revisao-seta' }, '⚡')
-  );
-}
-
-function iniciarVerbos() {
-  const fila = gerarVerbos(VERBOS, SUJEITOS, 10);
-  definirSessao({
-    tipo: 'revisao', verbos: true, pool: fila.map(f => f.item), fila, itens: [],
-    idx: 0, planejados: fila.length, acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  });
-  telaExercicio();
-}
-
-function iniciarRelampago() {
-  const aprendidos = itensAprendidos();
-  definirSessao({
-    tipo: 'relampago', pool: aprendidos, itens: aprendidos,
-    fila: [], idx: 0, planejados: 0, acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(),
-    fim: Date.now() + 60000
-  });
-  telaRelampago();
-}
-
-function telaRelampago() {
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('licao');
-  registrarRota('licao');
-  const s = sessao;
-  const item = aleatorio(s.pool);
-  const ex = exercicioFacil(item, s.pool);
-  const barra = h('div', { class: 'progresso barra-licao barra-tempo' }, h('div', { style: 'width:100%' }));
-  const placar = h('div', { class: 'combo' }, '⚡ ' + s.acertos);
-  const areaEx = h('div', { class: 'area-exercicio ' + classeDoPalco(ex) });
-  areaEx.append(palcoDoExercicio(ex));
-  app.innerHTML = '';
-  app.append(
-    h('div', { class: 'licao-topo' },
-      h('button', {
-        class: 'fechar', type: 'button', 'aria-label': 'Sair',
-        onclick: () => pedirSaidaDaLicao(() => voltarTela())
-      }, '✖'),
-      barra,
-      placar
-    ),
-    areaEx
-  );
-  const ctrl = montarExercicio(ex, {
-    aoMudar() {},
-    aoAuto() {},
-    aoEnter() {}
-  });
-  areaEx.append(ctrl.el);
-  const responder = (botao) => {
-    if (s.encerrado) return;
-    const res = ctrl.corrigir();
-    s.respostas++;
-    const anterior = s.resultados.get(item.en);
-    s.resultados.set(item.en, { en: item.en, acertou: (anterior ? anterior.acertou : true) && res.correto });
-    if (res.correto) {
-      s.acertos++;
-      s.combo++;
-      s.comboMax = Math.max(s.comboMax, s.combo);
-      if (s.combo % 5 === 0) s.fim += 5000;
-      sons.acerto();
-    } else {
-      s.combo = 0;
-      sons.erro();
-    }
-    anotarDeslize(s, item, res);
-    if (res.tutor && (!res.correto || res.quase)) {
-      areaEx.append(h('div', { class: 'feedback-nota relampago-dica', role: 'status' },
-        h('strong', {}, res.tutor.titulo + '. '),
-        res.tutor.porque
-      ));
-    }
-    const pausa = res.correto && !res.quase ? 260 : 1800;
-    timerDeTela(() => {
-      if (!s.encerrado) telaRelampago();
-    }, pausa);
-  };
-  areaEx.querySelectorAll('.opcao').forEach(botao => {
-    botao.addEventListener('click', () => responder(botao), { once: true });
-  });
-  const entrada = areaEx.querySelector('.entrada');
-  if (entrada) {
-    entrada.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && entrada.value.trim() && !entrada.disabled) responder();
-    });
-  }
-  definirIntervaloRelampago(setInterval(() => {
-    const restante = Math.max(0, s.fim - Date.now());
-    barra.firstElementChild.style.width = Math.min(100, restante / 60000 * 100) + '%';
-    if (restante <= 0) {
-      clearInterval(intervaloRelampago);
-      definirIntervaloRelampago(null);
-      s.encerrado = true;
-      finalizarRelampago();
-    }
-  }, 100));
-}
-
-function finalizarRelampago() {
-  const s = sessao;
-  const recordeAntes = estado.stats.recordeRelampago ?? 0;
-  const novoRecorde = s.acertos > recordeAntes;
-  s.xp = Math.min(25, s.acertos * 2);
-  const evento = registrarRelampago({
-    acertos: s.acertos, respostas: s.respostas, comboMax: s.comboMax, xp: s.xp,
-    agendamentos: [...s.resultados.values()],
-    deslizes: s.deslizes ?? []
-  });
-  telaFimRelampago(s, evento, recordeAntes, novoRecorde);
-}
-
-function telaFimRelampago(s, evento, recordeAntes, novoRecorde, deVolta = false) {
-  definirMostrarResultado(() => telaFimRelampago(s, evento, recordeAntes, novoRecorde, true));
-  limparTela();
-  definirTelaAtiva('resultado');
-  registrarRota('resultado');
-  app.innerHTML = '';
-  app.append(
-    h('div', { class: 'resultado' },
-      h('div', { class: 'emojao mascote-festa' }, mascote(novoRecorde ? 'coroa' : 'feliz', 132)),
-      h('h1', {}, novoRecorde ? 'Novo recorde!' : 'Tempo esgotado!'),
-      h('div', { class: 'resultado-frase' }, novoRecorde
-        ? `Você bateu seu recorde anterior de ${recordeAntes} acertos`
-        : `Seu recorde continua sendo ${Math.max(recordeAntes, s.acertos)}`),
-      h('div', { class: 'pilulas-stats' },
-        h('div', { class: 'pilula' }, `⚡ ${s.acertos} acertos`),
-        h('div', { class: 'pilula' }, `🎯 ${s.respostas ? Math.round(s.acertos / s.respostas * 100) : 0}%`),
-        h('div', { class: 'pilula' }, `⭐ +${s.xp} XP`),
-        evento.streakNovo ? h('div', { class: 'pilula pop destaque' }, `🔥 ${evento.streakNovo} dias seguidos!`) : '',
-        evento.bateuMeta ? h('div', { class: 'pilula pop destaque' }, '🎯 Meta do dia batida!') : ''
-      ),
-      evento.badges?.length ? h('div', { class: 'novas-badges' },
-        h('div', { class: 'secao-titulo' }, '🏅 Conquista nova!'),
-        h('div', { class: 'badges-grid centrada' }, evento.badges.map(b => h('div', { class: 'badge-card nova' },
-          h('div', { class: 'badge-emoji' }, b.emoji),
-          h('div', { class: 'badge-nome' }, b.nome)
-        )))
-      ) : '',
-      h('div', { class: 'resultado-botoes' },
-        h('button', { class: 'btn btn-branco', type: 'button', onclick: iniciarRelampago }, 'DE NOVO'),
-        h('button', { class: 'btn btn-verde', type: 'button', onclick: () => telaInicial() }, 'CONTINUAR')
-      )
-    )
-  );
-  if (!deVolta) {
-    if (novoRecorde) confete();
-    sons.fanfarra();
-    if (evento.subiuNivel) timerDeTela(() => overlayNivel(evento.subiuNivel), 900);
-  }
-  focarTela();
-}
-
-function botaoRevisao() {
-  if (itensAprendidos().length === 0) return '';
-  const vencidas = itensVencidos().length;
-  return h('button', { class: 'card revisao' + (vencidas ? ' revisao-vencida' : ''), type: 'button', onclick: iniciarRevisao },
-    h('span', { class: 'revisao-emoji' }, '🧠'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Revisão Turbo'),
-      h('div', { class: 'revisao-sub' }, vencidas
-        ? `${vencidas} palavra${vencidas > 1 ? 's' : ''} vencendo hoje. Hora de fixar 📅`
-        : 'Tudo em dia! Treino surpresa com o que você já sabe ✅')
-    ),
-    h('span', { class: 'revisao-seta' }, vencidas ? '⚡' : '✨')
   );
 }
 
@@ -1120,7 +802,7 @@ function cartaoTropecos() {
   );
 }
 
-function telaPontosFracos() {
+export function telaPontosFracos() {
   calar();
   limparTela();
   window.scrollTo(0, 0);
