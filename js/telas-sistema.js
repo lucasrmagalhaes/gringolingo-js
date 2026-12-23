@@ -6,7 +6,7 @@ import { noAppAndroid } from './android.js';
 import { h } from './util.js';
 import { logSalvo, limparLog } from './erros.js';
 import { app, limparTela, registrarRota, voltarTela, focarTela, definirTelaAtiva } from './nucleo.js';
-import { telaPerfil } from './app.js';
+import { telaPerfil } from './telas-perfil.js';
 
 export function cartaoSobre() {
   const novo = localStorage.getItem('gringolingo:versao-vista') !== VERSAO_APP;

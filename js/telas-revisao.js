@@ -10,7 +10,8 @@ import { itensFavoritos } from './game.js';
 import { app, sessao, intervaloRelampago, timerDeTela, limparTela, registrarRota, voltarTela, pedirSaidaDaLicao, focarTela, definirSessao, definirTelaAtiva, definirIntervaloRelampago, definirMostrarResultado } from './nucleo.js';
 import { palavrasNovas, semApresentacoes, iniciarRevisao, palcoDoExercicio, classeDoPalco, telaExercicio, anotarDeslize } from './telas-licao.js';
 import { overlayNivel, confete } from './telas-resultado.js';
-import { telaInicial, telaPontosFracos } from './app.js';
+import { telaPontosFracos } from './telas-perfil.js';
+import { telaInicial } from './app.js';
 
 export function botaoPontosFracos() {
   const fracos = palavrasFracas(itensAprendidos());
