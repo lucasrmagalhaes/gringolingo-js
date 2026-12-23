@@ -39,6 +39,11 @@ describe('módulos do app', () => {
     }
   });
 
+  test('o app.js só tem a abertura e a navegação', () => {
+    const chaves = separar(textos.get('app.js'), 'app.js').map(p => p.chave);
+    assert.deepEqual(chaves, ['@pointerdown', 'iniciar', '@iniciar']);
+  });
+
   test('todo nome importado existe no módulo de origem', () => {
     for (const [nome, texto] of textos) {
       for (const { de, nomes: lista } of importados(texto)) {

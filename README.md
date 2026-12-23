@@ -638,7 +638,53 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 
 | Módulo | O que faz |
 | --- | --- |
-| `js/app.js` | Todas as telas e o fluxo entre elas: home, trilha, lição, resultado, dicionário, perfil, login, novidades e diagnóstico. |
+| `js/app.js` | A abertura do app e o mapa de rotas do botão voltar. As telas moram nos módulos abaixo. |
+| `js/nucleo.js` | Base de todas as telas: histórico, limpeza, tema, foco, carga dos treinos e o estado que várias telas escrevem. |
+| `js/fala-comum.js` | Peças das telas de fala: topo, campo com microfone, gravação, teclado, tutor e a tela de fim. |
+| `js/motor-cenas.js` | O motor das cenas de fala: a lista, a abertura e as falas uma a uma. |
+| `js/telas-inicio.js` | A tela inicial: nível, metas, missões, instalação e as unidades do curso. |
+| `js/telas-revisao.js` | Revisões curtas: pontos fracos, minha lista, escuta, verbos e o relâmpago. |
+| `js/telas-dicionario.js` | Dicionário e trilhas de vocabulário. |
+| `js/telas-licao.js` | A lição: dica, exercício, história da unidade, chefão e a Revisão Turbo. |
+| `js/telas-resultado.js` | Fim da lição, chefão perdido, subida de nível, confete e o desafio por link. |
+| `js/telas-conta.js` | Login, Google, sincronização e o cartão da conta. |
+| `js/telas-perfil.js` | Perfil: tropeços, voz, jornada, backup, lembrete e tamanho da fonte. |
+| `js/telas-sistema.js` | Sobre, privacidade, novidades, diagnóstico e o registro do service worker. |
+| `js/telas-conversa.js` | Conversa, diálogos guiados e o parceiro de IA. |
+| `js/telas-frases.js` | Sombra, frases de sobrevivência e o desafio de 5 minutos. |
+| `js/telas-ouvir.js` | Pronúncia e a escuta de uma cena. |
+| `js/telas-painel.js` | Painel da fala, resumo da semana, plano e histórico. |
+| `js/mapa-treinos.js` | Liga cada treino do hub à tela que ele abre. |
+| `js/hub-treinos.js` | O hub: unidades, busca, favoritos, guia e a trilha de 30 dias. |
+| `js/hub-cartoes-semana.js` | Cartões do hub com a conta da semana, do balanço ao lote. |
+| `js/hub-cartoes-ritmo.js` | Cartões do hub com o ritmo da fala, do saldo ao fecho. |
+| `js/hub-cartoes-memoria.js` | Cartões do hub que pedem uma prática, da ausência ao idioma. |
+| `js/treinos-fluencia.js` | Teste de nível, perguntas, fala rápida, phrasal verbs e fala livre. |
+| `js/treinos-tecnico.js` | Inglês de trabalho, idioms, pergunta do dia, deslizes e as mais erradas. |
+| `js/treinos-escuta.js` | Entrevista longa, contos, números, esclarecer e ênfase. |
+| `js/treinos-opiniao.js` | Opinião, descrever a cena e pensar em inglês. |
+| `js/treinos-passeio.js` | Só áudio, sotaques, desafio do dia e os três minutos. |
+| `js/treinos-montados.js` | Treinos montados na hora: papo, simulado, foco, caderno, junta, mês, surpresa e abertas. |
+| `js/cenas-equipe.js` | Cenas da sprint, do time e das mensagens, da sprint ao elevador. |
+| `js/cenas-vida.js` | Cenas de folga, visto, fórum e sábado, da pista ao sábado. |
+| `js/cenas-reuniao.js` | Cenas de reunião e entrevista, do relato ao STAR. |
+| `js/cenas-carreira.js` | Cenas de carreira e produto, da cultura ao futuro. |
+| `js/cenas-cotidiano.js` | Cenas do trabalho e da rotina, do sistema à viagem. |
+| `js/cenas-combinados.js` | Cenas de avisos e combinados do time, da brecha ao dono. |
+| `js/cenas-entrega.js` | Cenas de deploy, git e tarefas, do manual ao tanque. |
+| `js/cenas-operacao.js` | Cenas de operação, da sonda ao estouro. |
+| `js/cenas-processos.js` | Cenas de falhas de processo e de recursos, do impasse ao cadeado. |
+| `js/cenas-limites.js` | Cenas de limites, rede e desempenho, da cota ao percentil. |
+| `js/cenas-integridade.js` | Cenas de segredos e integridade dos dados, do segredo ao leque. |
+| `js/cenas-filas.js` | Cenas de filas e resiliência, da saga ao cronômetro. |
+| `js/cenas-acesso.js` | Cenas de concorrência e acesso, da amostra à revogação. |
+| `js/cenas-consenso.js` | Cenas de consenso e réplicas, do quórum à deixa. |
+| `js/cenas-isolamento.js` | Cenas de isolamento e sidecar, do floco ao general. |
+| `js/cenas-registro.js` | Cenas de WAL, lease e mensageria, do WAL ao promote. |
+| `js/cenas-estruturas.js` | Cenas de estruturas e CRDT, do bloom ao causal. |
+| `js/cenas-shards.js` | Cenas de shards, votos e armazenamento, do shard ao fence. |
+| `js/cenas-lsm.js` | Cenas do motor de armazenamento, do flush ao evict. |
+| `js/cenas-observabilidade.js` | Cenas de observabilidade e incidentes, do histogram ao incident. |
 | `js/game.js` | O estado do jogador: XP, streak, estrelas, conquistas, missões, agenda de Leitner, escutas, diálogos, frases, desafio de fala, painel da fala, nível de fala, deslizes do tutor, meta semanal de falas, `localStorage`, export/import e o merge com a nuvem. |
 | `js/conversa.js` | Diálogos guiados, nota da sombra e o parceiro opcional. A chave da API fica fora do progresso sincronizado. |
 | `js/cenas.js` | Cinco diálogos em que a resposta escolhida muda a cena: médico, aeroporto, loja, telefone e reunião. |
@@ -999,8 +1045,13 @@ O que a suíte cobre:
   erros, histórico e a agenda conservadora dos itens), `itensVencidos`, `nivelInfo`, `streakAtual` e a
   limpeza de estado. `tests/progresso.test.js` cobre a Escuta (recorde, conquista e merge) e as
   palavras de cada caixa de Leitner.
-- **`tests/ambiente.js`**: os stubs de navegador. Ficam de fora do teste automatizado: `js/app.js`
-  (depende de DOM real), `js/nuvem.js` (Supabase) e o microfone ao vivo (precisa de
+- **`tests/fonte-app.js`**: junta o código do `js/app.js` e dos módulos de tela na ordem de
+  `tests/ordem-app.json`, para os testes que conferem o texto do código. Marca que não existe dá erro.
+  Declaração nova entra também no `ordem-app.json`.
+- **`tests/modulos.test.js`**: módulo de tela com até 800 linhas, imports que existem, nada escrito em
+  nome importado, todo módulo na lista offline e o `js/app.js` só com a abertura.
+- **`tests/ambiente.js`**: os stubs de navegador. Ficam de fora da execução automatizada: `js/app.js`
+  e os módulos de tela (dependem de DOM real; os testes conferem o texto deles), `js/nuvem.js` (Supabase) e o microfone ao vivo (precisa de
   `SpeechRecognition`).
 
 ### Instalar no celular

@@ -1,7 +1,16 @@
 # Mapa do js/app.js e plano de divisão
 
 Medido em 23/12/2026, no commit d4a6630. Os números de linha são desse commit.
-Este documento é a fase 1: nenhum código mudou. A fase 2 só começa depois do ok do Lucão.
+Este documento é o plano da fase 1. A divisão foi feita depois, com o ok do Lucão. O texto abaixo fica como estava no plano, e esta parte diz o que mudou.
+
+## Como ficou
+
+- Os 46 módulos saíram na ordem do plano, um por commit. O maior tem 712 linhas. O `app.js` tem 546: a abertura e o mapa de rotas do botão voltar.
+- A base foi a `main` depois dos PRs 133 e 134, então os números de linha abaixo já não batem.
+- Os problemas listados em "Problemas que já existem hoje" foram corrigidos antes, no PR 133.
+- `TETO_JS` subiu para 2.520.000, em commit próprio.
+- A `VERSAO` subiu uma vez só, de v160 para v161, e não a cada extração. Quarenta e seis números passariam de v199, e nove testes exigem `gringolingo-v1` seguido de dois dígitos. As versões do meio nunca vão ao ar.
+- Uma asserção mudou de forma: `mostrarResultado = () =>` virou `definirMostrarResultado(() =>`, porque o estado mora em outro módulo.
 
 ## Resumo
 
