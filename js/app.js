@@ -2,7 +2,7 @@ import './armazem.js';
 import { UNIDADES, MASCOTE, BADGES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirMetaFala, definirMetaMinutos, deslizesVencidos, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirMetaFala, definirMetaMinutos, deslizesVencidos, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
@@ -23,12 +23,10 @@ import { filaEspacada, resumoDaFila } from './espaco.js';
 import { CATEGORIAS as GRUPOS_HUB, TREINOS, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, textoDaEstreia, textoDoGrupo, textoDaEstrela, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
 import { FRASES } from './frases.js';
 import { dicaDoDia, dicaContextual, rotuloChave, textoDoPadrao, ROTULOS } from './dicas.js';
-import { h, aleatorio, amostra } from './util.js';
-import { trilhasVocab, progressoTrilha, palavrasVocabAprendidas, temLicaoVocab } from './vocabulario.js';
+import { h, aleatorio } from './util.js';
 import { nuvemConfigurada, sessaoAtual, entrar, criarConta, sair, baixarProgresso, aoMudarAuth, googleAtivo, entrarComGoogle, vincularGoogle, desvincularGoogle, provedoresDaConta, traduzirErro, apagarConta, SENHA_MINIMA } from './nuvem.js';
 import { limparLog, modoDebug, contextoDoLog } from './erros.js';
-import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
-import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
+import { itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
 import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, CHAVE_DESAFIO, timerDeTela, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirSemRede } from './nucleo.js';
 import { chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, descartarVoz } from './fala-comum.js';
@@ -61,6 +59,7 @@ import { misturaSessao, sotaqueSessao, desafioSessao, passeioSessao, telaPasseio
 import { sombraSessao, abrirSombra, pintarSombra, categoriaAtual, pratica, falaSessao, telaFrases, telaCategoria, abrirPratica, pintarPratica, abrirFala, pintarFala, definirSombraSessao } from './telas-frases.js';
 import { telaPapo, pintarPapo, telaSimulado, pintarSimulado, telaCompleta, pintarCompleta, telaFoco, pintarFoco, telaSombra, telaCaderno, pintarCaderno, planoDaJunta, telaJunta, pintarJunta, telaMes, telaSurpresa, telaAbertas, pintarAberta, simuladoSessao, papoSessao, completaSessao, focoSessao } from './treinos-montados.js';
 import { cartaoSobre, telaPrivacidade, telaNovidades, registrarServiceWorker, telaDebug, avisarMetricas } from './telas-sistema.js';
+import { botaoVocabulario, telaVocabulario, iniciarLicaoVocab, atualizarItensExtras, botaoDicionario, telaDicionario } from './telas-dicionario.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -713,299 +712,6 @@ function telaFimRelampago(s, evento, recordeAntes, novoRecorde, deVolta = false)
   focarTela();
 }
 
-function botaoVocabulario() {
-  if (!estado.stats.licoes) return '';
-  const feitas = Object.keys(estado.licoes).filter(k => k.startsWith('vocab:')).length;
-  return h('button', { class: 'card revisao vocab-atalho', type: 'button', onclick: () => telaVocabulario() },
-    h('span', { class: 'revisao-emoji' }, '🚀'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Expansão de Vocabulário'),
-      h('div', { class: 'revisao-sub' }, feitas
-        ? `${feitas} liç${feitas === 1 ? 'ão' : 'ões'} de vocabulário feitas. Bora buscar mais?`
-        : 'As 2.700+ palavras mais usadas do inglês, em lições de 7')
-    ),
-    h('span', { class: 'revisao-seta' }, '📚')
-  );
-}
-
-async function telaVocabulario() {
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('vocabulario');
-  registrarRota('vocabulario');
-  app.innerHTML = '';
-  const area = h('div', {});
-  app.append(
-    h('div', { class: 'topo' },
-      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela() }, '← Voltar'),
-      h('div', { class: 'espaco' }),
-      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '🚀 Expansão')
-    ),
-    h('div', { class: 'card' },
-      h('div', { class: 'nivel-titulo' }, 'Todo o vocabulário que importa'),
-      h('div', { class: 'revisao-sub' }, 'As palavras mais frequentes do inglês além do curso, em quatro trilhas. Cada palavra nova é apresentada antes de ser cobrada, e depois entra na sua agenda de revisão como qualquer outra.')
-    ),
-    area
-  );
-  area.append(...Array.from({ length: 4 }, () => esqueleto()));
-  const banco = await carregarBanco();
-  if (telaAtiva !== 'vocabulario') return;
-  area.innerHTML = '';
-  if (!banco.length) {
-    area.append(h('div', { class: 'card' },
-      h('div', { class: 'nivel-titulo' }, '📡 O banco de palavras não carregou'),
-      h('div', { class: 'revisao-sub' }, 'Sem conexão? As trilhas precisam do banco do dicionário na primeira vez.'),
-      h('div', { class: 'vocab-botoes' }, h('button', { class: 'btn btn-azul', type: 'button', onclick: () => telaVocabulario() }, 'TENTAR DE NOVO'))
-    ));
-    return;
-  }
-  trilhasVocab(banco).forEach(t => {
-    const p = progressoTrilha(t, estado.licoes);
-    const pct = p.total ? Math.round(p.feitas / p.total * 100) : 0;
-    area.append(h('div', { class: 'card vocab-trilha', style: `--cor-unidade:${t.cor}` },
-      h('div', { class: 'vocab-cab' },
-        h('span', { class: 'revisao-emoji' }, t.emoji),
-        h('div', { class: 'revisao-textos' },
-          h('div', { class: 'revisao-titulo' }, t.titulo),
-          h('div', { class: 'revisao-sub' }, t.sub)
-        )
-      ),
-      h('div', { class: 'progresso vocab-prog' }, h('div', { style: `width:${pct}%` })),
-      h('div', { class: 'vocab-resumo' },
-        h('span', {}, `${p.palavras} de ${t.palavras.length} palavras`),
-        h('span', {}, `${p.feitas}/${p.total} lições`)
-      ),
-      h('div', { class: 'vocab-botoes' },
-        p.proxima ? h('button', {
-          class: 'btn btn-verde',
-          type: 'button',
-          onclick: () => iniciarLicaoVocab(p.proxima, t.palavras)
-        }, p.feitas ? 'CONTINUAR' : 'COMEÇAR') : h('span', { class: 'dic-tag' }, '🏆 Trilha completa!'),
-        p.ultimaFeita ? h('button', {
-          class: 'btn btn-branco',
-          type: 'button',
-          onclick: () => iniciarLicaoVocab(p.ultimaFeita, t.palavras)
-        }, 'REVER') : '',
-        p.proxima ? h('span', { class: 'vocab-proxima', lang: 'en' }, p.proxima.titulo) : ''
-      )
-    ));
-  });
-}
-
-function iniciarLicaoVocab(licao, poolTrilha) {
-  const pool = [...licao.itens, ...amostra(poolTrilha, 30)];
-  const fila = gerarExercicios(licao.itens, pool, Math.max(8, Math.ceil(licao.itens.length * 1.2)), palavrasNovas(licao.itens));
-  definirSessao({
-    tipo: 'licao', vocabLicao: licao, vocabPool: poolTrilha, licao, pool, fila, itens: licao.itens,
-    idx: 0, planejados: semApresentacoes(fila), acertos: 0, respostas: 0,
-    xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map()
-  });
-  telaExercicio();
-}
-
-function atualizarItensExtras() {
-  if (!temLicaoVocab(estado.licoes)) {
-    definirItensExtras([]);
-    return;
-  }
-  carregarBanco().then(banco => definirItensExtras(palavrasVocabAprendidas(banco, estado.licoes)));
-}
-
-function botaoDicionario() {
-  const extra = bancoCarregado()?.length;
-  return h('button', { class: 'card dicionario-atalho', type: 'button', onclick: () => telaDicionario() },
-    h('span', { class: 'revisao-emoji' }, '📖'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Dicionário'),
-      h('div', { class: 'revisao-sub' }, extra
-        ? `Busque em inglês ou português entre ${totalDoCurso() + extra} palavras`
-        : 'Busque qualquer palavra em inglês ou português')
-    ),
-    h('span', { class: 'revisao-seta' }, '🔎')
-  );
-}
-
-function telaDicionario() {
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('dicionario');
-  registrarRota('dicionario');
-  app.innerHTML = '';
-  const busca = h('input', {
-    class: 'entrada busca-dic',
-    type: 'search',
-    placeholder: 'Buscar em inglês ou português…',
-    autocomplete: 'off',
-    autocapitalize: 'off',
-    spellcheck: 'false',
-    'aria-label': 'Buscar palavra'
-  });
-  const limparBusca = h('button', {
-    class: 'dic-limpar oculta',
-    type: 'button',
-    'aria-label': 'Limpar a busca do dicionário',
-    onclick() {
-      busca.value = '';
-      this.classList.add('oculta');
-      this.parentElement?.classList.remove('com-limpar');
-      desenhar();
-      busca.focus();
-    }
-  }, 'Limpar');
-  const lista = h('div', { class: 'dic-lista', role: 'list' });
-  const contador = h('div', { class: 'dic-contador', role: 'status', 'aria-live': 'polite' });
-  const filtros = ['todas', 'curso', 'aprendidas', 'revisar'];
-  const nomes = { todas: 'Todas', curso: 'Do curso', aprendidas: 'Aprendidas', revisar: 'Revisar' };
-  let filtro = 'todas';
-  const chips = h('div', { class: 'metas dic-filtros', role: 'group', 'aria-label': 'Filtrar palavras' },
-    filtros.map(f => {
-      const b = h('button', {
-        class: 'meta-opcao' + (f === filtro ? ' ativa' : ''),
-        type: 'button',
-        'aria-pressed': f === filtro ? 'true' : 'false',
-        onclick() {
-          filtro = f;
-          [...chips.children].forEach(c => {
-            const ativo = c.textContent === nomes[f];
-            c.classList.toggle('ativa', ativo);
-            c.setAttribute('aria-pressed', ativo ? 'true' : 'false');
-          });
-          desenhar();
-        }
-      }, nomes[f]);
-      return b;
-    })
-  );
-  function desenhar() {
-    const achados = buscar(busca.value, filtro);
-    lista.innerHTML = '';
-    contador.classList.remove('estado-carregando');
-    contador.textContent = achados.length
-      ? `${achados.length}${achados.length === 60 ? '+' : ''} resultado${achados.length > 1 ? 's' : ''}`
-      : '';
-    if (!achados.length) {
-      lista.append(vazio(busca.value, filtro, () => {
-        busca.value = '';
-        limparBusca.classList.add('oculta');
-        limparBusca.parentElement?.classList.remove('com-limpar');
-        desenhar();
-        busca.focus();
-      }));
-      return;
-    }
-    achados.forEach((v, i) => {
-      const el = verbete(v);
-      if (i < 10 && !reduzirMovimento()) el.style.animationDelay = i * 0.03 + 's';
-      lista.append(el);
-    });
-  }
-  let timerBusca = null;
-  busca.addEventListener('input', () => {
-    const tem = Boolean(busca.value);
-    limparBusca.classList.toggle('oculta', !tem);
-    limparBusca.parentElement?.classList.toggle('com-limpar', tem);
-    clearTimeout(timerBusca);
-    timerBusca = timerDeTela(desenhar, 120);
-  });
-  app.append(
-    h('div', { class: 'topo' },
-      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela() }, '← Voltar'),
-      h('div', { class: 'espaco' }),
-      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '📖 Dicionário')
-    ),
-    h('div', { class: 'campo-busca' },
-      h('span', { class: 'campo-busca-icone', 'aria-hidden': 'true' }, '🔎'),
-      busca,
-      limparBusca
-    ),
-    chips,
-    contador,
-    lista
-  );
-  if (!bancoCarregado()) {
-    contador.classList.add('estado-carregando');
-    contador.replaceChildren(
-      h('span', { class: 'carregando-anel', 'aria-hidden': 'true' }),
-      h('span', {}, 'Carregando o banco de palavras…')
-    );
-    lista.append(...Array.from({ length: 6 }, () => esqueleto()));
-    carregarBanco().then(() => {
-      if (telaAtiva === 'dicionario') desenhar();
-    });
-  } else {
-    desenhar();
-  }
-  busca.focus({ preventScroll: true });
-}
-
-function esqueleto() {
-  return h('div', { class: 'dic-item esqueleto', 'aria-hidden': 'true' },
-    h('div', { class: 'esq-bloco esq-som' }),
-    h('div', { class: 'dic-corpo' },
-      h('div', { class: 'esq-bloco esq-linha1' }),
-      h('div', { class: 'esq-bloco esq-linha2' })
-    ),
-    h('div', { class: 'esq-bloco esq-tag' })
-  );
-}
-
-const VAZIOS = {
-  aprendidas: { emoji: '🌱', titulo: 'Nenhuma palavra aprendida ainda', sub: 'Complete uma lição e elas aparecem aqui com o status da sua memória.' },
-  revisar: { emoji: '🎉', titulo: 'Nada para revisar!', sub: 'Sua memória está em dia. Volte amanhã ou avance na trilha.' },
-  curso: { emoji: '🔎', titulo: 'Nada no curso com esse termo', sub: 'Tente o filtro "Todas" para procurar no dicionário completo.' },
-  todas: { emoji: '🤔', titulo: 'Nada encontrado', sub: 'Confira a grafia ou tente outra palavra. A busca aceita português e inglês.' }
-};
-
-function vazio(termo, filtro, aoLimpar) {
-  const conf = termo ? (filtro === 'curso' ? VAZIOS.curso : VAZIOS.todas) : VAZIOS[filtro] ?? VAZIOS.todas;
-  return h('div', { class: 'estado-vazio' },
-    h('div', { class: 'vazio-emoji' }, mascote(termo ? 'pensando' : 'dormindo', 84)),
-    h('div', { class: 'vazio-emoji-pequeno' }, conf.emoji),
-    h('div', { class: 'vazio-titulo' }, conf.titulo),
-    h('div', { class: 'vazio-sub' }, conf.sub),
-    termo ? h('button', { class: 'btn btn-branco', type: 'button', onclick: aoLimpar }, 'LIMPAR BUSCA') : ''
-  );
-}
-
-const CLASSES = { verbo: 'verbo', subst: 'substantivo', adj: 'adjetivo', adv: 'advérbio', prep: 'preposição', pron: 'pronome', conj: 'conjunção', num: 'número', interj: 'interjeição' };
-
-function verbete(v) {
-  const st = v.doCurso || estado.itens[v.en] ? statusDoItem(v.en) : null;
-  const fav = h('button', {
-    class: 'dic-fav' + (ehFavorita(v.en) ? ' ativa' : ''),
-    type: 'button',
-    'aria-label': (ehFavorita(v.en) ? 'Tirar' : 'Adicionar') + ' ' + v.en + ' da Minha Lista',
-    'aria-pressed': ehFavorita(v.en) ? 'true' : 'false',
-    title: 'Minha Lista',
-    onclick(e) {
-      e.stopPropagation();
-      const agora = alternarFavorita({ en: v.en, pt: v.pt, classe: v.classe });
-      fav.classList.toggle('ativa', agora);
-      fav.setAttribute('aria-pressed', agora ? 'true' : 'false');
-      sons.toque();
-    }
-  }, '⭐');
-  return h('div', { class: 'dic-item', role: 'listitem' },
-    h('button', {
-      class: 'btn-som dic-som',
-      type: 'button',
-      'aria-label': 'Ouvir ' + v.en,
-      onclick: () => falar(v.en)
-    }, '🔊'),
-    h('div', { class: 'dic-corpo' },
-      h('div', { class: 'dic-en', lang: 'en' }, v.en),
-      h('div', { class: 'dic-pt' }, v.pt.join(' · ')),
-      v.nota ? h('div', { class: 'dic-nota' }, '💡 ' + v.nota) : ''
-    ),
-    h('div', { class: 'dic-tags' },
-      v.classe ? h('span', { class: 'dic-tag' }, CLASSES[v.classe] ?? v.classe) : '',
-      v.doCurso ? h('span', { class: 'dic-tag dic-unidade', style: `--cor-unidade:${v.cor}` }, v.unidadeEmoji + ' ' + v.unidade) : '',
-      st ? h('span', { class: 'dic-tag dic-status ' + st.id, title: st.texto }, st.emoji + ' ' + st.texto) : ''
-    ),
-    fav
-  );
-}
-
 function botaoRevisao() {
   if (itensAprendidos().length === 0) return '';
   const vencidas = itensVencidos().length;
@@ -1249,11 +955,11 @@ function telaDica(u, l) {
   botao.focus({ preventScroll: true });
 }
 
-function palavrasNovas(itens) {
+export function palavrasNovas(itens) {
   return new Set(itens.filter(i => !estado.itens[i.en]).map(i => i.en));
 }
 
-function semApresentacoes(fila) {
+export function semApresentacoes(fila) {
   return fila.filter(e => e.tipo !== 'apresentacao').length;
 }
 
