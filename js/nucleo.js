@@ -2,7 +2,8 @@
 
 import { temTts } from './audio.js';
 import { h } from './util.js';
-import { telaInicial, repintarTelaAtual } from './app.js';
+import { repintarTelaAtual } from './telas-conta.js';
+import { telaInicial } from './app.js';
 
 export let T = null;
 let treinosProntos = false;
