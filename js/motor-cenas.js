@@ -6,7 +6,7 @@ import { preferirNivel } from './fluencia.js';
 import { h } from './util.js';
 import { app, intervaloDemo, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva, definirIntervaloDemo } from './nucleo.js';
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export function novaCena(cena) {
   return {

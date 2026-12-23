@@ -8,7 +8,7 @@ import { ITENS_NIVEL, ROTULO_NIVEL, corrigirIndice, contarAcertos, nivelDoTeste,
 import { h } from './util.js';
 import { app, intervaloLivre, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva, definirIntervaloLivre } from './nucleo.js';
 import { reconhecerFala, topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala } from './fala-comum.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export let nivelSessao = null;
 export let perguntaSessao = null;

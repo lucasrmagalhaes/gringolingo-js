@@ -10,7 +10,8 @@ import { h } from './util.js';
 import { app, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva } from './nucleo.js';
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala } from './motor-cenas.js';
-import { telaInicial, telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
+import { telaInicial } from './app.js';
 
 export let tecnicoSessao = null;
 export let idiomaSessao = null;

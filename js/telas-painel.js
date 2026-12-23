@@ -13,7 +13,7 @@ import { telaNivel, telaLivres } from './treinos-fluencia.js';
 import { telaRapidos } from './treinos-opiniao.js';
 import { telaContos, telaClaros, telaEnfases } from './treinos-escuta.js';
 import { telaDeslizes } from './treinos-tecnico.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 const LETRAS_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const NOMES_SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];

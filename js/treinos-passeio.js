@@ -6,7 +6,7 @@ import { h } from './util.js';
 import { T, app, telaAtiva, intervaloRevisao, timerDeTela, recAtivo, pararReconhecimento, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva, definirRecAtivo, definirIntervaloRevisao } from './nucleo.js';
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala, listarCena, rotuloCall, formatarMinuto } from './motor-cenas.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export let misturaSessao = null;
 export let sotaqueSessao = null;

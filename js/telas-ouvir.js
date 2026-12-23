@@ -7,7 +7,7 @@ import { h, embaralhar } from './util.js';
 import { app, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
 import { topoVoltar, pintarFim, ligarTeclasDaFala } from './fala-comum.js';
 import { telaPainel } from './telas-painel.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export let pronunciaSessao = null;
 export let ouvidoSessao = null;

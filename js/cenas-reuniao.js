@@ -6,7 +6,7 @@ import { h } from './util.js';
 import { T, app, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
 import { topoVoltar, cartaoComNivel, descartarVoz } from './fala-comum.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista, telaListaFala } from './motor-cenas.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export let relatoSessao = null;
 export let cortesiaSessao = null;

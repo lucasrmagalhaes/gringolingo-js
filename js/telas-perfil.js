@@ -17,7 +17,8 @@ import { atualizarItensExtras } from './telas-dicionario.js';
 import { telaExercicio } from './telas-licao.js';
 import { iniciarPontosFracos, iniciarCaixa } from './telas-revisao.js';
 import { checarGoogle, cartaoConta } from './telas-conta.js';
-import { telaInicial, cartaoIa } from './app.js';
+import { cartaoIa } from './telas-conversa.js';
+import { telaInicial } from './app.js';
 
 export function telaPerfil() {
   limparTela();

@@ -8,7 +8,7 @@ import { podeGravar, urlDaGravacao, soltarUrl, LIMITE_GRAVACAO_MS, rotuloGravaca
 import { h } from './util.js';
 import { app, semRede, atalhosAtivos, profundidade, recAtivo, pararReconhecimento, limparTela, voltarTela, focarTela, calar, definirRecAtivo, definirMostrarResultado, definirTelaAtiva, definirAtalhosAtivos } from './nucleo.js';
 import { telaPainel, telaResumo } from './telas-painel.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export function reconhecerFala(status, entrada) {
   const Reconhecedor = window.SpeechRecognition || window.webkitSpeechRecognition;

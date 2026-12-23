@@ -20,7 +20,7 @@ import { cartaoLote, cartaoSaldo, cartaoPasso, cartaoMaior, cartaoMenor, cartaoD
 import { cartaoBalanco, cartaoFila, cartaoHoje, cartaoEstreia, cartaoSequencia, cartaoComparacao, cartaoPalavra, cartaoGrupo, cartaoEstrela, cartaoAcerto, cartaoPico, cartaoApoio, cartaoNota, cartaoDias, cartaoRitmo, cartaoLacuna, cartaoFalta, cartaoDuracao, cartaoUltima, cartaoPrimeira, cartaoHiato, cartaoCostume, cartaoMarca, cartaoAuge, cartaoSete, cartaoSoma, cartaoPorDia, cartaoParte, cartaoFora, cartaoTotal } from './hub-cartoes-semana.js';
 import { cartaoAusencia, cartaoPratica, cartaoReforco, cartaoRecado, cartaoVez, cartaoRetorno, cartaoFicha, cartaoBaralho, cartaoSombra, cartaoPergunta, cartaoEscuta, cartaoSom, cartaoVerbo, cartaoNumero, cartaoReducao, cartaoExpressao, cartaoIdioma } from './hub-cartoes-memoria.js';
 import { abrirTreino } from './mapa-treinos.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export let filtroHub = { categoria: 'todos', busca: '', estrela: false };
 let uniHub = -1;

@@ -8,7 +8,7 @@ import { h } from './util.js';
 import { app, telaAtiva, intervaloRapido, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva, definirIntervaloRapido } from './nucleo.js';
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala } from './motor-cenas.js';
-import { telaConversa } from './app.js';
+import { telaConversa } from './telas-conversa.js';
 
 export let opiniaoSessao = null;
 export let descreverSessao = null;
