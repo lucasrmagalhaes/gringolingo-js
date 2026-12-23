@@ -139,7 +139,7 @@ describe('trace, scrape e rollup', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.20'/);
     assert.match(data, /versao: '3\.19'/);
-    assert.match(sw, /gringolingo-v159/);
+    assert.match(sw, /gringolingo-v160/);
     assert.match(sw, /\.\/js\/trace\.js/);
     assert.match(turno, /trace\.js/);
     for (const nome of ['pintarTrace', 'pintarScrape', 'pintarRollup']) {
