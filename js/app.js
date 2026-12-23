@@ -1,16 +1,14 @@
 import './armazem.js';
-import { UNIDADES, BADGES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
+import { UNIDADES, BADGES, VERSAO_APP, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia } from './metricas.js';
 import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarDialogo, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirMetaFala, definirMetaMinutos, deslizesVencidos, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, historicoRecente, licoesConcluidas, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES } from './audio.js';
 import { gerarExercicios } from './exercises.js';
-import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
+import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa } from './conversa.js';
 import { noAppAndroid } from './android.js';
-import { SONS, CLIPS, serieFala, resumoFala } from './pronuncia.js';
-import { ROTULO_NIVEL, REDUCOES, FRASAIS, resumoSemana, sugestaoSemana } from './fluencia.js';
-import { IDIOMAS, perguntaDoDia } from './tecnico.js';
-import { NUMEROS } from './ensaio.js';
+import { serieFala, resumoFala } from './pronuncia.js';
+import { ROTULO_NIVEL, resumoSemana, sugestaoSemana } from './fluencia.js';
 import { contarFaladas, lembreteMeta } from './opiniao.js';
 import { diaDaTrilha, textoDoDia } from './trilha.js';
 import { termosDaFala } from './caderno.js';
@@ -18,10 +16,9 @@ import { textoDaJunta } from './grafico.js';
 import { montarAbertas, textoDasAbertas } from './pista.js';
 import { montarMes, textoDoMes } from './visto.js';
 import { textoDaSurpresa } from './facil.js';
-import { somarSemana, textoMinutos, textoGrupo, lembreteMinutos, textoDaAusencia, textoDaPratica, textoDoReforco, textoDoRecado, textoDaVez, textoDoRetorno, textoDaFicha, textoDoBaralho, textoDaSombraDia, textoDaPergunta, textoDaEscuta, textoDoSom, textoDoVerbo, textoDoNumero, textoDaReducao, textoDaExpressao, textoDoIdioma, METAS_MINUTOS } from './semana.js';
+import { somarSemana, textoMinutos, textoGrupo, lembreteMinutos, METAS_MINUTOS } from './semana.js';
 import { filaEspacada } from './espaco.js';
 import { CATEGORIAS as GRUPOS_HUB, TREINOS, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
-import { FRASES } from './frases.js';
 import { dicaDoDia, rotuloChave, textoDoPadrao } from './dicas.js';
 import { h } from './util.js';
 import { nuvemConfigurada, sessaoAtual, entrar, criarConta, sair, baixarProgresso, aoMudarAuth, googleAtivo, entrarComGoogle, vincularGoogle, desvincularGoogle, provedoresDaConta, traduzirErro, apagarConta, SENHA_MINIMA } from './nuvem.js';
@@ -49,21 +46,22 @@ import { futuroSessao, culturaSessao, aumentoSessao, rotaSessao, vivoSessao, pro
 import { telaSprints, pintarSprint, telaSeguros, pintarSeguro, telaMeetups, pintarMeetup, telaRodadas, pintarRodada, telaMigras, pintarMigra, telaEstreias, pintarEstreia, telaPokers, pintarPoker, telaLeigos, pintarLeigo, telaRecrutas, pintarRecruta, telaCulpas, pintarCulpa, telaRaios, pintarRaio, telaOfertas, pintarOferta, telaPedidos, pintarPedido, telaCoberturas, pintarCobertura, telaLooms, pintarLoom, telaGraficos, pintarGrafico, telaHandoffs, pintarHandoff, telaElevadores, pintarElevador, sprintSessao, seguroSessao, meetupSessao, rodadaSessao, migraSessao, estreiaSessao, pokerSessao, leigoSessao, recrutaSessao, culpaSessao, raioSessao, ofertaSessao, pedidoSessao, coberturaSessao, loomSessao, graficoSessao, handoffSessao, elevadorSessao } from './cenas-equipe.js';
 import { gestorSessao, finalSessao, viagemSessao, linhaSessao, slackSessao, socialSessao, termoSessao, salarioSessao, projetoSessao, falhaSessao, mentoriaSessao, socorroSessao, palestraSessao, duvidaSessao, sinalSessao, sistemaSessao, codigoSessao, colegaSessao, modeloSessao, furoSessao, rotinaSessao, telaSistemas, pintarSistema, telaCodigos, pintarCodigo, telaColegas, pintarColega, telaModelos, pintarModelo, telaFuros, pintarFuro, telaRotinas, pintarRotina, telaPalestras, pintarPalestra, telaDuvidas, pintarDuvida, telaSinais, pintarSinal, telaFalhas, pintarFalha, telaMentorias, pintarMentoria, telaSocorros, pintarSocorro, telaSalarios, pintarSalario, telaProjetos, pintarProjeto, telaLinhas, pintarLinha, telaSlacks, pintarSlack, telaSociais, pintarSocial, telaTermos, pintarTermo, telaGestores, pintarGestor, telaFinais, pintarFinal, telaViagens, pintarViagem } from './cenas-cotidiano.js';
 import { relatoSessao, cortesiaSessao, aquecerSessao, demoSessao, prazoSessao, starSessao, decisaoSessao, parSessao, plantaoSessao, retroSessao, chegadaSessao, ligacaoSessao, estimativaSessao, consensoSessao, atendimentoSessao, requisitoSessao, metricaSessao, aprendizadoSessao, telaRelatos, pintarRelato, telaCortesias, pintarCortesia, telaAquecer, pintarAquecer, telaDecisoes, pintarDecisao, telaPares, pintarPar, telaPlantoes, pintarPlantao, telaEstimativas, pintarEstimativa, telaConsensos, pintarConsenso, telaAtendimentos, pintarAtendimento, telaRequisitos, pintarRequisito, telaMetricas, pintarMetrica, telaAprendizados, pintarAprendizado, telaRetros, pintarRetro, telaChegadas, pintarChegada, telaLigacoes, pintarLigacao, telaDemos, pintarDemo, telaPrazos, pintarPrazo, telaStars, pintarStar } from './cenas-reuniao.js';
-import { nivelSessao, perguntaSessao, reducaoSessao, frasalSessao, livreSessao, telaNivel, pintarNivel, telaPerguntas, pintarPergunta, telaReducoes, abrirReducao, pintarReducao, telaFrasais, abrirFrasal, pintarFrasal, telaLivres, pintarLivre } from './treinos-fluencia.js';
-import { pronunciaSessao, ouvidoSessao, telaPronuncia, abrirPronuncia, pintarPronuncia, telaOuvido, abrirOuvido, pintarOuvido } from './telas-ouvir.js';
+import { nivelSessao, perguntaSessao, reducaoSessao, frasalSessao, livreSessao, telaNivel, pintarNivel, telaPerguntas, pintarPergunta, telaReducoes, pintarReducao, telaFrasais, pintarFrasal, telaLivres, pintarLivre } from './treinos-fluencia.js';
+import { pronunciaSessao, ouvidoSessao, telaPronuncia, pintarPronuncia, telaOuvido, pintarOuvido } from './telas-ouvir.js';
 import { opiniaoSessao, descreverSessao, rapidoSessao, telaOpinioes, pintarOpiniao, telaDescricoes, pintarDescrever, telaRapidos, pintarRapido } from './treinos-opiniao.js';
-import { remotoSessao, contoSessao, numeroSessao, claroSessao, enfaseSessao, telaRemoto, pintarRemoto, telaContos, pintarConto, telaNumeros, abrirNumero, pintarNumero, telaClaros, pintarClaro, telaEnfases, pintarEnfase } from './treinos-escuta.js';
-import { tecnicoSessao, idiomaSessao, diaSessao, deslizeSessao, espacoSessao, telaTecnicos, pintarTecnico, telaIdiomas, abrirIdioma, pintarIdioma, cartaoPerguntaDia, telaPerguntaDia, pintarPerguntaDia, cartaoDeslizes, telaDeslizes, pintarDeslize, telaEspacos, pintarEspaco } from './treinos-tecnico.js';
+import { remotoSessao, contoSessao, numeroSessao, claroSessao, enfaseSessao, telaRemoto, pintarRemoto, telaContos, pintarConto, telaNumeros, pintarNumero, telaClaros, pintarClaro, telaEnfases, pintarEnfase } from './treinos-escuta.js';
+import { tecnicoSessao, idiomaSessao, diaSessao, deslizeSessao, espacoSessao, telaTecnicos, pintarTecnico, telaIdiomas, pintarIdioma, cartaoPerguntaDia, telaPerguntaDia, pintarPerguntaDia, cartaoDeslizes, telaDeslizes, pintarDeslize, telaEspacos, pintarEspaco } from './treinos-tecnico.js';
 import { misturaSessao, sotaqueSessao, desafioSessao, passeioSessao, telaPasseio, pintarPasseio, telaSotaques, pintarSotaque, telaDesafio, pintarDesafio, telaMisturas, pintarMistura } from './treinos-passeio.js';
-import { sombraSessao, abrirSombra, pintarSombra, categoriaAtual, pratica, falaSessao, telaFrases, telaCategoria, abrirPratica, pintarPratica, abrirFala, pintarFala, definirSombraSessao } from './telas-frases.js';
+import { sombraSessao, abrirSombra, pintarSombra, categoriaAtual, pratica, falaSessao, telaFrases, telaCategoria, pintarPratica, abrirFala, pintarFala } from './telas-frases.js';
 import { telaPapo, pintarPapo, telaSimulado, pintarSimulado, telaCompleta, pintarCompleta, telaFoco, pintarFoco, telaSombra, telaCaderno, pintarCaderno, planoDaJunta, telaJunta, pintarJunta, telaMes, telaSurpresa, telaAbertas, pintarAberta, simuladoSessao, papoSessao, completaSessao, focoSessao } from './treinos-montados.js';
 import { cartaoSobre, telaPrivacidade, telaNovidades, registrarServiceWorker, telaDebug, avisarMetricas } from './telas-sistema.js';
 import { botaoVocabulario, telaVocabulario, atualizarItensExtras, botaoDicionario, telaDicionario } from './telas-dicionario.js';
-import { iniciarHistoria, iniciarChefao, iniciarLicao, iniciarRevisao, telaExercicio } from './telas-licao.js';
+import { iniciarHistoria, iniciarChefao, iniciarLicao, telaExercicio } from './telas-licao.js';
 import { lerDesafio, bannerDesafio } from './telas-resultado.js';
-import { botaoPontosFracos, iniciarPontosFracos, botaoMinhaLista, botaoEscuta, iniciarCaixa, botaoRelampago, botaoVerbos, iniciarVerbos, botaoRevisao } from './telas-revisao.js';
+import { botaoPontosFracos, iniciarPontosFracos, botaoMinhaLista, botaoEscuta, iniciarCaixa, botaoRelampago, botaoVerbos, botaoRevisao } from './telas-revisao.js';
 import { cartaoLote, cartaoSaldo, cartaoPasso, cartaoMaior, cartaoMenor, cartaoDiferenca, cartaoMeio, cartaoVariedade, cartaoModa, cartaoRepeticao, cartaoExtensao, cartaoVao, cartaoProporcao, cartaoCobertura, cartaoIntervalo, cartaoCadencia, cartaoDensidade, cartaoPeso, cartaoSobra, cartaoResto, cartaoGrao, cartaoCurto, cartaoLongo, cartaoSalto, cartaoMediana, cartaoMosaico, cartaoTurno, cartaoVirada, cartaoFaixa, cartaoAbertura, cartaoEstacao, cartaoFecho } from './hub-cartoes-ritmo.js';
 import { cartaoBalanco, cartaoFila, cartaoHoje, cartaoEstreia, cartaoSequencia, cartaoComparacao, cartaoPalavra, cartaoGrupo, cartaoEstrela, cartaoAcerto, cartaoPico, cartaoApoio, cartaoNota, cartaoDias, cartaoRitmo, cartaoLacuna, cartaoFalta, cartaoDuracao, cartaoUltima, cartaoPrimeira, cartaoHiato, cartaoCostume, cartaoMarca, cartaoAuge, cartaoSete, cartaoSoma, cartaoPorDia, cartaoParte, cartaoFora, cartaoTotal } from './hub-cartoes-semana.js';
+import { cartaoAusencia, cartaoPratica, cartaoReforco, cartaoRecado, cartaoVez, cartaoRetorno, cartaoFicha, cartaoBaralho, cartaoSombra, cartaoPergunta, cartaoEscuta, cartaoSom, cartaoVerbo, cartaoNumero, cartaoReducao, cartaoExpressao, cartaoIdioma } from './hub-cartoes-memoria.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -2687,387 +2685,6 @@ function cartaoTrilha(info) {
     info.concluida
       ? h('button', { class: 'btn btn-branco', type: 'button', onclick: recomecarTrilha }, 'RECOMEÇAR')
       : ''
-  );
-}
-
-function cartaoAusencia() {
-  const info = textoDaAusencia(estado.painel, diaLocalAgora());
-  const verGrupo = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick() {
-      filtroHub = { ...filtroHub, categoria: info.id, busca: '', estrela: false };
-      pintarListaHub();
-      document.getElementById('lista-hub')?.scrollIntoView({ block: 'start' });
-    }
-  }, 'VER O GRUPO') : '';
-  const verSemana = !info.id && typeof info.dias === 'number' ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino('semana')
-  }, 'VER A SEMANA') : '';
-  return h('div', {
-    id: 'fala-ausencia',
-    class: 'card fala-ausencia',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A ausência'),
-    h('p', {}, info.texto),
-    verGrupo,
-    verSemana
-  );
-}
-
-function cartaoPratica() {
-  const info = textoDaPratica(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
-  const comecar = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino(info.id)
-  }, 'COMEÇAR') : '';
-  const verSemana = !info.id && typeof info.dias === 'number' ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino('semana')
-  }, 'VER A SEMANA') : '';
-  return h('div', {
-    id: 'fala-pratica',
-    class: 'card fala-pratica',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A prática'),
-    h('p', {}, info.texto),
-    comecar,
-    verSemana
-  );
-}
-
-function cartaoReforco() {
-  const info = textoDoReforco(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
-  const comecar = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino(info.id)
-  }, 'COMEÇAR') : '';
-  const verSemana = !info.id && typeof info.dias === 'number' ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino('semana')
-  }, 'VER A SEMANA') : '';
-  return h('div', {
-    id: 'fala-reforco',
-    class: 'card fala-reforco',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O reforço'),
-    h('p', {}, info.texto),
-    comecar,
-    verSemana
-  );
-}
-
-function cartaoRecado() {
-  const info = textoDoRecado(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
-  const comecar = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino(info.id)
-  }, 'COMEÇAR') : '';
-  const verSemana = !info.id && typeof info.dias === 'number' ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino('semana')
-  }, 'VER A SEMANA') : '';
-  return h('div', {
-    id: 'fala-recado',
-    class: 'card fala-recado',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O recado'),
-    h('p', {}, info.texto),
-    comecar,
-    verSemana
-  );
-}
-
-function cartaoVez() {
-  const info = textoDaVez(TREINOS, estado.estrelas, estado.stats);
-  const comecar = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino(info.id)
-  }, 'COMEÇAR') : '';
-  return h('div', {
-    id: 'fala-vez',
-    class: 'card fala-vez',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A vez'),
-    h('p', {}, info.texto),
-    comecar
-  );
-}
-
-function cartaoRetorno() {
-  const info = textoDoRetorno(estado.agendaFala, diaLocalAgora(), estado.errosFala);
-  const comecar = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirTreino(info.id)
-  }, 'COMEÇAR') : '';
-  return h('div', {
-    id: 'fala-retorno',
-    class: 'card fala-retorno',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O retorno'),
-    h('p', {}, info.texto),
-    comecar
-  );
-}
-
-function cartaoFicha() {
-  const info = textoDaFicha(fichasDaMemoria(), diaLocalAgora());
-  const comecar = info.en ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => iniciarRevisao()
-  }, 'COMEÇAR') : '';
-  return h('div', {
-    id: 'fala-ficha',
-    class: 'card fala-ficha',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A ficha'),
-    h('p', {}, info.texto),
-    comecar
-  );
-}
-
-function fichasDaMemoria() {
-  return itensAprendidos().map(item => {
-    const agenda = item && estado.itens[item.en];
-    return {
-      en: item && item.en,
-      pt: item && typeof item.pt === 'string' ? item.pt : '',
-      proxima: agenda && typeof agenda.proxima === 'string' ? agenda.proxima : '',
-      caixa: agenda ? Number(agenda.caixa) || 0 : 0
-    };
-  });
-}
-
-function cartaoBaralho() {
-  const info = textoDoBaralho(FRASES, estado.itens, diaLocalAgora());
-  const comecar = info.en ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick() {
-      const frase = FRASES.find(f => f.en === info.en);
-      if (frase) abrirPratica([frase], 'frases');
-      else telaFrases();
-    }
-  }, 'COMEÇAR') : '';
-  return h('div', {
-    id: 'fala-baralho',
-    class: 'card fala-baralho',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O baralho'),
-    h('p', {}, info.texto),
-    comecar
-  );
-}
-
-function cartaoSombra() {
-  const info = textoDaSombraDia(FRASES_SOMBRA, diaLocalAgora());
-  const ouvir = info.en ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick() {
-      definirSombraSessao({
-        frases: [{ en: info.en, pt: info.pt }],
-        i: 0,
-        notas: [],
-        erros: [],
-        feedback: null,
-        revelado: false,
-        concluido: false,
-        fim: null,
-        origem: 'sombra'
-      });
-      pintarSombra();
-    }
-  }, 'OUVIR') : '';
-  return h('div', {
-    id: 'fala-sombra',
-    class: 'card fala-sombra',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A sombra'),
-    h('p', {}, info.texto),
-    ouvir
-  );
-}
-
-function cartaoPergunta() {
-  const info = textoDaPergunta(perguntaDoDia(diaLocalAgora()));
-  const responder = info.en ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => telaPerguntaDia()
-  }, 'RESPONDER') : '';
-  return h('div', {
-    id: 'fala-pergunta',
-    class: 'card fala-pergunta',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A pergunta'),
-    h('p', {}, info.texto),
-    responder
-  );
-}
-
-function cartaoEscuta() {
-  const info = textoDaEscuta(CLIPS, diaLocalAgora());
-  const ouvir = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirOuvido([info.id])
-  }, 'OUVIR') : '';
-  return h('div', {
-    id: 'fala-escuta',
-    class: 'card fala-escuta',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A escuta'),
-    h('p', {}, info.texto),
-    ouvir
-  );
-}
-
-function cartaoSom() {
-  const info = textoDoSom(SONS, diaLocalAgora());
-  const treinar = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirPronuncia(info.id)
-  }, 'TREINAR') : '';
-  return h('div', {
-    id: 'fala-som',
-    class: 'card fala-som',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O som'),
-    h('p', {}, info.texto),
-    treinar
-  );
-}
-
-function cartaoVerbo() {
-  const info = textoDoVerbo(VERBOS, SUJEITOS, diaLocalAgora());
-  const conjugar = info.en ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => iniciarVerbos()
-  }, 'CONJUGAR') : '';
-  return h('div', {
-    id: 'fala-verbo',
-    class: 'card fala-verbo',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O verbo'),
-    h('p', {}, info.texto),
-    conjugar
-  );
-}
-
-function cartaoNumero() {
-  const info = textoDoNumero(NUMEROS, diaLocalAgora());
-  const escolher = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirNumero(info.id)
-  }, 'ESCOLHER') : '';
-  return h('div', {
-    id: 'fala-numero',
-    class: 'card fala-numero',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O número'),
-    h('p', {}, info.texto),
-    escolher
-  );
-}
-
-function cartaoReducao() {
-  const info = textoDaReducao(REDUCOES, diaLocalAgora());
-  const expandir = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirReducao(info.id)
-  }, 'EXPANDIR') : '';
-  return h('div', {
-    id: 'fala-reducao',
-    class: 'card fala-reducao',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A redução'),
-    h('p', {}, info.texto),
-    expandir
-  );
-}
-
-function cartaoExpressao() {
-  const info = textoDaExpressao(FRASAIS, diaLocalAgora());
-  const dizer = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    onclick: () => abrirFrasal(info.id)
-  }, 'DIZER') : '';
-  return h('div', {
-    id: 'fala-expressao',
-    class: 'card fala-expressao',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'A expressão'),
-    h('p', {}, info.texto),
-    dizer
-  );
-}
-
-function cartaoIdioma() {
-  const info = textoDoIdioma(IDIOMAS, diaLocalAgora());
-  const dizer = info.id ? h('button', {
-    class: 'btn btn-branco',
-    type: 'button',
-    'aria-label': `Dizer ${info.titulo}`,
-    onclick: () => abrirIdioma(info.id)
-  }, 'DIZER') : '';
-  return h('div', {
-    id: 'fala-idioma',
-    class: 'card fala-idioma',
-    role: 'region',
-    'aria-label': info.texto
-  },
-    h('div', { class: 'nivel-titulo' }, 'O idiom'),
-    h('p', {}, info.texto),
-    dizer
   );
 }
 
