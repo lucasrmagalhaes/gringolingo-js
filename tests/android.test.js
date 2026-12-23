@@ -52,6 +52,7 @@ describe('páginas públicas da Play Store', () => {
     assert.match(exclusao, /<h1>Excluir a conta do GringoLingo<\/h1>/);
     assert.ok(politica.includes('href="excluir-conta.html"'));
     assert.ok(exclusao.includes('href="privacidade.html"'));
+    for (const pagina of [politica, exclusao]) assert.match(pagina, /href="mailto:[^"@]+@[^"]+"/);
     const app = ler('js/app.js');
     assert.ok(app.includes("href: 'privacidade.html'") && app.includes("href: 'excluir-conta.html'"));
   });
