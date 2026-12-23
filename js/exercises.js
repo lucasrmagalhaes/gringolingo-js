@@ -395,6 +395,14 @@ function montarEscolha(ex, cb) {
   };
 }
 
+// O preventDefault impede que o mesmo Enter também acione o CONTINUAR que
+// aparece (e ganha foco) assim que a resposta é corrigida.
+function enviarComEnter(e, campo, cb) {
+  if (e.repeat || !campo.value.trim()) return;
+  e.preventDefault();
+  cb.aoEnter();
+}
+
 function montarDigitar(ex, cb) {
   const input = h('input', {
     class: 'entrada',
@@ -407,7 +415,7 @@ function montarDigitar(ex, cb) {
   });
   input.addEventListener('input', () => cb.aoMudar(input.value.trim().length > 0));
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && input.value.trim()) cb.aoEnter();
+    if (e.key === 'Enter') enviarComEnter(e, input, cb);
   });
   if (ex.soAudio) setTimeout(() => falar(ex.item.en), 350);
   const el = h('div', {},
@@ -460,7 +468,7 @@ function montarFalar(ex, cb) {
   const textoAtual = () => (ouvido || escrita.value || '').trim();
   escrita.addEventListener('input', () => cb.aoMudar(textoAtual().length > 0));
   escrita.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && escrita.value.trim()) cb.aoEnter();
+    if (e.key === 'Enter' && !trancado) enviarComEnter(e, escrita, cb);
   });
   const abrirEscrita = mensagem => {
     status.textContent = mensagem;
