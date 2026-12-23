@@ -36,6 +36,7 @@ const ESSENCIAIS = [
   './js/treinos-opiniao.js',
   './js/treinos-escuta.js',
   './js/treinos-tecnico.js',
+  './js/treinos-passeio.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',
