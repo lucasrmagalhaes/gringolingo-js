@@ -2,7 +2,7 @@ import './armazem.js';
 import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarGestor, registrarFinal, registrarViagem, registrarMistura, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarSimulado, registrarModelo, registrarFuro, registrarRotina, registrarPapo, registrarEspaco, registrarSprint, registrarSeguro, registrarMeetup, registrarCompleta, registrarRodada, registrarMigra, registrarEstreia, registrarFoco, registrarPoker, registrarLeigo, registrarRecruta, registrarCulpa, registrarRaio, registrarOferta, registrarPedido, registrarCobertura, registrarLoom, registrarCaderno, registrarGrafico, registrarHandoff, registrarElevador, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarGestor, registrarFinal, registrarViagem, registrarMistura, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarSimulado, registrarModelo, registrarFuro, registrarRotina, registrarPapo, registrarEspaco, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, falarSequencia, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES, falarComLocale, falarTrechos } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
@@ -13,8 +13,8 @@ import { CENAS_TECNICAS, cenaTecnicaPorId, avaliarTecnico, IDIOMAS, idiomaPorId,
 import { ENTREVISTA, avaliarEntrevista, CONTOS, contoPorId, avaliarConto, avaliarDeslize, NUMEROS, numeroPorId } from './ensaio.js';
 import { OPINIOES, opiniaoPorId, avaliarOpiniao, CENAS_FALA, cenaPorId, avaliarCena, RAPIDOS, rapidoPorId, avaliarRapido, SEGUNDOS_RAPIDO, contarFaladas, lembreteMeta } from './opiniao.js';
 import { diaDaTrilha, textoDoDia } from './trilha.js';
-import { PEDIDOS, pedidoPorId, avaliarPedido, COBERTURAS, coberturaPorId, avaliarCobertura, LOOMS, loomPorId, avaliarLoom, termosDaFala, textoDaPalavra, avaliarPalavra } from './caderno.js';
-import { GRAFICOS, graficoPorId, avaliarGrafico, HANDOFFS, handoffPorId, avaliarHandoff, ELEVADORES, elevadorPorId, avaliarElevador, montarJunta, textoDaJunta, avaliarPassoJunta } from './grafico.js';
+import { termosDaFala, textoDaPalavra, avaliarPalavra } from './caderno.js';
+import { montarJunta, textoDaJunta, avaliarPassoJunta } from './grafico.js';
 import { montarAbertas, avaliarAberta, textoDaAberta, textoDasAbertas, textoDoPreenchimento, textoDosConectores } from './pista.js';
 import { montarMes, textoDoMes, textoDaSemana, rotuloSemana } from './visto.js';
 import { textoDaSurpresa, textoDoRecorde } from './facil.js';
@@ -50,6 +50,7 @@ import { telaBlooms, pintarBloom, telaCucos, pintarCuco, telaEsbocos, pintarEsbo
 import { telaShards, pintarShard, telaRebalances, pintarRebalance, telaSplits, pintarSplit, telaWatermarks, pintarWatermark, telaBarriers, pintarBarrier, telaAligns, pintarAlign, telaWitnesses, pintarWitness, telaVoters, pintarVoter, telaLearners, pintarLearner, telaChecksums, pintarChecksum, telaBulkheads, pintarBulkhead, telaFallbacks, pintarFallback, telaTombstones, pintarTombstone, telaPurges, pintarPurge, telaReclaims, pintarReclaim, telaJournals, pintarJournal, telaSegments, pintarSegment, telaSpills, pintarSpill, telaStripes, pintarStripe, telaParities, pintarParity, telaRebuilds, pintarRebuild, telaEpochs, pintarEpoch, telaBallots, pintarBallot, telaFences, pintarFence, shardSessao, rebalanceSessao, splitSessao, watermarkSessao, barrierSessao, alignSessao, witnessSessao, voterSessao, learnerSessao, checksumSessao, bulkheadSessao, fallbackSessao, tombstoneSessao, purgeSessao, reclaimSessao, journalSessao, segmentSessao, spillSessao, stripeSessao, paritySessao, rebuildSessao, epochSessao, ballotSessao, fenceSessao } from './cenas-shards.js';
 import { telaPistas, pintarPista, telaCalmas, pintarCalma, telaFolgas, pintarFolga, telaRespeitos, pintarRespeito, telaDebitos, pintarDebito, telaIndicacoes, pintarIndicacao, telaUx, pintarUx, telaForum, pintarForum, telaVisto, pintarVisto, telaFacils, pintarFacil, telaStacks, pintarStack, telaSabados, pintarSabado, pistaSessao, calmaSessao, folgaSessao, respeitoSessao, debitoSessao, indicacaoSessao, uxSessao, forumSessao, vistoSessao, facilSessao, stackSessao, sabadoSessao } from './cenas-vida.js';
 import { futuroSessao, culturaSessao, aumentoSessao, rotaSessao, vivoSessao, produtoSessao, fechoSessao, mapaSessao, duroSessao, propostaSessao, narraSessao, bancoSessao, recusaSessao, telaCulturas, pintarCultura, telaAumentos, pintarAumento, telaRotas, pintarRota, telaVivos, pintarVivo, telaProdutos, pintarProduto, telaFechos, pintarFecho, telaNarras, pintarNarra, telaBancos, pintarBanco, telaRecusas, pintarRecusa, telaMapas, pintarMapa, telaDuros, pintarDuro, telaPropostas, pintarProposta, telaFuturos, pintarFuturo } from './cenas-carreira.js';
+import { telaSprints, pintarSprint, telaSeguros, pintarSeguro, telaMeetups, pintarMeetup, telaRodadas, pintarRodada, telaMigras, pintarMigra, telaEstreias, pintarEstreia, telaPokers, pintarPoker, telaLeigos, pintarLeigo, telaRecrutas, pintarRecruta, telaCulpas, pintarCulpa, telaRaios, pintarRaio, telaOfertas, pintarOferta, telaPedidos, pintarPedido, telaCoberturas, pintarCobertura, telaLooms, pintarLoom, telaGraficos, pintarGrafico, telaHandoffs, pintarHandoff, telaElevadores, pintarElevador, sprintSessao, seguroSessao, meetupSessao, rodadaSessao, migraSessao, estreiaSessao, pokerSessao, leigoSessao, recrutaSessao, culpaSessao, raioSessao, ofertaSessao, pedidoSessao, coberturaSessao, loomSessao, graficoSessao, handoffSessao, elevadorSessao } from './cenas-equipe.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -2469,84 +2470,6 @@ function pintarSimulado() {
   });
 }
 
-function telaSprints() {
-  listarCena(
-    'sprint',
-    '🖥️ Demo da sprint',
-    subCena('o que saiu e a pergunta que você não esperava'),
-    T.SPRINTS,
-    abrirSprint,
-    valor => { sprintSessao = valor; }
-  );
-}
-
-function abrirSprint(id) {
-  abrirCenaLista(id, T.sprintPorId, cena => { sprintSessao = cena; }, pintarSprint, telaSprints);
-}
-
-function pintarSprint() {
-  pintarCenaLista(sprintSessao, {
-    rota: 'sprint',
-    aoLista: telaSprints,
-    repintar: pintarSprint,
-    avaliar: T.avaliarSprint,
-    registrar: registrarSprint,
-    tituloFim: 'Sprint dita!'
-  });
-}
-
-function telaSeguros() {
-  listarCena(
-    'seguro',
-    '🔐 A decisão segura',
-    subCena('o risco e o plano'),
-    T.SEGUROS,
-    abrirSeguro,
-    valor => { seguroSessao = valor; }
-  );
-}
-
-function abrirSeguro(id) {
-  abrirCenaLista(id, T.seguroPorId, cena => { seguroSessao = cena; }, pintarSeguro, telaSeguros);
-}
-
-function pintarSeguro() {
-  pintarCenaLista(seguroSessao, {
-    rota: 'seguro',
-    aoLista: telaSeguros,
-    repintar: pintarSeguro,
-    avaliar: T.avaliarSeguro,
-    registrar: registrarSeguro,
-    tituloFim: 'Decisão dita!'
-  });
-}
-
-function telaMeetups() {
-  listarCena(
-    'meetup',
-    '🎫 No meetup',
-    subCena('o oi e o assunto'),
-    T.MEETUPS,
-    abrirMeetup,
-    valor => { meetupSessao = valor; }
-  );
-}
-
-function abrirMeetup(id) {
-  abrirCenaLista(id, T.meetupPorId, cena => { meetupSessao = cena; }, pintarMeetup, telaMeetups);
-}
-
-function pintarMeetup() {
-  pintarCenaLista(meetupSessao, {
-    rota: 'meetup',
-    aoLista: telaMeetups,
-    repintar: pintarMeetup,
-    avaliar: T.avaliarMeetup,
-    registrar: registrarMeetup,
-    tituloFim: 'Contato feito!'
-  });
-}
-
 function telaCompleta() {
   calar();
   limparTela();
@@ -2588,84 +2511,6 @@ function pintarCompleta() {
     tituloFim: 'Entrevista feita!',
     sub: nota => T.faixaDaCompleta(nota),
     rotulo: s => `Treino ${s.i + 1} de ${s.cena.rodadas.length} · ${s.cena.rodadas[s.i].etapa}`
-  });
-}
-
-function telaRodadas() {
-  listarCena(
-    'rodada',
-    '📝 A mesa da retro',
-    'Três falas: o fato, o ajuste e o dono. A frase modelo só aparece depois.',
-    T.MESAS,
-    abrirRodada,
-    valor => { rodadaSessao = valor; }
-  );
-}
-
-function abrirRodada(id) {
-  abrirCenaLista(id, T.mesaPorId, cena => { rodadaSessao = cena; }, pintarRodada, telaRodadas);
-}
-
-function pintarRodada() {
-  pintarCenaLista(rodadaSessao, {
-    rota: 'rodada',
-    aoLista: telaRodadas,
-    repintar: pintarRodada,
-    avaliar: T.avaliarMesa,
-    registrar: registrarRodada,
-    tituloFim: 'Mesa feita!'
-  });
-}
-
-function telaMigras() {
-  listarCena(
-    'migra',
-    '🚚 A migração',
-    subCena('a mudança e o risco'),
-    T.MIGRAS,
-    abrirMigra,
-    valor => { migraSessao = valor; }
-  );
-}
-
-function abrirMigra(id) {
-  abrirCenaLista(id, T.migraPorId, cena => { migraSessao = cena; }, pintarMigra, telaMigras);
-}
-
-function pintarMigra() {
-  pintarCenaLista(migraSessao, {
-    rota: 'migra',
-    aoLista: telaMigras,
-    repintar: pintarMigra,
-    avaliar: T.avaliarMigra,
-    registrar: registrarMigra,
-    tituloFim: 'Risco dito!'
-  });
-}
-
-function telaEstreias() {
-  listarCena(
-    'estreia',
-    '👋 Primeiro dia',
-    subCena('o oi e o pedido'),
-    T.ESTREIAS,
-    abrirEstreia,
-    valor => { estreiaSessao = valor; }
-  );
-}
-
-function abrirEstreia(id) {
-  abrirCenaLista(id, T.estreiaPorId, cena => { estreiaSessao = cena; }, pintarEstreia, telaEstreias);
-}
-
-function pintarEstreia() {
-  pintarCenaLista(estreiaSessao, {
-    rota: 'estreia',
-    aoLista: telaEstreias,
-    repintar: pintarEstreia,
-    avaliar: T.avaliarEstreia,
-    registrar: registrarEstreia,
-    tituloFim: 'Oi feito!'
   });
 }
 
@@ -2738,242 +2583,8 @@ function pintarFoco() {
   });
 }
 
-function telaPokers() {
-  listarCena(
-    'poker',
-    '🃏 A carta',
-    subCena('a carta e o motivo'),
-    T.POKERS,
-    abrirPoker,
-    valor => { pokerSessao = valor; }
-  );
-}
-
-function abrirPoker(id) {
-  abrirCenaLista(id, T.pokerPorId, cena => { pokerSessao = cena; }, pintarPoker, telaPokers);
-}
-
-function pintarPoker() {
-  pintarCenaLista(pokerSessao, {
-    rota: 'poker',
-    aoLista: telaPokers,
-    repintar: pintarPoker,
-    avaliar: T.avaliarPoker,
-    registrar: registrarPoker,
-    tituloFim: 'Carta dita!'
-  });
-}
-
-function telaLeigos() {
-  listarCena(
-    'leigo',
-    '🧮 A conta da IA',
-    subCena('a conta e o limite'),
-    T.LEIGOS,
-    abrirLeigo,
-    valor => { leigoSessao = valor; }
-  );
-}
-
-function abrirLeigo(id) {
-  abrirCenaLista(id, T.leigoPorId, cena => { leigoSessao = cena; }, pintarLeigo, telaLeigos);
-}
-
-function pintarLeigo() {
-  pintarCenaLista(leigoSessao, {
-    rota: 'leigo',
-    aoLista: telaLeigos,
-    repintar: pintarLeigo,
-    avaliar: T.avaliarLeigo,
-    registrar: registrarLeigo,
-    tituloFim: 'Conta dita!'
-  });
-}
-
-function telaRecrutas() {
-  listarCena(
-    'recruta',
-    '📞 A ligação',
-    subCena('a pretensão e a janela'),
-    T.RECRUTAS,
-    abrirRecruta,
-    valor => { recrutaSessao = valor; }
-  );
-}
-
-function abrirRecruta(id) {
-  abrirCenaLista(id, T.recrutaPorId, cena => { recrutaSessao = cena; }, pintarRecruta, telaRecrutas);
-}
-
-function pintarRecruta() {
-  pintarCenaLista(recrutaSessao, {
-    rota: 'recruta',
-    aoLista: telaRecrutas,
-    repintar: pintarRecruta,
-    avaliar: T.avaliarRecruta,
-    registrar: registrarRecruta,
-    tituloFim: 'Ligação feita!'
-  });
-}
-
-function telaCulpas() {
-  listarCena(
-    'culpa',
-    '🙏 A desculpa',
-    subCena('o erro e o plano'),
-    T.CULPAS,
-    abrirCulpa,
-    valor => { culpaSessao = valor; }
-  );
-}
-
-function abrirCulpa(id) {
-  abrirCenaLista(id, T.culpaPorId, cena => { culpaSessao = cena; }, pintarCulpa, telaCulpas);
-}
-
-function pintarCulpa() {
-  pintarCenaLista(culpaSessao, {
-    rota: 'culpa',
-    aoLista: telaCulpas,
-    repintar: pintarCulpa,
-    avaliar: T.avaliarCulpa,
-    registrar: registrarCulpa,
-    tituloFim: 'Erro assumido!'
-  });
-}
-
-function telaRaios() {
-  listarCena(
-    'raio',
-    '🔦 O relâmpago',
-    subCena('o tempo e o projeto'),
-    T.RAIOS,
-    abrirRaio,
-    valor => { raioSessao = valor; }
-  );
-}
-
-function abrirRaio(id) {
-  abrirCenaLista(id, T.raioPorId, cena => { raioSessao = cena; }, pintarRaio, telaRaios);
-}
-
-function pintarRaio() {
-  pintarCenaLista(raioSessao, {
-    rota: 'raio',
-    aoLista: telaRaios,
-    repintar: pintarRaio,
-    avaliar: T.avaliarRaio,
-    registrar: registrarRaio,
-    tituloFim: 'Relâmpago feito!'
-  });
-}
-
-function telaOfertas() {
-  listarCena(
-    'oferta',
-    '💻 A oferta',
-    subCena('o pedido e a data'),
-    T.OFERTAS,
-    abrirOferta,
-    valor => { ofertaSessao = valor; }
-  );
-}
-
-function abrirOferta(id) {
-  abrirCenaLista(id, T.ofertaPorId, cena => { ofertaSessao = cena; }, pintarOferta, telaOfertas);
-}
-
-function pintarOferta() {
-  pintarCenaLista(ofertaSessao, {
-    rota: 'oferta',
-    aoLista: telaOfertas,
-    repintar: pintarOferta,
-    avaliar: T.avaliarOferta,
-    registrar: registrarOferta,
-    tituloFim: 'Oferta falada!'
-  });
-}
-
 function telaSombra() {
   abrirSombra();
-}
-
-function telaPedidos() {
-  listarCena(
-    'pedido',
-    '🙋 Não entendi',
-    subCena('o pedido e o eco'),
-    PEDIDOS,
-    abrirPedido,
-    valor => { pedidoSessao = valor; }
-  );
-}
-
-function abrirPedido(id) {
-  abrirCenaLista(id, pedidoPorId, cena => { pedidoSessao = cena; }, pintarPedido, telaPedidos);
-}
-
-function pintarPedido() {
-  pintarCenaLista(pedidoSessao, {
-    rota: 'pedido',
-    aoLista: telaPedidos,
-    repintar: pintarPedido,
-    avaliar: avaliarPedido,
-    registrar: registrarPedido,
-    tituloFim: 'Esclareceu!'
-  });
-}
-
-function telaCoberturas() {
-  listarCena(
-    'cobertura',
-    '🧪 A cobertura',
-    subCena('o teste e o caso'),
-    COBERTURAS,
-    abrirCobertura,
-    valor => { coberturaSessao = valor; }
-  );
-}
-
-function abrirCobertura(id) {
-  abrirCenaLista(id, coberturaPorId, cena => { coberturaSessao = cena; }, pintarCobertura, telaCoberturas);
-}
-
-function pintarCobertura() {
-  pintarCenaLista(coberturaSessao, {
-    rota: 'cobertura',
-    aoLista: telaCoberturas,
-    repintar: pintarCobertura,
-    avaliar: avaliarCobertura,
-    registrar: registrarCobertura,
-    tituloFim: 'Cobertura falada!'
-  });
-}
-
-function telaLooms() {
-  listarCena(
-    'loom',
-    '🎥 O vídeo',
-    subCena('o tempo e o link'),
-    LOOMS,
-    abrirLoom,
-    valor => { loomSessao = valor; }
-  );
-}
-
-function abrirLoom(id) {
-  abrirCenaLista(id, loomPorId, cena => { loomSessao = cena; }, pintarLoom, telaLooms);
-}
-
-function pintarLoom() {
-  pintarCenaLista(loomSessao, {
-    rota: 'loom',
-    aoLista: telaLooms,
-    repintar: pintarLoom,
-    avaliar: avaliarLoom,
-    registrar: registrarLoom,
-    tituloFim: 'Vídeo deixado!'
-  });
 }
 
 function telaCaderno() {
@@ -3085,84 +2696,6 @@ function pintarCaderno() {
   app.append(h('div', {}, miolo));
   focarTela();
   if (!cadernoFeedback) campo.entrada.focus();
-}
-
-function telaGraficos() {
-  listarCena(
-    'grafico',
-    '📉 O gráfico',
-    subCena('a leitura e a causa'),
-    GRAFICOS,
-    abrirGrafico,
-    valor => { graficoSessao = valor; }
-  );
-}
-
-function abrirGrafico(id) {
-  abrirCenaLista(id, graficoPorId, cena => { graficoSessao = cena; }, pintarGrafico, telaGraficos);
-}
-
-function pintarGrafico() {
-  pintarCenaLista(graficoSessao, {
-    rota: 'grafico',
-    aoLista: telaGraficos,
-    repintar: pintarGrafico,
-    avaliar: avaliarGrafico,
-    registrar: registrarGrafico,
-    tituloFim: 'Gráfico falado!'
-  });
-}
-
-function telaHandoffs() {
-  listarCena(
-    'handoff',
-    '🕒 O handoff',
-    subCena('o pedido e a nota'),
-    HANDOFFS,
-    abrirHandoff,
-    valor => { handoffSessao = valor; }
-  );
-}
-
-function abrirHandoff(id) {
-  abrirCenaLista(id, handoffPorId, cena => { handoffSessao = cena; }, pintarHandoff, telaHandoffs);
-}
-
-function pintarHandoff() {
-  pintarCenaLista(handoffSessao, {
-    rota: 'handoff',
-    aoLista: telaHandoffs,
-    repintar: pintarHandoff,
-    avaliar: avaliarHandoff,
-    registrar: registrarHandoff,
-    tituloFim: 'Handoff passado!'
-  });
-}
-
-function telaElevadores() {
-  listarCena(
-    'elevador',
-    '🚪 O elevador',
-    subCena('quem você é e o que faz agora'),
-    ELEVADORES,
-    abrirElevador,
-    valor => { elevadorSessao = valor; }
-  );
-}
-
-function abrirElevador(id) {
-  abrirCenaLista(id, elevadorPorId, cena => { elevadorSessao = cena; }, pintarElevador, telaElevadores);
-}
-
-function pintarElevador() {
-  pintarCenaLista(elevadorSessao, {
-    rota: 'elevador',
-    aoLista: telaElevadores,
-    repintar: pintarElevador,
-    avaliar: avaliarElevador,
-    registrar: registrarElevador,
-    tituloFim: 'Elevador feito!'
-  });
 }
 
 function planoDaJunta() {
@@ -5859,29 +5392,11 @@ let furoSessao = null;
 let rotinaSessao = null;
 let papoSessao = null;
 let espacoSessao = null;
-let sprintSessao = null;
-let seguroSessao = null;
-let meetupSessao = null;
 let completaSessao = null;
-let rodadaSessao = null;
-let migraSessao = null;
-let estreiaSessao = null;
 let focoSessao = null;
 let focoEscolhido = 'frontend';
-let pokerSessao = null;
-let leigoSessao = null;
-let recrutaSessao = null;
-let culpaSessao = null;
-let raioSessao = null;
-let ofertaSessao = null;
-let pedidoSessao = null;
-let coberturaSessao = null;
-let loomSessao = null;
 let cadernoPalavra = '';
 let cadernoFeedback = null;
-let graficoSessao = null;
-let handoffSessao = null;
-let elevadorSessao = null;
 let juntaSessao = null;
 let abertaSessao = null;
 let filtroHub = { categoria: 'todos', busca: '', estrela: false };
