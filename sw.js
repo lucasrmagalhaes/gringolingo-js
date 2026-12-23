@@ -10,6 +10,7 @@ const ESSENCIAIS = [
   './js/app.js',
   './js/nucleo.js',
   './js/fala-comum.js',
+  './js/motor-cenas.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',

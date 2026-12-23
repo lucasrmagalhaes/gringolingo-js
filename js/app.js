@@ -30,8 +30,9 @@ import { logSalvo, limparLog, modoDebug, contextoDoLog } from './erros.js';
 import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
 import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
-import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, intervaloLivre, intervaloRapido, intervaloDemo, intervaloRevisao, CHAVE_DESAFIO, timerDeTela, recAtivo, pararReconhecimento, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirIntervaloFala, definirIntervaloLivre, definirRecAtivo, definirIntervaloRevisao, definirIntervaloDemo, definirIntervaloRapido, definirSemRede } from './nucleo.js';
+import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, intervaloLivre, intervaloRapido, intervaloRevisao, CHAVE_DESAFIO, timerDeTela, recAtivo, pararReconhecimento, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirIntervaloFala, definirIntervaloLivre, definirRecAtivo, definirIntervaloRevisao, definirIntervaloRapido, definirSemRede } from './nucleo.js';
 import { reconhecerFala, chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
+import { novaCena, concluirCena, pintarCenaFala, subCena, listarCena, abrirCenaLista, pintarCenaLista, rotuloCall, telaListaFala, formatarMinuto } from './motor-cenas.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -16645,166 +16646,6 @@ function cartaoFonte() {
   );
 }
 
-function novaCena(cena) {
-  return {
-    cena,
-    i: 0,
-    acertos: 0,
-    notas: [],
-    erros: [],
-    feedback: null,
-    concluido: false,
-    fim: null
-  };
-}
-
-function concluirCena(sessao, registrar, cfg) {
-  if (!sessao || sessao.concluido) return pintarFim(sessao?.fim);
-  const total = sessao.cena.rodadas.length;
-  const nota = fecharNota(sessao.notas);
-  const xp = cfg.xpBase + sessao.acertos * cfg.xpAcerto;
-  const evento = registrar({
-    xp,
-    acertos: sessao.acertos,
-    respostas: total,
-    nota,
-    errosFala: sessao.erros,
-    perfeita: false,
-    comboMax: 0
-  });
-  sessao.concluido = true;
-  sessao.fim = {
-    titulo: cfg.titulo,
-    sub: typeof cfg.sub === 'function' ? cfg.sub(nota) : sessao.cena.titulo,
-    nota,
-    xp: xp + (evento.bonusMissoes ?? 0),
-    evento,
-    destino: cfg.destino,
-    painel: true,
-    resumo: true
-  };
-  descartarVoz();
-  pintarFim(sessao.fim);
-}
-
-function pintarCenaFala(sessao, cfg) {
-  if (!sessao || sessao.concluido) return cfg.aoLista();
-  calar();
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva(cfg.rota);
-  registrarRota(cfg.rota);
-  const cena = sessao.cena;
-  const rodada = cena.rodadas[sessao.i];
-  const campo = campoResposta('Escreva em inglês...');
-  const ouvirNpc = () => falar(rodada.npc.en);
-  app.innerHTML = '';
-  const miolo = [
-    topoVoltar(cena.emoji + ' ' + cena.titulo, cfg.aoLista),
-    h('div', { class: 'revisao-sub', role: 'status', 'aria-live': 'polite' }, cfg.rotulo(sessao)),
-    h('div', { class: 'fala fala-npc' },
-      h('div', { class: 'fala-en', lang: 'en' }, rodada.npc.en),
-      h('div', { class: 'fala-pt' }, rodada.npc.pt)
-    )
-  ];
-  if (sessao.feedback) {
-    campo.status.textContent = '';
-    miolo.push(cartaoTutor(sessao.feedback));
-    miolo.push(barraModelo(sessao.feedback.melhor, campo.status));
-    miolo.push(campo.status);
-    miolo.push(h('button', {
-      class: 'btn btn-verde',
-      type: 'button',
-      onclick() {
-        if (sessao.i + 1 >= cena.rodadas.length) cfg.aoConcluir();
-        else {
-          descartarVoz();
-          sessao.i++;
-          sessao.feedback = null;
-          cfg.repintar();
-        }
-      }
-    }, sessao.i + 1 >= cena.rodadas.length ? 'CONCLUIR' : 'PRÓXIMA'));
-  } else {
-    if (rodada.segundos) {
-      miolo.push(h('div', {
-        class: 'cronometro-demo',
-        'data-cronometro-demo': '1',
-        role: 'timer',
-        'aria-label': 'Tempo da fala'
-      }, formatarMinuto(rodada.segundos)));
-      miolo.push(h('p', { class: 'ia-aviso' }, 'Um minuto para apresentar. Quando zerar, ainda dá para enviar.'));
-    }
-    miolo.push(h('p', { class: 'sombra-frase' }, rodada.missao));
-    miolo.push(barraGravar(campo.status));
-    miolo.push(campo.status, campo.mic, campo.entrada);
-    const verificar = h('button', { class: 'btn btn-verde', type: 'button', disabled: true }, 'VERIFICAR');
-    campo.entrada.addEventListener('input', () => {
-      verificar.disabled = !campo.entrada.value.trim();
-    });
-    const enviar = async () => {
-      if (!campo.entrada.value.trim() || sessao.feedback) return;
-      await finalizarGravacao();
-      const aval = cfg.avaliar(rodada, campo.entrada.value);
-      sessao.notas.push(aval.nota);
-      if (aval.ok) {
-        sessao.acertos++;
-        sons.acerto();
-      } else {
-        sons.erro();
-        sessao.erros.push({ en: aval.melhor, pt: rodada.missao });
-      }
-      sessao.feedback = aval;
-      cfg.repintar();
-    };
-    campo.entrada.addEventListener('keydown', e => {
-      if (e.key === 'Enter') enviar();
-    });
-    verificar.addEventListener('click', () => { enviar(); });
-    miolo.push(verificar);
-    timerDeTela(ouvirNpc, 280);
-  }
-  app.append(h('div', {}, miolo));
-  ligarTeclasDaFala();
-  focarTela();
-  if (!sessao.feedback) campo.entrada.focus();
-  if (!sessao.feedback && rodada.segundos) ligarCronometroDemo(rodada.segundos);
-}
-
-function subCena(miolo) {
-  return `Duas falas: ${miolo}. A frase modelo só aparece depois.`;
-}
-
-function listarCena(rota, titulo, aviso, lista, abrir, zerar) {
-  zerar(null);
-  telaListaFala(rota, titulo, aviso, preferirNivel(lista, estado.nivelFala), abrir);
-}
-
-function abrirCenaLista(id, porId, guardar, pintar, aoLista) {
-  const cena = porId(id);
-  if (!cena) return aoLista();
-  descartarVoz();
-  guardar(novaCena(cena));
-  pintar();
-}
-
-function pintarCenaLista(sessao, cfg) {
-  pintarCenaFala(sessao, {
-    rota: cfg.rota,
-    aoLista: cfg.aoLista,
-    repintar: cfg.repintar,
-    avaliar: cfg.avaliar,
-    rotulo: cfg.rotulo || rotuloCall,
-    aoConcluir: () => concluirCena(sessao, cfg.registrar, {
-      xpBase: cfg.xpBase ?? 10,
-      xpAcerto: cfg.xpAcerto ?? 8,
-      titulo: cfg.tituloFim,
-      destino: cfg.aoLista,
-      sub: cfg.sub
-    })
-  });
-}
-
 function telaTecnicos() {
   calar();
   limparTela();
@@ -17562,12 +17403,6 @@ function concluirNumero() {
   pintarFim(numeroSessao.fim);
 }
 
-function rotuloCall(s) {
-  const etapa = s.cena.rodadas[s.i].etapa;
-  const fala = `Fala ${s.i + 1} de ${s.cena.rodadas.length}`;
-  return etapa ? `${etapa} · ${fala} · ${s.cena.nivel}` : `${fala} · ${s.cena.nivel}`;
-}
-
 function telaRelatos() {
   calar();
   limparTela();
@@ -17807,22 +17642,6 @@ function fraseComFoco(item) {
     const limpo = p.toLowerCase().replace(/[^a-z]/g, '');
     return limpo && limpo === foco ? h('strong', {}, p) : p;
   }));
-}
-
-function telaListaFala(rota, titulo, aviso, lista, abrir) {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva(rota);
-  registrarRota(rota);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar(titulo, () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, aviso),
-    ...lista.map(c => cartaoComNivel(c, c.onde, () => abrir(c.id)))
-  );
-  focarTela();
 }
 
 function cartaoPlano() {
@@ -19971,32 +19790,6 @@ function abrirRapido(id) {
     fim: null
   };
   pintarRapido();
-}
-
-function formatarMinuto(total) {
-  const n = Math.max(0, Number(total) || 0);
-  return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
-}
-
-function ligarCronometroDemo(segundos) {
-  clearInterval(intervaloDemo);
-  let resta = Math.max(0, Number(segundos) || 0);
-  const el = document.querySelector('[data-cronometro-demo]');
-  const pintar = () => {
-    if (el) el.textContent = formatarMinuto(resta);
-  };
-  pintar();
-  if (resta <= 0) return;
-  definirIntervaloDemo(setInterval(() => {
-    resta -= 1;
-    if (resta <= 0) {
-      clearInterval(intervaloDemo);
-      definirIntervaloDemo(null);
-      if (el) el.textContent = '0:00';
-      return;
-    }
-    pintar();
-  }, 1000));
 }
 
 function ligarCronometroRapido(aoZero) {
