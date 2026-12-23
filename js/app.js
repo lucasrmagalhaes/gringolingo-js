@@ -1,7 +1,7 @@
 import './armazem.js';
-import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
+import { UNIDADES, MASCOTE, BADGES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
-import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
+import { registrarEvento, registrarAberturaDoDia } from './metricas.js';
 import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirMetaFala, definirMetaMinutos, deslizesVencidos, errosMaisComuns, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
@@ -26,7 +26,7 @@ import { dicaDoDia, dicaContextual, rotuloChave, textoDoPadrao, ROTULOS } from '
 import { h, aleatorio, amostra } from './util.js';
 import { trilhasVocab, progressoTrilha, palavrasVocabAprendidas, temLicaoVocab } from './vocabulario.js';
 import { nuvemConfigurada, sessaoAtual, entrar, criarConta, sair, baixarProgresso, aoMudarAuth, googleAtivo, entrarComGoogle, vincularGoogle, desvincularGoogle, provedoresDaConta, traduzirErro, apagarConta, SENHA_MINIMA } from './nuvem.js';
-import { logSalvo, limparLog, modoDebug, contextoDoLog } from './erros.js';
+import { limparLog, modoDebug, contextoDoLog } from './erros.js';
 import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
 import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
@@ -60,6 +60,7 @@ import { tecnicoSessao, idiomaSessao, diaSessao, deslizeSessao, espacoSessao, te
 import { misturaSessao, sotaqueSessao, desafioSessao, passeioSessao, telaPasseio, pintarPasseio, telaSotaques, pintarSotaque, telaDesafio, pintarDesafio, telaMisturas, pintarMistura } from './treinos-passeio.js';
 import { sombraSessao, abrirSombra, pintarSombra, categoriaAtual, pratica, falaSessao, telaFrases, telaCategoria, abrirPratica, pintarPratica, abrirFala, pintarFala, definirSombraSessao } from './telas-frases.js';
 import { telaPapo, pintarPapo, telaSimulado, pintarSimulado, telaCompleta, pintarCompleta, telaFoco, pintarFoco, telaSombra, telaCaderno, pintarCaderno, planoDaJunta, telaJunta, pintarJunta, telaMes, telaSurpresa, telaAbertas, pintarAberta, simuladoSessao, papoSessao, completaSessao, focoSessao } from './treinos-montados.js';
+import { cartaoSobre, telaPrivacidade, telaNovidades, registrarServiceWorker, telaDebug, avisarMetricas } from './telas-sistema.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -2209,7 +2210,7 @@ export function repintarTelaAtual() {
   else if (telaAtiva === 'login' && usuarioEmail && !document.querySelector('.login .entrada')?.value) telaInicial();
 }
 
-function telaPerfil() {
+export function telaPerfil() {
   limparTela();
   window.scrollTo(0, 0);
   definirTelaAtiva('perfil');
@@ -2398,118 +2399,6 @@ function treinarPadrao(chave) {
     xp: 0, combo: 0, comboMax: 0, erros: [], resultados: new Map(), deslizes: []
   });
   telaExercicio();
-}
-
-function cartaoSobre() {
-  const novo = localStorage.getItem('gringolingo:versao-vista') !== VERSAO_APP;
-  return h('div', { class: 'card sobre-card' },
-    h('div', { class: 'sobre-textos' },
-      h('div', { class: 'nivel-titulo' }, '🦜 Sobre o GringoLingo'),
-      h('div', { class: 'revisao-sub' }, 'Feito em JavaScript puro, sem frameworks: funciona offline, sincroniza na nuvem e é de graça.')
-    ),
-    h('div', { class: 'sobre-botoes' },
-      h('button', {
-        class: 'pilula btn-perfil' + (novo ? ' pilula-fogo' : ''),
-        type: 'button',
-        onclick: telaNovidades
-      }, (novo ? '✨ ' : '') + 'v' + VERSAO_APP),
-      h('button', { class: 'pilula btn-perfil', type: 'button', onclick: telaPrivacidade }, '🔒 Privacidade'),
-      h('a', { class: 'pilula btn-perfil sobre-link', href: 'https://github.com/lucasrmagalhaes/gringolingo-js', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Código fonte. Abre em outra aba.' }, '🐙 Código')
-    )
-  );
-}
-
-function cartaoMetricas() {
-  const ligadas = metricasLigadas();
-  const botao = h('button', { class: 'btn ' + (ligadas ? 'btn-branco' : 'btn-azul'), type: 'button' }, ligadas ? 'DESLIGAR' : 'LIGAR');
-  botao.addEventListener('click', () => {
-    definirMetricas(!ligadas);
-    telaPrivacidade();
-  });
-  return h('div', { class: 'card metricas-card' },
-    h('div', { class: 'metricas-textos' },
-      h('div', { class: 'nivel-titulo' }, '📊 Contagem anônima de uso'),
-      h('div', { class: 'privacidade-linha' }, 'Para saber se o app está sendo usado, ele registra apenas três coisas: que alguém abriu o app hoje, que alguém concluiu uma lição e que alguém instalou o app pelo navegador.'),
-      h('div', { class: 'privacidade-linha' }, 'Não vai junto nenhum identificador. Sem conta, sem cookie, sem localização, sem nada que ligue o registro a você. Nem eu consigo saber que foi você.'),
-      h('div', { class: 'privacidade-linha' }, ligadas ? 'Está ligada. Pode desligar quando quiser.' : 'Está desligada. Nada é enviado.')
-    ),
-    botao
-  );
-}
-
-function telaPrivacidade() {
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('privacidade');
-  registrarRota('privacidade');
-  app.innerHTML = '';
-  const bloco = (titulo, ...linhas) => h('div', { class: 'card' },
-    h('div', { class: 'nivel-titulo' }, titulo),
-    ...linhas.map(l => h('div', { class: 'privacidade-linha' }, l))
-  );
-  app.append(
-    h('div', { class: 'topo' },
-      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela(telaPerfil) }, '← Voltar'),
-      h('div', { class: 'espaco' }),
-      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '🔒 Privacidade')
-    ),
-    bloco('📱 O que fica no seu aparelho',
-      'Todo o seu progresso (XP, streak, estrelas, conquistas, agenda de revisão e os padrões de erro do tutor) mora no armazenamento local do navegador.',
-      'Também ficam aqui a sua escolha de tema, de voz e de velocidade da fala, e o registro de erros do diagnóstico (?debug).',
-      'O registro de erros nunca sai do aparelho: não é enviado para lugar nenhum, e some quando você sai da conta.'
-    ),
-    bloco('☁️ O que vai para a nuvem se você criar conta',
-      'Sem conta, o seu progresso não sai do aparelho.',
-      'Com conta, o Supabase guarda o seu e-mail, um identificador da conta e o mesmo pacote de progresso. Se você entra com Google, ele também envia o seu perfil básico, como nome e foto.',
-      'O app não guarda a sua senha: quem cuida dela é o Supabase Auth. Se você entra com Google, nem senha existe.',
-      'Cada pessoa só enxerga a própria linha. Isso é garantido no banco, não só no aplicativo.'
-    ),
-    bloco('🎤 O que sai quando você usa um recurso',
-      'Microfone: quem transforma a fala em texto é o navegador, que pode enviar o áudio ao serviço de voz dele. O app só recebe o texto, e dá para responder por escrito.',
-      'Comparar a sua voz: a gravação de até 8 segundos fica no aparelho.',
-      ...(noAppAndroid ? [] : ['Parceiro de conversa: se você ligar, as mensagens vão para o Gemini, do Google, com a sua chave.'])
-    ),
-    bloco('🙋 O que você controla',
-      'Exportar: baixe todo o seu progresso em um arquivo JSON, no cartão de Backup do perfil.',
-      'Apagar: o botão "Apagar minha conta" remove a conta e o progresso da nuvem de uma vez, sem passar por ninguém.',
-      'Sair: ao sair da conta, o aparelho é limpo (quando o progresso já está salvo na nuvem).'
-    ),
-    cartaoMetricas(),
-    bloco('🚫 O que o app não faz',
-      'Não usa cookies, nem rastreadores, nem publicidade.',
-      'Não coleta localização, contatos ou qualquer dado além do descrito acima.',
-      'Não vende seus dados. Como em qualquer site, os servidores do app (Vercel ou GitHub Pages, e o Supabase) veem o IP da requisição. O código é aberto. Dá para conferir cada linha.'
-    ),
-    h('div', { class: 'card sobre-botoes' },
-      h('a', { class: 'pilula btn-perfil sobre-link', href: 'privacidade.html' }, 'Política de privacidade'),
-      h('a', { class: 'pilula btn-perfil sobre-link', href: 'excluir-conta.html' }, 'Excluir a conta')
-    )
-  );
-  focarTela();
-}
-
-function telaNovidades() {
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('novidades');
-  registrarRota('novidades');
-  localStorage.setItem('gringolingo:versao-vista', VERSAO_APP);
-  app.innerHTML = '';
-  app.append(
-    h('div', { class: 'topo' },
-      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela(telaPerfil) }, '← Voltar'),
-      h('div', { class: 'espaco' }),
-      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '✨ Novidades')
-    ),
-    ...NOVIDADES.map(n => h('div', { class: 'card' },
-      h('div', { class: 'novidade-cab' },
-        h('span', { class: 'nivel-titulo' }, n.titulo),
-        h('span', { class: 'dic-tag' }, 'v' + n.versao)
-      ),
-      h('ul', { class: 'novidade-lista' }, n.itens.map(i => h('li', {}, i)))
-    ))
-  );
-  focarTela();
 }
 
 const SOTAQUES = {
@@ -3058,100 +2947,6 @@ function confete() {
     else cx.clearRect(0, 0, cv.width, cv.height);
   }
   requestAnimationFrame(tick);
-}
-
-function avisarAtualizacao(registro) {
-  if (document.querySelector('.aviso-versao')) return;
-  const btn = h('button', {
-    class: 'aviso-versao',
-    type: 'button',
-    onclick() {
-      btn.disabled = true;
-      btn.textContent = 'Atualizando…';
-      if (registro.waiting) registro.waiting.postMessage('atualizar');
-      else location.reload();
-    }
-  }, '✨ Nova versão disponível. Tocar para atualizar');
-  document.body.append(btn);
-}
-
-function registrarServiceWorker() {
-  if (!('serviceWorker' in navigator)) return;
-  let recarregou = false;
-  let tinhaControlador = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!tinhaControlador) {
-      tinhaControlador = true;
-      return;
-    }
-    if (recarregou) return;
-    recarregou = true;
-    location.reload();
-  });
-  navigator.serviceWorker.register('./sw.js').then(registro => {
-    const pedirTreinos = sw => { try { sw.postMessage('precache-treinos'); } catch { /* o cache em runtime cobre o buraco */ } };
-    if (registro.active) pedirTreinos(registro.active);
-    else navigator.serviceWorker.ready.then(pronto => { if (pronto.active) pedirTreinos(pronto.active); });
-    if (registro.waiting && navigator.serviceWorker.controller) avisarAtualizacao(registro);
-    registro.addEventListener('updatefound', () => {
-      const novo = registro.installing;
-      if (!novo) return;
-      novo.addEventListener('statechange', () => {
-        if (novo.state === 'installed' && navigator.serviceWorker.controller) avisarAtualizacao(registro);
-      });
-    });
-  }).catch(() => {});
-}
-
-function telaDebug() {
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('debug');
-  registrarRota('debug');
-  const log = logSalvo();
-  app.innerHTML = '';
-  app.append(
-    h('div', { class: 'topo' },
-      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela() }, '← Voltar'),
-      h('div', { class: 'espaco' }),
-      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '🐛 Diagnóstico')
-    ),
-    h('div', { class: 'card' },
-      h('div', { class: 'nivel-titulo' }, `${log.length} erro${log.length === 1 ? '' : 's'} registrado${log.length === 1 ? '' : 's'}`),
-      h('div', { class: 'revisao-sub' }, 'Compartilhe esta tela se algo quebrar. Nada é enviado automaticamente.')
-    ),
-    ...log.slice().reverse().map(e => h('div', { class: 'card debug-item' },
-      h('div', { class: 'debug-quando' }, e.quando + ' · ' + e.origem + ' · tela ' + e.tela),
-      h('div', { class: 'debug-msg' }, e.mensagem),
-      h('div', { class: 'debug-pilha' }, e.pilha)
-    )),
-    h('div', { class: 'resultado-botoes' },
-      h('button', { class: 'btn btn-vermelho', type: 'button', onclick: () => { limparLog(); telaDebug(); } }, 'LIMPAR LOG')
-    )
-  );
-}
-
-function avisarMetricas() {
-  if (!metricasLigadas() || localStorage.getItem('gringolingo:aviso-metricas')) return;
-  try {
-    localStorage.setItem('gringolingo:aviso-metricas', '1');
-  } catch {}
-  const btn = h('button', {
-    class: 'aviso-versao aviso-metricas',
-    type: 'button',
-    'aria-live': 'polite',
-    onclick() {
-      btn.remove();
-      document.body.classList.remove('com-aviso-metricas');
-      telaPrivacidade();
-    }
-  }, '📊 Contamos aberturas de forma anônima. Toque para entender e desligar');
-  document.body.classList.add('com-aviso-metricas');
-  document.body.append(btn);
-  setTimeout(() => {
-    btn.remove();
-    document.body.classList.remove('com-aviso-metricas');
-  }, 12000);
 }
 
 let dialogo = null;
