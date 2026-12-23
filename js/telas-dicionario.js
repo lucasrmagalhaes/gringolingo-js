@@ -9,7 +9,7 @@ import { trilhasVocab, progressoTrilha, palavrasVocabAprendidas, temLicaoVocab }
 import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
 import { ehFavorita, alternarFavorita } from './game.js';
 import { app, telaAtiva, timerDeTela, limparTela, registrarRota, voltarTela, reduzirMovimento, definirTelaAtiva, definirSessao } from './nucleo.js';
-import { palavrasNovas, semApresentacoes, telaExercicio } from './app.js';
+import { palavrasNovas, semApresentacoes, telaExercicio } from './telas-licao.js';
 
 export function botaoVocabulario() {
   if (!estado.stats.licoes) return '';

@@ -8,7 +8,8 @@ import { CATEGORIAS, FRASES, frasesDaCategoria, itemDaFrase, avaliarFrase, escol
 import { h, embaralhar } from './util.js';
 import { app, timerDeTela, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva, definirSessao, definirIntervaloFala } from './nucleo.js';
 import { topoVoltar, campoResposta, cartaoTutor, pintarFim } from './fala-comum.js';
-import { telaInicial, telaExercicio, telaConversa } from './app.js';
+import { telaExercicio } from './telas-licao.js';
+import { telaInicial, telaConversa } from './app.js';
 
 export let sombraSessao = null;
 
