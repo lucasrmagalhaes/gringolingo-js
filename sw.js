@@ -15,6 +15,7 @@ const ESSENCIAIS = [
   './js/cenas-lsm.js',
   './js/cenas-observabilidade.js',
   './js/cenas-entrega.js',
+  './js/cenas-integridade.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',
