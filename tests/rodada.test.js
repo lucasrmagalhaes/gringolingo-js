@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const { MESAS, avaliarMesa, MIGRAS, avaliarMigra, ESTREIAS, avaliarEstreia } = await import('../js/rodada.js');
 const { FOCOS, montarFoco, notaDoFoco, faixaDoFoco } = await import('../js/foco.js');
@@ -315,7 +316,7 @@ describe('retro, migração e entrevista por foco', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     assert.match(data, /versao: '2\.26'/);
     assert.match(data, /versao: '2\.25'/);
@@ -324,23 +325,23 @@ describe('retro, migração e entrevista por foco', () => {
     assert.match(turno, /rodada\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarRodada', 'pintarMigra', 'pintarEstreia', 'pintarFoco']) {
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function textoPasseio'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function textoPasseio'), nome);
     }
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function pintarRodada'), false);
     assert.equal(passeio.includes('function pintarFoco'), false);
     assert.equal(passeio.includes('VERIFICAR'), false);
-    const papo = app.slice(app.indexOf('function telaPapo'), app.indexOf('function telaSimulado'));
+    const papo = fatia(app, 'function telaPapo', 'function telaSimulado');
     assert.match(papo, /function pintarPapo/);
     assert.match(papo, /montarPapo/);
-    const bloco = app.slice(app.indexOf('function telaFoco'), app.indexOf('function cartaoSobre'));
+    const bloco = fatia(app, 'function telaFoco', 'function cartaoSobre');
     assert.match(bloco, /foco-passos/);
     assert.match(bloco, /foco-notas/);
     assert.match(bloco, /aria-pressed/);
     assert.match(bloco, /Ainda não há nota neste aparelho/);
     assert.match(bloco, /faixaDoFoco/);
     assert.equal(bloco.includes('VERIFICAR'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /rodada: telaRodadas/);
     assert.match(mapa, /migra: telaMigras/);
     assert.match(mapa, /estreia: telaEstreias/);

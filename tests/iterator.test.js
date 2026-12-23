@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   ITERATORS, avaliarIterator, PAGERS, avaliarPager, EVICTS, avaliarEvict
@@ -196,7 +197,7 @@ describe('iterator, pager e evict', () => {
   test('a versão 3.16 deixa o iterator fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.24'/);
@@ -207,17 +208,17 @@ describe('iterator, pager e evict', () => {
     assert.match(turno, /iterator\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarIterator', 'pintarPager', 'pintarEvict']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarThrottle'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarThrottle'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaIterators'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaIterators', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /iterator: telaIterators/);
     assert.match(mapa, /pager: telaPagers/);
     assert.match(mapa, /evict: telaEvicts/);
-    const idioma = app.slice(app.indexOf('function cartaoIdioma('), app.indexOf('function blocoFluencia'));
+    const idioma = fatia(app, 'function cartaoIdioma(', 'function blocoFluencia');
     assert.match(idioma, /fala-idioma/);
     assert.match(idioma, /'O idiom'/);
     assert.match(idioma, /DIZER/);
@@ -232,7 +233,7 @@ describe('iterator, pager e evict', () => {
     const nome = css.slice(nomeInicio, css.indexOf('}', nomeInicio));
     assert.match(nome, /overflow-wrap: anywhere/);
     assert.match(nome, /max-width: 100%/);
-    const no = app.slice(app.indexOf('function cartaoDoTreino'), app.indexOf('function vazioDoHub'));
+    const no = fatia(app, 'function cartaoDoTreino', 'function vazioDoHub');
     assert.match(no, /aria-current': 'step'/);
     assert.equal((app.match(/function cartaoIdioma\(/g) || []).length, 1);
     assert.equal((app.match(/function cartaoExpressao\(/g) || []).length, 1);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fonteDoApp } from './fonte-app.js';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -57,7 +58,7 @@ describe('sistema visual 3.15', () => {
     assert.match(card, /overflow-wrap: anywhere/);
     assert.match(card, /max-width: 100%/);
     assert.match(card, /box-shadow: var\(--sombra-suave\)/);
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(app, /mascote\('feliz'/);
     assert.match(app, /function anelXp/);
     assert.match(app, /class: 'trilha-linha'/);

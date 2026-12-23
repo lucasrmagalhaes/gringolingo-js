@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   FLOCOS, avaliarFloco, EPOCAS, avaliarEpoca, VETORES, avaliarVetor
@@ -225,7 +226,7 @@ describe('floco, época e vetor', () => {
   test('a versão 2.86 deixa o floco fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.86'/);
@@ -235,17 +236,17 @@ describe('floco, época e vetor', () => {
     assert.match(turno, /floco\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarFloco', 'pintarEpoca', 'pintarVetor']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaDeixas'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaDeixas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaFlocos'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaFlocos', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /floco: telaFlocos/);
     assert.match(mapa, /epoca: telaEpocas/);
     assert.match(mapa, /vetor: telaVetores/);
-    const resto = app.slice(app.indexOf('function cartaoResto'), app.indexOf('function blocoFluencia'));
+    const resto = fatia(app, 'function cartaoResto', 'function blocoFluencia');
     assert.match(resto, /fala-resto/);
     assert.match(resto, /VER A SEMANA/);
     assert.equal(resto.includes('function cartaoSobra'), false);

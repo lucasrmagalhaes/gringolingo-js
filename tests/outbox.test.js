@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   OUTBOXES, avaliarOutbox, INBOXES, avaliarInbox, RELAYS, avaliarRelay
@@ -213,7 +214,7 @@ describe('outbox, inbox e relay', () => {
   test('a versão 2.94 deixa o outbox fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.94'/);
@@ -223,17 +224,17 @@ describe('outbox, inbox e relay', () => {
     assert.match(turno, /outbox\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarOutbox', 'pintarInbox', 'pintarRelay']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaVencimentos'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaVencimentos'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaOutboxes'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaOutboxes', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /outbox: telaOutboxes/);
     assert.match(mapa, /inbox: telaInboxes/);
     assert.match(mapa, /relay: telaRelays/);
-    const virada = app.slice(app.indexOf('function cartaoVirada'), app.indexOf('function blocoFluencia'));
+    const virada = fatia(app, 'function cartaoVirada', 'function blocoFluencia');
     assert.match(virada, /fala-virada/);
     assert.match(virada, /A virada/);
     assert.match(virada, /VER A SEMANA/);

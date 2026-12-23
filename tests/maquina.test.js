@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   CPUS, avaliarCpu, COPIAS, avaliarCopia, ESTOUROS, avaliarEstouro
@@ -171,7 +172,7 @@ describe('processador, cópia e estouro', () => {
   test('a versão 2.50 deixa o processador fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     const html = readFileSync(join(raiz, 'index.html'), 'utf8');
@@ -187,17 +188,17 @@ describe('processador, cópia e estouro', () => {
     assert.match(turno, /maquina\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarCpu', 'pintarCopia', 'pintarEstouro']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaLinks'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaLinks'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaCpus'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaCpus', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /cpu: telaCpus/);
     assert.match(mapa, /copia: telaCopias/);
     assert.match(mapa, /estouro: telaEstouros/);
-    const dias = app.slice(app.indexOf('function cartaoDias'), app.indexOf('function blocoFluencia'));
+    const dias = fatia(app, 'function cartaoDias', 'function blocoFluencia');
     assert.match(dias, /fala-dias/);
     assert.match(dias, /VER OS DIAS/);
     const regra = css.slice(css.indexOf('.fala-dias {'), css.indexOf('.fala-dias {') + 80);
@@ -206,13 +207,13 @@ describe('processador, cópia e estouro', () => {
     const licao = css.slice(css.indexOf('.licao {'), css.indexOf('.licao:hover'));
     assert.match(licao, /min-height: 44px/);
     assert.equal(licao.includes('#'), false);
-    const unidade = app.slice(app.indexOf('function cartaoUnidade'), app.indexOf('function nodoHistoria'));
+    const unidade = fatia(app, 'function cartaoUnidade', 'function nodoHistoria');
     assert.match(unidade, /type: 'button'/);
-    const chefao = app.slice(app.indexOf('function nodoChefao'), app.indexOf('function nodoChefao') + 700);
+    const chefao = app.slice(posicao(app, 'function nodoChefao'), posicao(app, 'function nodoChefao') + 700);
     assert.match(chefao, /type: 'button'/);
-    const verificar = app.slice(app.indexOf('const btnVerificar'), app.indexOf('const rodape'));
+    const verificar = fatia(app, 'const btnVerificar', 'const rodape');
     assert.equal(verificar.split("type: 'button'").length - 1, 3);
-    const responder = app.slice(app.indexOf('function avancarHistoria'), app.indexOf('function nodoChefao'));
+    const responder = fatia(app, 'function avancarHistoria', 'function nodoChefao');
     assert.match(responder, /'RESPONDER'/);
     assert.match(responder, /type: 'button'/);
     assert.equal(app.includes('separou \u2014 bora'), false);

@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   SSTABLES, avaliarSstable, LATCHES, avaliarLatch, THROTTLES, avaliarThrottle
@@ -194,7 +195,7 @@ describe('sstable, latch e throttle', () => {
   test('a versão 3.14 deixa o sstable fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.\d\d'/);
@@ -205,17 +206,17 @@ describe('sstable, latch e throttle', () => {
     assert.match(turno, /sstable\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarSstable', 'pintarLatch', 'pintarThrottle']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarDebounce'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarDebounce'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaSstables'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaSstables', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /sstable: telaSstables/);
     assert.match(mapa, /latch: telaLatches/);
     assert.match(mapa, /throttle: telaThrottles/);
-    const expressao = app.slice(app.indexOf('function cartaoExpressao('), app.indexOf('function blocoFluencia'));
+    const expressao = fatia(app, 'function cartaoExpressao(', 'function blocoFluencia');
     assert.match(expressao, /fala-expressao/);
     assert.match(expressao, /'A expressão'/);
     assert.match(expressao, /DIZER/);

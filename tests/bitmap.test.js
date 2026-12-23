@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   BITMAPS, avaliarBitmap, ROARINGS, avaliarRoaring, HYPERS, avaliarHyper
@@ -209,7 +210,7 @@ describe('bitmap, roaring e hyper', () => {
   test('a versão 3.01 deixa o bitmap fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '3\.01'/);
@@ -219,17 +220,17 @@ describe('bitmap, roaring e hyper', () => {
     assert.match(turno, /bitmap\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarBitmap', 'pintarRoaring', 'pintarHyper']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaFreezes'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaFreezes'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaBitmaps'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaBitmaps', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /bitmap: telaBitmaps/);
     assert.match(mapa, /roaring: telaRoarings/);
     assert.match(mapa, /hyper: telaHypers/);
-    const reforco = app.slice(app.indexOf('function cartaoReforco'), app.indexOf('function blocoFluencia'));
+    const reforco = fatia(app, 'function cartaoReforco', 'function blocoFluencia');
     assert.match(reforco, /fala-reforco/);
     assert.match(reforco, /O reforço/);
     assert.match(reforco, /COMEÇAR/);

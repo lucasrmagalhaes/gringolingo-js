@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const {
   MODELOS, avaliarModelo,
@@ -222,17 +223,17 @@ describe('IA simples, furo, casa e conversa livre', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(data, /versao: '2\.19'/);
     assert.match(data, /versao: '2\.18'/);
     assert.match(sw, /\.\/js\/lar\.js/);
     assert.match(app, /function telaModelos/);
     assert.match(app, /function telaFuros/);
     assert.match(app, /function telaRotinas/);
-    const papo = app.slice(app.indexOf('function telaPapo'), app.indexOf('function telaSimulado'));
+    const papo = fatia(app, 'function telaPapo', 'function telaSimulado');
     assert.match(papo, /function pintarPapo/);
     assert.match(papo, /montarPapo/);
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function pintarPapo'), false);
     assert.equal(passeio.includes('VERIFICAR'), false);
   });

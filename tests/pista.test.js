@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   PISTAS, avaliarPista, CALMAS, avaliarCalma, FOLGAS, avaliarFolga,
@@ -302,7 +303,7 @@ describe('bug raro, calma e folga', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     assert.match(data, /versao: '2\.31'/);
     assert.match(data, /versao: '2\.30'/);
@@ -312,16 +313,16 @@ describe('bug raro, calma e folga', () => {
     assert.equal(turno.includes('PERGUNTAS_ABERTAS'), false);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarPista', 'pintarCalma', 'pintarFolga', 'pintarAberta']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarJunta'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function cartaoSobre'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function textoPasseio'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarJunta'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function cartaoSobre'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function textoPasseio'), nome);
     }
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function pintarAberta'), false);
     assert.equal(passeio.includes('VERIFICAR'), false);
-    const bloco = app.slice(app.indexOf('function telaFoco'), app.indexOf('function cartaoSobre'));
+    const bloco = fatia(app, 'function telaFoco', 'function cartaoSobre');
     assert.equal(bloco.includes('VERIFICAR'), false);
-    const aberta = app.slice(app.indexOf('function pintarAberta'), app.indexOf('function cartaoSobre'));
+    const aberta = fatia(app, 'function pintarAberta', 'function cartaoSobre');
     assert.match(aberta, /textoDaAberta/);
     assert.match(aberta, /CONTAR/);
     assert.match(aberta, /data-cronometro-aberta/);
@@ -330,14 +331,14 @@ describe('bug raro, calma e folga', () => {
     assert.equal(aberta.includes('Melhor jeito'), false);
     assert.equal(aberta.includes('barraModelo'), false);
     assert.equal(aberta.includes('VERIFICAR'), false);
-    const fecha = app.slice(app.indexOf('function concluirAberta'), app.indexOf('function pintarAberta'));
+    const fecha = fatia(app, 'function concluirAberta', 'function pintarAberta');
     assert.match(fecha, /errosFala: \[\]/);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /pista: telaPistas/);
     assert.match(mapa, /calma: telaCalmas/);
     assert.match(mapa, /folga: telaFolgas/);
     assert.match(mapa, /abertas: telaAbertas/);
-    const sub = app.slice(app.indexOf('function subDoTreino'), app.indexOf('function abrirTreino'));
+    const sub = fatia(app, 'function subDoTreino', 'function abrirTreino');
     assert.match(sub, /textoDasAbertas/);
   });
 });

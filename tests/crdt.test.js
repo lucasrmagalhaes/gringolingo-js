@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   CRDTS, avaliarCrdt, LWWS, avaliarLww, ORSETS, avaliarOrset
@@ -217,7 +218,7 @@ describe('crdt, lww e orset', () => {
   test('a versão 3.02 deixa o crdt fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '3\.02'/);
@@ -227,17 +228,17 @@ describe('crdt, lww e orset', () => {
     assert.match(turno, /crdt\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarCrdt', 'pintarLww', 'pintarOrset']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaHypers'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaHypers'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaCrdts'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaCrdts', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /crdt: telaCrdts/);
     assert.match(mapa, /lww: telaLwws/);
     assert.match(mapa, /orset: telaOrsets/);
-    const recado = app.slice(app.indexOf('function cartaoRecado'), app.indexOf('function blocoFluencia'));
+    const recado = fatia(app, 'function cartaoRecado', 'function blocoFluencia');
     assert.match(recado, /fala-recado/);
     assert.match(recado, /O recado/);
     assert.match(recado, /COMEÇAR/);

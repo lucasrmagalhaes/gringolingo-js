@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   SAGAS, avaliarSaga, CAIXAS, avaliarCaixa, APAGADOS, avaliarApagado
@@ -195,7 +196,7 @@ describe('saga, caixa e apagado', () => {
   test('a versão 2.68 deixa a saga fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.68'/);
@@ -205,17 +206,17 @@ describe('saga, caixa e apagado', () => {
     assert.match(turno, /saga\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarSaga', 'pintarCaixa', 'pintarApagado']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaLeques'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaLeques'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaSagas'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaSagas', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /saga: telaSagas/);
     assert.match(mapa, /caixa: telaCaixas/);
     assert.match(mapa, /apagado: telaApagados/);
-    const saldo = app.slice(app.indexOf('function cartaoSaldo'), app.indexOf('function blocoFluencia'));
+    const saldo = fatia(app, 'function cartaoSaldo', 'function blocoFluencia');
     assert.match(saldo, /fala-saldo/);
     assert.match(saldo, /VER A SEMANA/);
     assert.equal(saldo.includes('function cartaoLote'), false);

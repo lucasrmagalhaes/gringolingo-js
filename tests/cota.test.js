@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   COTAS, avaliarCota, CICLOS, avaliarCiclo, ZUMBIS, avaliarZumbi
@@ -187,7 +188,7 @@ describe('cota, ciclo e zumbi', () => {
   test('a versão 2.57 deixa a cota fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.57'/);
@@ -197,17 +198,17 @@ describe('cota, ciclo e zumbi', () => {
     assert.match(turno, /cota\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarCota', 'pintarCiclo', 'pintarZumbi']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaCadeados'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaCadeados'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaCotas'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaCotas', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /cota: telaCotas/);
     assert.match(mapa, /ciclo: telaCiclos/);
     assert.match(mapa, /zumbi: telaZumbis/);
-    const hiato = app.slice(app.indexOf('function cartaoHiato'), app.indexOf('function blocoFluencia'));
+    const hiato = fatia(app, 'function cartaoHiato', 'function blocoFluencia');
     assert.match(hiato, /fala-hiato/);
     assert.match(hiato, /VER A SEMANA/);
     assert.equal(hiato.includes('function cartaoPrimeira'), false);

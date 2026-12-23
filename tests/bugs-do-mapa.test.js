@@ -1,19 +1,19 @@
 import test, { describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import './ambiente.js';
+import { fonteDoApp, lerModulo, posicao } from './fonte-app.js';
 
 const { montarExercicio } = await import('../js/exercises.js');
 const { salvarPapo, lerPapo, apagarPapo, conversaDoPapo } = await import('../js/conversa.js');
 const { resetarEstado } = await import('../js/game.js');
 const { criarMemoria, garantirArmazenamento } = await import('../js/armazem.js');
 
-const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+const app = fonteDoApp();
 
 function funcao(nome) {
   const inicio = app.search(new RegExp(`^(async )?function ${nome}\\(`, 'm'));
   assert.ok(inicio >= 0, `${nome} sumiu do app.js`);
-  return app.slice(inicio, app.indexOf('\n}\n', inicio));
+  return app.slice(inicio, posicao(app, '\n}\n', inicio));
 }
 
 function buscar(el, classe) {
@@ -109,7 +109,7 @@ describe('armazenamento bloqueado', () => {
   });
 
   test('é o primeiro import do app', () => {
-    assert.ok(app.startsWith("import './armazem.js';"));
+    assert.ok(lerModulo('app.js').startsWith("import './armazem.js';"));
   });
 });
 

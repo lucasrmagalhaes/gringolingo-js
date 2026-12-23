@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   WALS, avaliarWal, LSNS, avaliarLsn, CHECKPOINTS, avaliarCheckpoint
@@ -218,7 +219,7 @@ describe('wal, lsn e checkpoint', () => {
   test('a versão 2.91 deixa o wal fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.91'/);
@@ -228,17 +229,17 @@ describe('wal, lsn e checkpoint', () => {
     assert.match(turno, /wal\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarWal', 'pintarLsn', 'pintarCheckpoint']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaGenerais'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaGenerais'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaWals'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaWals', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /wal: telaWals/);
     assert.match(mapa, /lsn: telaLsns/);
     assert.match(mapa, /checkpoint: telaCheckpoints/);
-    const mediana = app.slice(app.indexOf('function cartaoMediana'), app.indexOf('function blocoFluencia'));
+    const mediana = fatia(app, 'function cartaoMediana', 'function blocoFluencia');
     assert.match(mediana, /fala-mediana/);
     assert.match(mediana, /A mediana/);
     assert.match(mediana, /VER A SEMANA/);

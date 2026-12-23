@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   BIZANTINOS, avaliarBizantino, PARTICOES, avaliarParticao, GENERAIS, avaliarGeneral
@@ -216,7 +217,7 @@ describe('bizantino, partição e general', () => {
   test('a versão 2.90 deixa o bizantino fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.90'/);
@@ -226,17 +227,17 @@ describe('bizantino, partição e general', () => {
     assert.match(turno, /bizantino\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarBizantino', 'pintarParticao', 'pintarGeneral']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaAdaptadores'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaAdaptadores'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaBizantinos'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaBizantinos', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /bizantino: telaBizantinos/);
     assert.match(mapa, /particao: telaParticoes/);
     assert.match(mapa, /general: telaGenerais/);
-    const salto = app.slice(app.indexOf('function cartaoSalto'), app.indexOf('function blocoFluencia'));
+    const salto = fatia(app, 'function cartaoSalto', 'function blocoFluencia');
     assert.match(salto, /fala-salto/);
     assert.match(salto, /VER A SEMANA/);
     assert.equal(salto.includes('function cartaoLongo'), false);

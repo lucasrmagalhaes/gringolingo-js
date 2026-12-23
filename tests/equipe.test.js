@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   ACESSOS, avaliarAcesso, LICENCAS, avaliarLicenca, JARGOES, avaliarJargao
@@ -316,7 +317,7 @@ describe('acesso, licença e linguagem simples', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.38'/);
@@ -326,17 +327,17 @@ describe('acesso, licença e linguagem simples', () => {
     assert.match(turno, /equipe\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarAcesso', 'pintarLicenca', 'pintarJargao']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaRumos'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaRumos'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaAcessos'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaAcessos', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /acesso: telaAcessos/);
     assert.match(mapa, /licenca: telaLicencas/);
     assert.match(mapa, /jargao: telaJargoes/);
-    const fila = app.slice(app.indexOf('function cartaoFila'), app.indexOf('function blocoFluencia'));
+    const fila = fatia(app, 'function cartaoFila', 'function blocoFluencia');
     assert.match(fila, /fila-fala/);
     assert.match(fila, /REVER AGORA/);
     assert.equal(fila.includes('lang: \'en\''), false);

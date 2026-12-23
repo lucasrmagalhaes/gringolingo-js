@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const {
   LINHAS, avaliarLinha,
@@ -176,17 +177,17 @@ describe('linha, slack, social e termos', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(data, /versao: '2\.13'/);
     assert.match(data, /versao: '2\.12'/);
     assert.match(sw, /\.\/js\/oficina\.js/);
-    const tema = app.slice(app.indexOf('function botaoTema'), app.indexOf('function checarGoogle'));
+    const tema = fatia(app, 'function botaoTema', 'function checarGoogle');
     assert.match(tema, /Mudar para o tema claro/);
     assert.match(tema, /aria-pressed/);
-    const relogio = app.slice(app.indexOf('function ligarCronometroRevisao'), app.indexOf('function pintarMistura'));
+    const relogio = fatia(app, 'function ligarCronometroRevisao', 'function pintarMistura');
     assert.match(relogio, /1000\)/);
     assert.equal(relogio.includes('250'), false);
-    const pintura = app.slice(app.indexOf('function pintarMistura'), app.indexOf('function telaRetros'));
+    const pintura = fatia(app, 'function pintarMistura', 'function telaRetros');
     assert.match(pintura, /aria-live': 'off'/);
   });
 });

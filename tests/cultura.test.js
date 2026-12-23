@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const { diaDaTrilha, textoDoDia, DIAS_TRILHA } = await import('../js/trilha.js');
 const {
@@ -224,24 +225,24 @@ describe('trilha, cultura, aumento e API', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(data, /versao: '2\.21'/);
     assert.match(data, /versao: '2\.20'/);
     assert.match(sw, /\.\/js\/trilha\.js/);
     assert.match(sw, /\.\/js\/cultura\.js/);
-    const bloco = app.slice(app.indexOf('function cartaoTrilha'), app.indexOf('function cartaoComNivel'));
+    const bloco = fatia(app, 'function cartaoTrilha', 'function cartaoComNivel');
     assert.match(bloco, /trilha-dia/);
     assert.match(bloco, /textoDoDia/);
     assert.match(bloco, /aria-controls/);
     assert.match(bloco, /treinoRecomendado/);
-    const pintar = app.slice(app.indexOf('function pintarListaHub'), app.indexOf('function garantirTrilha'));
+    const pintar = fatia(app, 'function pintarListaHub', 'function garantirTrilha');
     assert.match(pintar, /replaceChildren/);
     assert.equal(pintar.includes('telaConversa'), false);
     assert.equal(pintar.includes('innerHTML'), false);
     assert.match(app, /function telaCulturas/);
     assert.match(app, /function telaAumentos/);
     assert.match(app, /function telaRotas/);
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function pintarCultura'), false);
     assert.equal(passeio.includes('function pintarRota'), false);
     assert.equal(passeio.includes('VERIFICAR'), false);

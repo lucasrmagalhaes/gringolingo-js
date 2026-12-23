@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   CANARIOS, avaliarCanario, DESPEDIDAS, avaliarDespedida, REPETICOES, avaliarRepeticao
@@ -163,7 +164,7 @@ describe('canário, despedida e repetição', () => {
   test('a versão 2.40 deixa o canário fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.40'/);
@@ -173,20 +174,20 @@ describe('canário, despedida e repetição', () => {
     assert.match(turno, /entrega\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarCanario', 'pintarDespedida', 'pintarRepeticao']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaLimites'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaLimites'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaCanarios'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaCanarios', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /canario: telaCanarios/);
     assert.match(mapa, /despedida: telaDespedidas/);
     assert.match(mapa, /repeticao: telaRepeticoes/);
-    const estreia = app.slice(app.indexOf('function cartaoEstreia'), app.indexOf('function blocoFluencia'));
+    const estreia = fatia(app, 'function cartaoEstreia', 'function blocoFluencia');
     assert.match(estreia, /sem-pratica/);
     assert.match(estreia, /ESTREAR/);
-    const minutos = app.slice(app.indexOf('function cartaoSemana'), app.indexOf('function cartaoSemana') + 2500);
+    const minutos = app.slice(posicao(app, 'function cartaoSemana'), posicao(app, 'function cartaoSemana') + 2500);
     assert.match(minutos, /aria-label': `\$\{m\} minutos`/);
     const regra = css.slice(css.indexOf('.sem-pratica {'), css.indexOf('.sem-pratica {') + 80);
     assert.match(regra, /margin:/);

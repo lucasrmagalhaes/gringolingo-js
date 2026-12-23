@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   ONCALLS, avaliarOncall, SEVERITIES, avaliarSeverity, INCIDENTS, avaliarIncident
@@ -133,7 +134,7 @@ describe('oncall, severity e incident', () => {
   test('a versão 3.24 liga o oncall no hub', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.24'/);
@@ -142,14 +143,14 @@ describe('oncall, severity e incident', () => {
     assert.match(sw, /\.\/js\/oncall\.js/);
     assert.match(turno, /oncall\.js/);
     for (const nome of ['pintarOncall', 'pintarSeverity', 'pintarIncident']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarFailover'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarFailover'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaOncalls'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaOncalls', 'function telaAbertas');
     assert.equal(novo.includes('\u2014'), false);
     assert.equal(novo.includes('\u2013'), false);
     assert.equal(novo.includes('VERIFICAR'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /oncall: telaOncalls/);
     assert.match(mapa, /severity: telaSeverities/);
     assert.match(mapa, /incident: telaIncidents/);

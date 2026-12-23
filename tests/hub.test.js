@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const t0 = performance.now();
 const {
@@ -380,14 +381,14 @@ describe('hub de fluência e carreira', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const html = readFileSync(join(raiz, 'index.html'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.20'/);
     assert.match(data, /versao: '2\.19'/);
     assert.match(sw, /\.\/js\/hub\.js/);
     assert.match(sw, /\.\/js\/futuro\.js/);
-    const bloco = app.slice(app.indexOf('function treinosVisiveis'), app.indexOf('function cartaoComNivel'));
+    const bloco = fatia(app, 'function treinosVisiveis', 'function cartaoComNivel');
     assert.match(bloco, /filtrarTreinos/);
     assert.match(bloco, /filtrarEstrelas/);
     assert.match(bloco, /ordenarTreinos/);
@@ -412,9 +413,9 @@ describe('hub de fluência e carreira', () => {
     assert.match(bloco, /Buscar treino/);
     assert.match(bloco, /lista-hub/);
     assert.match(app, /function telaFuturos/);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     for (const t of TREINOS) assert.match(mapa, new RegExp(`\\b${t.id}: tela`));
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function pintarFuturo'), false);
     assert.equal(passeio.includes('VERIFICAR'), false);
     const arquivos = readdirSync(join(raiz, 'js'))
@@ -446,8 +447,8 @@ describe('hub de fluência e carreira', () => {
     assert.deepEqual(guardados.map(t => t.id), ['colega']);
     assert.equal(estrelaVisivelNoNo(estadoDoNo(guardados[0], 'modelo', {}), true), false);
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
-    const card = app.slice(app.indexOf('function cartaoDoTreino'), app.indexOf('function vazioDoHub'));
+    const app = fonteDoApp();
+    const card = fatia(app, 'function cartaoDoTreino', 'function vazioDoHub');
     assert.match(card, /estadoDoNo/);
     assert.match(card, /estrelaVisivelNoNo/);
     assert.match(card, /no-check/);
