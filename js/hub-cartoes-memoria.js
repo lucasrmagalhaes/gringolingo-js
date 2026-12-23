@@ -20,7 +20,7 @@ import { pintarSombra, telaFrases, abrirPratica, definirSombraSessao } from './t
 import { iniciarRevisao } from './telas-licao.js';
 import { iniciarVerbos } from './telas-revisao.js';
 import { filtroHub, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
-import { abrirTreino } from './app.js';
+import { abrirTreino } from './mapa-treinos.js';
 
 export function cartaoAusencia() {
   const info = textoDaAusencia(estado.painel, diaLocalAgora());

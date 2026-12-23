@@ -17,7 +17,8 @@ import { reconhecerFala, topoVoltar, campoResposta, cartaoTutor, pintarFim, fech
 import { novaCena, pintarCenaLista } from './motor-cenas.js';
 import { relogioLivre } from './treinos-fluencia.js';
 import { abrirSombra } from './telas-frases.js';
-import { telaConversa, abrirTreino } from './app.js';
+import { abrirTreino } from './mapa-treinos.js';
+import { telaConversa } from './app.js';
 
 export function telaPapo() {
   calar();

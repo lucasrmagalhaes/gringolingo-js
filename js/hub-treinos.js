@@ -19,7 +19,8 @@ import { planoDaJunta } from './treinos-montados.js';
 import { cartaoLote, cartaoSaldo, cartaoPasso, cartaoMaior, cartaoMenor, cartaoDiferenca, cartaoMeio, cartaoVariedade, cartaoModa, cartaoRepeticao, cartaoExtensao, cartaoVao, cartaoProporcao, cartaoCobertura, cartaoIntervalo, cartaoCadencia, cartaoDensidade, cartaoPeso, cartaoSobra, cartaoResto, cartaoGrao, cartaoCurto, cartaoLongo, cartaoSalto, cartaoMediana, cartaoMosaico, cartaoTurno, cartaoVirada, cartaoFaixa, cartaoAbertura, cartaoEstacao, cartaoFecho } from './hub-cartoes-ritmo.js';
 import { cartaoBalanco, cartaoFila, cartaoHoje, cartaoEstreia, cartaoSequencia, cartaoComparacao, cartaoPalavra, cartaoGrupo, cartaoEstrela, cartaoAcerto, cartaoPico, cartaoApoio, cartaoNota, cartaoDias, cartaoRitmo, cartaoLacuna, cartaoFalta, cartaoDuracao, cartaoUltima, cartaoPrimeira, cartaoHiato, cartaoCostume, cartaoMarca, cartaoAuge, cartaoSete, cartaoSoma, cartaoPorDia, cartaoParte, cartaoFora, cartaoTotal } from './hub-cartoes-semana.js';
 import { cartaoAusencia, cartaoPratica, cartaoReforco, cartaoRecado, cartaoVez, cartaoRetorno, cartaoFicha, cartaoBaralho, cartaoSombra, cartaoPergunta, cartaoEscuta, cartaoSom, cartaoVerbo, cartaoNumero, cartaoReducao, cartaoExpressao, cartaoIdioma } from './hub-cartoes-memoria.js';
-import { telaConversa, abrirTreino } from './app.js';
+import { abrirTreino } from './mapa-treinos.js';
+import { telaConversa } from './app.js';
 
 export let filtroHub = { categoria: 'todos', busca: '', estrela: false };
 let uniHub = -1;

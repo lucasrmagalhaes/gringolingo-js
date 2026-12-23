@@ -4,7 +4,7 @@ import { estado } from './game.js';
 import { textoDoLote, textoDoSaldo, textoDoPasso, textoDoMaior, textoDoMenor, textoDaDiferenca, textoDoMeio, textoDaVariedade, textoDaModa, textoDaRepeticao, textoDaExtensao, textoDoVao, textoDaProporcao, textoDaCobertura, textoDoIntervalo, textoDaCadencia, textoDaDensidade, textoDoPeso, textoDaSobra, textoDoResto, textoDoGrao, textoDoCurto, textoDoLongo, textoDoSalto, textoDaMediana, textoDoMosaico, textoDoTurno, textoDaVirada, textoDaFaixa, textoDaAbertura, textoDaEstacao, textoDoFecho } from './semana.js';
 import { h } from './util.js';
 import { diaLocalAgora } from './nucleo.js';
-import { abrirTreino } from './app.js';
+import { abrirTreino } from './mapa-treinos.js';
 
 export function cartaoLote() {
   const info = textoDoLote(estado.painel, diaLocalAgora());
