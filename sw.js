@@ -23,6 +23,7 @@ const ESSENCIAIS = [
   './js/cenas-acesso.js',
   './js/cenas-consenso.js',
   './js/cenas-registro.js',
+  './js/cenas-combinados.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',
