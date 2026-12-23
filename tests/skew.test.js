@@ -144,7 +144,7 @@ describe('skew, hotspot e tail', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.18'/);
     assert.match(data, /versao: '3\.17'/);
-    assert.match(sw, /gringolingo-v157/);
+    assert.match(sw, /gringolingo-v158/);
     assert.match(sw, /\.\/js\/skew\.js/);
     for (const nome of ['pintarSkew', 'pintarHotspot', 'pintarTail']) {
       assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarThrottle'), nome);

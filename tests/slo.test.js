@@ -140,7 +140,7 @@ describe('slo, sli e probe', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.19'/);
     assert.match(data, /versao: '3\.18'/);
-    assert.match(sw, /gringolingo-v157/);
+    assert.match(sw, /gringolingo-v158/);
     assert.match(sw, /\.\/js\/slo\.js/);
     assert.match(turno, /slo\.js/);
     for (const nome of ['pintarSlo', 'pintarSli', 'pintarProbe']) {
