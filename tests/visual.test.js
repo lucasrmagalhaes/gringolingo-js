@@ -29,7 +29,7 @@ describe('sistema visual 3.15', () => {
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
     assert.match(data, /versao: '3\.15'/);
-    assert.match(sw, /gringolingo-v158/);
+    assert.match(sw, /gringolingo-v159/);
     assert.match(sw, /nunito-latin\.woff2/);
     assert.match(css, /font-family: 'Nunito'/);
     assert.match(css, /--fundo: #FFF8EF/);

@@ -446,7 +446,15 @@ export function salvarPapo(lista) {
   localStorage.setItem(CHAVE_PAPO, JSON.stringify((lista ?? []).slice(-20)));
 }
 
+// Muda a cada LIMPAR. Uma resposta pedida antes disso não pode voltar ao papo.
+let conversa = 0;
+
+export function conversaDoPapo() {
+  return conversa;
+}
+
 export function apagarPapo() {
+  conversa++;
   localStorage.removeItem(CHAVE_PAPO);
 }
 
