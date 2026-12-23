@@ -2,7 +2,7 @@ import './armazem.js';
 import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarMistura, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarSimulado, registrarPapo, registrarEspaco, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarClaro, registrarEnfase, registrarMistura, registrarSotaque, registrarDesafioDia, registrarPasseio, registrarSimulado, registrarPapo, registrarEspaco, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, falarSequencia, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES, falarComLocale, falarTrechos } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
@@ -32,7 +32,7 @@ import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
 import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, intervaloLivre, intervaloRapido, intervaloRevisao, CHAVE_DESAFIO, timerDeTela, recAtivo, pararReconhecimento, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirIntervaloFala, definirIntervaloLivre, definirRecAtivo, definirIntervaloRevisao, definirIntervaloRapido, definirSemRede } from './nucleo.js';
 import { reconhecerFala, chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
-import { novaCena, concluirCena, pintarCenaFala, subCena, listarCena, abrirCenaLista, pintarCenaLista, rotuloCall, telaListaFala, formatarMinuto } from './motor-cenas.js';
+import { novaCena, concluirCena, pintarCenaFala, listarCena, pintarCenaLista, rotuloCall, formatarMinuto } from './motor-cenas.js';
 import { telaSondas, pintarSonda, telaSementes, pintarSemente, telaRegistros, pintarRegistro, telaRastros, pintarRastro, telaParadas, pintarParada, telaPods, pintarPod, telaLints, pintarLint, telaOrigens, pintarOrigem, telaLinks, pintarLink, telaCpus, pintarCpu, telaCopias, pintarCopia, telaEstouros, pintarEstouro, sondaSessao, sementeSessao, registroSessao, rastroSessao, paradaSessao, podSessao, lintSessao, origemSessao, linkSessao, cpuSessao, copiaSessao, estouroSessao } from './cenas-operacao.js';
 import { telaFlushes, pintarFlush, telaMemtables, pintarMemtable, telaExtents, pintarExtent, telaManifests, pintarManifest, telaHedges, pintarHedge, telaDebounces, pintarDebounce, telaSstables, pintarSstable, telaLatches, pintarLatch, telaThrottles, pintarThrottle, telaIterators, pintarIterator, telaPagers, pintarPager, telaEvicts, pintarEvict, flushSessao, memtableSessao, extentSessao, manifestSessao, hedgeSessao, debounceSessao, sstableSessao, latchSessao, throttleSessao, iteratorSessao, pagerSessao, evictSessao } from './cenas-lsm.js';
 import { telaHistograms, pintarHistogram, telaGauges, pintarGauge, telaBackfills, pintarBackfill, telaSkews, pintarSkew, telaHotspots, pintarHotspot, telaTails, pintarTail, telaSlos, pintarSlo, telaSlis, pintarSli, telaProbes, pintarProbe, telaTraces, pintarTrace, telaScrapes, pintarScrape, telaRollups, pintarRollup, telaWebhooks, pintarWebhook, telaFanouts, pintarFanout, telaIngests, pintarIngest, telaOtels, pintarOtel, telaSamplers, pintarSampler, telaExemplars, pintarExemplar, telaEgresses, pintarEgress, telaGateways, pintarGateway, telaFailovers, pintarFailover, telaOncalls, pintarOncall, telaSeverities, pintarSeverity, telaIncidents, pintarIncident, histogramSessao, gaugeSessao, backfillSessao, skewSessao, hotspotSessao, tailSessao, sloSessao, sliSessao, probeSessao, traceSessao, scrapeSessao, rollupSessao, webhookSessao, fanoutSessao, ingestSessao, otelSessao, samplerSessao, exemplarSessao, egressSessao, gatewaySessao, failoverSessao, oncallSessao, severitySessao, incidentSessao } from './cenas-observabilidade.js';
@@ -52,6 +52,7 @@ import { telaPistas, pintarPista, telaCalmas, pintarCalma, telaFolgas, pintarFol
 import { futuroSessao, culturaSessao, aumentoSessao, rotaSessao, vivoSessao, produtoSessao, fechoSessao, mapaSessao, duroSessao, propostaSessao, narraSessao, bancoSessao, recusaSessao, telaCulturas, pintarCultura, telaAumentos, pintarAumento, telaRotas, pintarRota, telaVivos, pintarVivo, telaProdutos, pintarProduto, telaFechos, pintarFecho, telaNarras, pintarNarra, telaBancos, pintarBanco, telaRecusas, pintarRecusa, telaMapas, pintarMapa, telaDuros, pintarDuro, telaPropostas, pintarProposta, telaFuturos, pintarFuturo } from './cenas-carreira.js';
 import { telaSprints, pintarSprint, telaSeguros, pintarSeguro, telaMeetups, pintarMeetup, telaRodadas, pintarRodada, telaMigras, pintarMigra, telaEstreias, pintarEstreia, telaPokers, pintarPoker, telaLeigos, pintarLeigo, telaRecrutas, pintarRecruta, telaCulpas, pintarCulpa, telaRaios, pintarRaio, telaOfertas, pintarOferta, telaPedidos, pintarPedido, telaCoberturas, pintarCobertura, telaLooms, pintarLoom, telaGraficos, pintarGrafico, telaHandoffs, pintarHandoff, telaElevadores, pintarElevador, sprintSessao, seguroSessao, meetupSessao, rodadaSessao, migraSessao, estreiaSessao, pokerSessao, leigoSessao, recrutaSessao, culpaSessao, raioSessao, ofertaSessao, pedidoSessao, coberturaSessao, loomSessao, graficoSessao, handoffSessao, elevadorSessao } from './cenas-equipe.js';
 import { gestorSessao, finalSessao, viagemSessao, linhaSessao, slackSessao, socialSessao, termoSessao, salarioSessao, projetoSessao, falhaSessao, mentoriaSessao, socorroSessao, palestraSessao, duvidaSessao, sinalSessao, sistemaSessao, codigoSessao, colegaSessao, modeloSessao, furoSessao, rotinaSessao, telaSistemas, pintarSistema, telaCodigos, pintarCodigo, telaColegas, pintarColega, telaModelos, pintarModelo, telaFuros, pintarFuro, telaRotinas, pintarRotina, telaPalestras, pintarPalestra, telaDuvidas, pintarDuvida, telaSinais, pintarSinal, telaFalhas, pintarFalha, telaMentorias, pintarMentoria, telaSocorros, pintarSocorro, telaSalarios, pintarSalario, telaProjetos, pintarProjeto, telaLinhas, pintarLinha, telaSlacks, pintarSlack, telaSociais, pintarSocial, telaTermos, pintarTermo, telaGestores, pintarGestor, telaFinais, pintarFinal, telaViagens, pintarViagem } from './cenas-cotidiano.js';
+import { relatoSessao, cortesiaSessao, aquecerSessao, demoSessao, prazoSessao, starSessao, decisaoSessao, parSessao, plantaoSessao, retroSessao, chegadaSessao, ligacaoSessao, estimativaSessao, consensoSessao, atendimentoSessao, requisitoSessao, metricaSessao, aprendizadoSessao, telaRelatos, pintarRelato, telaCortesias, pintarCortesia, telaAquecer, pintarAquecer, telaDecisoes, pintarDecisao, telaPares, pintarPar, telaPlantoes, pintarPlantao, telaEstimativas, pintarEstimativa, telaConsensos, pintarConsenso, telaAtendimentos, pintarAtendimento, telaRequisitos, pintarRequisito, telaMetricas, pintarMetrica, telaAprendizados, pintarAprendizado, telaRetros, pintarRetro, telaChegadas, pintarChegada, telaLigacoes, pintarLigacao, telaDemos, pintarDemo, telaPrazos, pintarPrazo, telaStars, pintarStar } from './cenas-reuniao.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -5344,29 +5345,11 @@ let numeroSessao = null;
 let opiniaoSessao = null;
 let descreverSessao = null;
 let rapidoSessao = null;
-let relatoSessao = null;
-let cortesiaSessao = null;
-let aquecerSessao = null;
 let claroSessao = null;
-let demoSessao = null;
-let prazoSessao = null;
-let starSessao = null;
 let enfaseSessao = null;
-let decisaoSessao = null;
-let parSessao = null;
-let plantaoSessao = null;
-let retroSessao = null;
-let chegadaSessao = null;
-let ligacaoSessao = null;
-let estimativaSessao = null;
-let consensoSessao = null;
-let atendimentoSessao = null;
 let misturaSessao = null;
 let sotaqueSessao = null;
 let desafioSessao = null;
-let requisitoSessao = null;
-let metricaSessao = null;
-let aprendizadoSessao = null;
 let passeioSessao = null;
 let passeioGeracao = 0;
 let simuladoSessao = null;
@@ -9633,105 +9616,6 @@ function concluirNumero() {
   pintarFim(numeroSessao.fim);
 }
 
-function telaRelatos() {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('relato');
-  registrarRota('relato');
-  relatoSessao = null;
-  const lista = preferirNivel(T.RELATOS, estado.nivelFala);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('🐛 Relatar um bug', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Três falas, nesta ordem: como repetir, a causa e a correção. A frase modelo só aparece depois.'),
-    ...lista.map(c => cartaoComNivel(c, c.onde, () => abrirRelato(c.id)))
-  );
-  focarTela();
-}
-
-function abrirRelato(id) {
-  abrirCenaLista(id, T.relatoPorId, cena => { relatoSessao = cena; }, pintarRelato, telaRelatos);
-}
-
-function pintarRelato() {
-  pintarCenaLista(relatoSessao, {
-    rota: 'relato',
-    aoLista: telaRelatos,
-    repintar: pintarRelato,
-    avaliar: T.avaliarRelato,
-    registrar: registrarRelato,
-    tituloFim: 'Bug relatado!'
-  });
-}
-
-function telaCortesias() {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('cortesia');
-  registrarRota('cortesia');
-  cortesiaSessao = null;
-  const lista = preferirNivel(T.CORTESIAS, estado.nivelFala);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('🙏 Review com educação', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Primeiro você comenta. Depois agradece um comentário. A frase modelo só aparece depois.'),
-    ...lista.map(c => cartaoComNivel(c, c.onde, () => abrirCortesia(c.id)))
-  );
-  focarTela();
-}
-
-function abrirCortesia(id) {
-  abrirCenaLista(id, T.cortesiaPorId, cena => { cortesiaSessao = cena; }, pintarCortesia, telaCortesias);
-}
-
-function pintarCortesia() {
-  pintarCenaLista(cortesiaSessao, {
-    rota: 'cortesia',
-    aoLista: telaCortesias,
-    repintar: pintarCortesia,
-    avaliar: T.avaliarCortesia,
-    registrar: registrarCortesia,
-    tituloFim: 'Review educado!'
-  });
-}
-
-function telaAquecer() {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('aquecer');
-  registrarRota('aquecer');
-  aquecerSessao = null;
-  const lista = preferirNivel(T.AQUECIMENTOS, estado.nivelFala);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('☕ Antes da reunião', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Um papo curto de fim de semana, clima ou viagem. Duas falas, e a frase modelo só aparece depois.'),
-    ...lista.map(c => cartaoComNivel(c, c.onde, () => abrirAquecer(c.id)))
-  );
-  focarTela();
-}
-
-function abrirAquecer(id) {
-  abrirCenaLista(id, T.aquecerPorId, cena => { aquecerSessao = cena; }, pintarAquecer, telaAquecer);
-}
-
-function pintarAquecer() {
-  pintarCenaLista(aquecerSessao, {
-    rota: 'aquecer',
-    aoLista: telaAquecer,
-    repintar: pintarAquecer,
-    avaliar: T.avaliarAquecer,
-    registrar: registrarAquecer,
-    tituloFim: 'Papo feito!'
-  });
-}
-
 function telaClaros() {
   calar();
   limparTela();
@@ -9907,84 +9791,6 @@ function abrirPlano(id) {
   (destinos[id] || telaConversa)();
 }
 
-function telaDecisoes() {
-  listarCena(
-    'decisao',
-    '🏗️ Decisão técnica',
-    subCena('a escolha e a troca. We went with e the trade-off'),
-    T.DECISOES,
-    abrirDecisao,
-    valor => { decisaoSessao = valor; }
-  );
-}
-
-function abrirDecisao(id) {
-  abrirCenaLista(id, T.decisaoPorId, cena => { decisaoSessao = cena; }, pintarDecisao, telaDecisoes);
-}
-
-function pintarDecisao() {
-  pintarCenaLista(decisaoSessao, {
-    rota: 'decisao',
-    aoLista: telaDecisoes,
-    repintar: pintarDecisao,
-    avaliar: T.avaliarDecisao,
-    registrar: registrarDecisao,
-    tituloFim: 'Decisão explicada!'
-  });
-}
-
-function telaPares() {
-  listarCena(
-    'par',
-    '👥 Pair',
-    'Narre o que você está fazendo e peça ajuda. A frase modelo só aparece depois.',
-    T.PARES,
-    abrirPar,
-    valor => { parSessao = valor; }
-  );
-}
-
-function abrirPar(id) {
-  abrirCenaLista(id, T.parPorId, cena => { parSessao = cena; }, pintarPar, telaPares);
-}
-
-function pintarPar() {
-  pintarCenaLista(parSessao, {
-    rota: 'par',
-    aoLista: telaPares,
-    repintar: pintarPar,
-    avaliar: T.avaliarPar,
-    registrar: registrarPar,
-    tituloFim: 'Ajuda pedida!'
-  });
-}
-
-function telaPlantoes() {
-  listarCena(
-    'plantao',
-    '🚨 Plantão',
-    'Três falas: status, desculpa e o próximo passo. A frase modelo só aparece depois.',
-    T.INCIDENTES,
-    abrirPlantao,
-    valor => { plantaoSessao = valor; }
-  );
-}
-
-function abrirPlantao(id) {
-  abrirCenaLista(id, T.incidentePorId, cena => { plantaoSessao = cena; }, pintarPlantao, telaPlantoes);
-}
-
-function pintarPlantao() {
-  pintarCenaLista(plantaoSessao, {
-    rota: 'plantao',
-    aoLista: telaPlantoes,
-    repintar: pintarPlantao,
-    avaliar: T.avaliarIncidente,
-    registrar: registrarPlantao,
-    tituloFim: 'Plantão encerrado!'
-  });
-}
-
 function cartaoHistorico(dias) {
   const maxTreinos = Math.max(1, ...dias.map(d => d.treinos));
   return h('div', { class: 'card' },
@@ -10008,162 +9814,6 @@ function cartaoHistorico(dias) {
       h('span', {}, 'Azul: acerto')
     )
   );
-}
-
-function telaEstimativas() {
-  listarCena(
-    'estimativa',
-    '⏳ Estimativa',
-    subCena('o prazo e a dúvida. It should take about e I am not sure yet'),
-    T.ESTIMATIVAS,
-    abrirEstimativa,
-    valor => { estimativaSessao = valor; }
-  );
-}
-
-function abrirEstimativa(id) {
-  abrirCenaLista(id, T.estimativaPorId, cena => { estimativaSessao = cena; }, pintarEstimativa, telaEstimativas);
-}
-
-function pintarEstimativa() {
-  pintarCenaLista(estimativaSessao, {
-    rota: 'estimativa',
-    aoLista: telaEstimativas,
-    repintar: pintarEstimativa,
-    avaliar: T.avaliarEstimativa,
-    registrar: registrarEstimativa,
-    tituloFim: 'Prazo dito!'
-  });
-}
-
-function telaConsensos() {
-  listarCena(
-    'consenso',
-    '⚖️ Consenso',
-    subCena('discorde e proponha um meio-termo'),
-    T.CONSENSOS,
-    abrirConsenso,
-    valor => { consensoSessao = valor; }
-  );
-}
-
-function abrirConsenso(id) {
-  abrirCenaLista(id, T.consensoPorId, cena => { consensoSessao = cena; }, pintarConsenso, telaConsensos);
-}
-
-function pintarConsenso() {
-  pintarCenaLista(consensoSessao, {
-    rota: 'consenso',
-    aoLista: telaConsensos,
-    repintar: pintarConsenso,
-    avaliar: T.avaliarConsenso,
-    registrar: registrarConsenso,
-    tituloFim: 'Meio-termo feito!'
-  });
-}
-
-function telaAtendimentos() {
-  listarCena(
-    'atendimento',
-    '📞 Atendimento',
-    'Três falas no telefone: o problema, o detalhe e o pedido. A frase modelo só aparece depois.',
-    T.ATENDIMENTOS,
-    abrirAtendimento,
-    valor => { atendimentoSessao = valor; }
-  );
-}
-
-function abrirAtendimento(id) {
-  abrirCenaLista(id, T.atendimentoPorId, cena => { atendimentoSessao = cena; }, pintarAtendimento, telaAtendimentos);
-}
-
-function pintarAtendimento() {
-  pintarCenaLista(atendimentoSessao, {
-    rota: 'atendimento',
-    aoLista: telaAtendimentos,
-    repintar: pintarAtendimento,
-    avaliar: T.avaliarAtendimento,
-    registrar: registrarAtendimento,
-    tituloFim: 'Ligação feita!'
-  });
-}
-
-function telaRequisitos() {
-  listarCena(
-    'requisito',
-    '🗒️ Requisitos',
-    'Pergunta de descoberta e depois a confirmação. A frase modelo só aparece depois.',
-    T.REQUISITOS,
-    abrirRequisito,
-    valor => { requisitoSessao = valor; }
-  );
-}
-
-function abrirRequisito(id) {
-  abrirCenaLista(id, T.requisitoPorId, cena => { requisitoSessao = cena; }, pintarRequisito, telaRequisitos);
-}
-
-function pintarRequisito() {
-  pintarCenaLista(requisitoSessao, {
-    rota: 'requisito',
-    aoLista: telaRequisitos,
-    repintar: pintarRequisito,
-    avaliar: T.avaliarRequisito,
-    registrar: registrarRequisito,
-    tituloFim: 'Requisito dito!'
-  });
-}
-
-function telaMetricas() {
-  listarCena(
-    'metrica',
-    '📈 Métricas',
-    'Números, porcentagens e crescimento. A frase modelo só aparece depois.',
-    T.METRICAS,
-    abrirMetrica,
-    valor => { metricaSessao = valor; }
-  );
-}
-
-function abrirMetrica(id) {
-  abrirCenaLista(id, T.metricaPorId, cena => { metricaSessao = cena; }, pintarMetrica, telaMetricas);
-}
-
-function pintarMetrica() {
-  pintarCenaLista(metricaSessao, {
-    rota: 'metrica',
-    aoLista: telaMetricas,
-    repintar: pintarMetrica,
-    avaliar: T.avaliarMetrica,
-    registrar: registrarMetrica,
-    tituloFim: 'Métrica dita!'
-  });
-}
-
-function telaAprendizados() {
-  listarCena(
-    'aprendizado',
-    '📖 Um erro',
-    'O erro, o efeito e a lição. A frase modelo só aparece depois.',
-    T.APRENDIZADOS,
-    abrirAprendizado,
-    valor => { aprendizadoSessao = valor; }
-  );
-}
-
-function abrirAprendizado(id) {
-  abrirCenaLista(id, T.aprendizadoPorId, cena => { aprendizadoSessao = cena; }, pintarAprendizado, telaAprendizados);
-}
-
-function pintarAprendizado() {
-  pintarCenaLista(aprendizadoSessao, {
-    rota: 'aprendizado',
-    aoLista: telaAprendizados,
-    repintar: pintarAprendizado,
-    avaliar: T.avaliarAprendizado,
-    registrar: registrarAprendizado,
-    tituloFim: 'Lição contada!'
-  });
 }
 
 function telaPasseio() {
@@ -10706,162 +10356,6 @@ function pintarMistura() {
     );
   }
   ligarCronometroRevisao();
-}
-
-function telaRetros() {
-  listarCena(
-    'retro',
-    '🔄 Retrospectiva',
-    'Três falas: o que foi bem, o que melhorar e a ação. A frase modelo só aparece depois.',
-    T.RETROS,
-    abrirRetro,
-    valor => { retroSessao = valor; }
-  );
-}
-
-function abrirRetro(id) {
-  abrirCenaLista(id, T.retroPorId, cena => { retroSessao = cena; }, pintarRetro, telaRetros);
-}
-
-function pintarRetro() {
-  pintarCenaLista(retroSessao, {
-    rota: 'retro',
-    aoLista: telaRetros,
-    repintar: pintarRetro,
-    avaliar: T.avaliarRetro,
-    registrar: registrarRetro,
-    tituloFim: 'Retro fechada!'
-  });
-}
-
-function telaChegadas() {
-  listarCena(
-    'chegada',
-    '🧭 Onboarding',
-    'Três falas: o projeto, o fluxo e a primeira tarefa. A frase modelo só aparece depois.',
-    T.CHEGADAS,
-    abrirChegada,
-    valor => { chegadaSessao = valor; }
-  );
-}
-
-function abrirChegada(id) {
-  abrirCenaLista(id, T.chegadaPorId, cena => { chegadaSessao = cena; }, pintarChegada, telaChegadas);
-}
-
-function pintarChegada() {
-  pintarCenaLista(chegadaSessao, {
-    rota: 'chegada',
-    aoLista: telaChegadas,
-    repintar: pintarChegada,
-    avaliar: T.avaliarChegada,
-    registrar: registrarChegada,
-    tituloFim: 'Boas-vindas feitas!'
-  });
-}
-
-function telaLigacoes() {
-  listarCena(
-    'ligacao',
-    '🔗 Conectores',
-    subCena('o fato e a ligação. However, on the other hand ou that said'),
-    T.LIGACOES,
-    abrirLigacao,
-    valor => { ligacaoSessao = valor; }
-  );
-}
-
-function abrirLigacao(id) {
-  abrirCenaLista(id, T.ligacaoPorId, cena => { ligacaoSessao = cena; }, pintarLigacao, telaLigacoes);
-}
-
-function pintarLigacao() {
-  pintarCenaLista(ligacaoSessao, {
-    rota: 'ligacao',
-    aoLista: telaLigacoes,
-    repintar: pintarLigacao,
-    avaliar: T.avaliarLigacao,
-    registrar: registrarLigacao,
-    tituloFim: 'Ideias ligadas!'
-  });
-}
-
-function telaDemos() {
-  listarCena(
-    'demo',
-    '🎬 Demo de produto',
-    'Um minuto para apresentar a feature. Depois, duas perguntas da plateia. A frase modelo só aparece depois.',
-    T.DEMOS,
-    abrirDemo,
-    valor => { demoSessao = valor; }
-  );
-}
-
-function abrirDemo(id) {
-  abrirCenaLista(id, T.demoPorId, cena => { demoSessao = cena; }, pintarDemo, telaDemos);
-}
-
-function pintarDemo() {
-  pintarCenaLista(demoSessao, {
-    rota: 'demo',
-    aoLista: telaDemos,
-    repintar: pintarDemo,
-    avaliar: T.avaliarDemo,
-    registrar: registrarDemo,
-    tituloFim: 'Demo feita!'
-  });
-}
-
-function telaPrazos() {
-  prazoSessao = null;
-  telaListaFala(
-    'prazo',
-    '📌 Prazo e escopo',
-    "Sugira um corte e peça outra data. I'd suggest e Could we. A frase modelo só aparece depois.",
-    preferirNivel(T.PRAZOS, estado.nivelFala),
-    abrirPrazo
-  );
-}
-
-function abrirPrazo(id) {
-  abrirCenaLista(id, T.prazoPorId, cena => { prazoSessao = cena; }, pintarPrazo, telaPrazos);
-}
-
-function pintarPrazo() {
-  pintarCenaLista(prazoSessao, {
-    rota: 'prazo',
-    aoLista: telaPrazos,
-    repintar: pintarPrazo,
-    avaliar: T.avaliarPrazo,
-    registrar: registrarPrazo,
-    tituloFim: 'Prazo combinado!'
-  });
-}
-
-function telaStars() {
-  listarCena(
-    'star',
-    '⭐ Entrevista STAR',
-    'Quatro falas: situação, tarefa, ação e resultado. A frase modelo só aparece depois.',
-    T.STARS,
-    abrirStar,
-    valor => { starSessao = valor; }
-  );
-}
-
-function abrirStar(id) {
-  abrirCenaLista(id, T.starPorId, cena => { starSessao = cena; }, pintarStar, telaStars);
-}
-
-function pintarStar() {
-  pintarCenaLista(starSessao, {
-    rota: 'star',
-    aoLista: telaStars,
-    repintar: pintarStar,
-    avaliar: T.avaliarStar,
-    registrar: registrarStar,
-    tituloFim: 'Caso contado!'
-  });
 }
 
 function telaEnfases() {
