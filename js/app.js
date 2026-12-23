@@ -1,7 +1,7 @@
 import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarGestor, registrarFinal, registrarViagem, registrarMistura, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarSimulado, registrarModelo, registrarFuro, registrarRotina, registrarPapo, registrarFuturo, registrarCultura, registrarAumento, registrarRota as registrarFalaRota, registrarVivo, registrarProduto, registrarFecho, registrarEspaco, registrarMapa, registrarDuro, registrarProposta, registrarNarrar, registrarBanco, registrarRecusa, registrarSprint, registrarSeguro, registrarMeetup, registrarCompleta, registrarRodada, registrarMigra, registrarEstreia, registrarFoco, registrarPoker, registrarLeigo, registrarRecruta, registrarCulpa, registrarRaio, registrarOferta, registrarPedido, registrarCobertura, registrarLoom, registrarCaderno, registrarGrafico, registrarHandoff, registrarElevador, registrarJunta, registrarPista, registrarCalma, registrarFolga, registrarAberta, registrarRespeito, registrarDebito, registrarIndicacao, registrarUx, registrarForum, registrarVisto, registrarMes, registrarFacil, registrarEscolhaStack, registrarSabado, armarSurpresa, resumoSurpresa, registrarBrecha, registrarMuda, registrarGaucho, registrarRadar, registrarAplauso, registrarGripe, registrarPm, registrarLaudo, registrarRumo, registrarAcesso, registrarLicenca, registrarJargao, registrarBandeira, registrarGelo, registrarLimite, registrarCanario, registrarDespedida, registrarRepeticao, registrarCarga, registrarBoletim, registrarDono, registrarManual, registrarVerde, registrarCertificado, registrarRebase, registrarConsulta, registrarReplica, registrarEnsaio, registrarDisco, registrarPagina, registrarSquash, registrarCircuito, registrarJob, registrarColheita, registrarSessao, registrarTanque, registrarSonda, registrarSemente, registrarRegistro, registrarRastro, registrarParada, registrarPod, registrarLint, registrarOrigem, registrarLink, registrarCpu, registrarCopia, registrarEstouro, registrarImpasse, registrarDominio, registrarMorta, registrarPonteiro, registrarEleicao, registrarFreio, registrarPausa, registrarDeriva, registrarDescritor, registrarReserva, registrarVarredura, registrarPorta, registrarInodo, registrarSaida, registrarManada, registrarGotejo, registrarFrio, registrarCadeado, registrarCota, registrarCiclo, registrarZumbi, registrarCisao, registrarRajada, registrarBrasa, registrarDatagrama, registrarPasse, registrarCarimbo, registrarPilha, registrarCano, registrarGiro, registrarCompacta, registrarDiario, registrarVagao, registrarCorrida, registrarIndice, registrarPercentil, registrarSegredo, registrarFantasma, registrarInteiro, registrarFiltro, registrarOrdem, registrarProva, registrarOrfao, registrarAceno, registrarGasto, registrarInstavel, registrarDuplicado, registrarApagao, registrarReplay, registrarEco, registrarLeque, registrarSaga, registrarCaixa, registrarApagado, registrarEspera, registrarCursor, registrarFila, registrarDisjuntor, registrarAluguel, registrarPulso, registrarPiscina, registrarBalde, registrarCerca, registrarTremor, registrarPortaria, registrarCola, registrarAnteparo, registrarDescarte, registrarCronometro, registrarAmostra, registrarNicho, registrarLacre, registrarSemaforo, registrarBarreira, registrarTrinco, registrarRecuo, registrarVigia, registrarAmpulheta, registrarCarona, registrarVeneno, registrarFarol, registrarAncora, registrarMalha, registrarFenda, registrarCofre, registrarAudiencia, registrarRevogacao, registrarQuorum, registrarMaioria, registrarArbitro, registrarLider, registrarMandato, registrarSeguidor, registrarOrquestrador, registrarCoreografia, registrarCompensacao, registrarPrimario, registrarEspelho, registrarAscensao, registrarTravessia, registrarRetaguarda, registrarContorno, registrarRumor, registrarReparo, registrarDeixa, registrarFloco, registrarEpoca, registrarVetor, registrarSujeira, registrarInstantaneo, registrarSerial, registrarFome, registrarInversao, registrarIdade, registrarSidecar, registrarEmbaixador, registrarAdaptador, registrarBizantino, registrarParticao, registrarGeneral, registrarWal, registrarLsn, registrarCheckpoint, registrarNonce, registrarHmac, registrarEnvelope, registrarLease, registrarRenovacao, registrarVencimento, registrarOutbox, registrarInbox, registrarRelay, registrarOffset, registrarLag, registrarAck, registrarSnapshot, registrarRestore, registrarPromote, registrarBloom, registrarCuco, registrarEsboco, registrarMerkle, registrarRadix, registrarTrie, registrarGossip, registrarPhi, registrarAccrual, registrarHint, registrarVacuum, registrarFreeze, registrarBitmap, registrarRoaring, registrarHyper, registrarCrdt, registrarLww, registrarOrset, registrarVector, registrarDot, registrarCausal, registrarShard, registrarRebalance, registrarSplit, registrarWatermark, registrarBarrier, registrarAlign, registrarWitness, registrarVoter, registrarLearner, registrarChecksum, registrarBulkhead, registrarFallback, registrarTombstone, registrarPurge, registrarReclaim, registrarJournal, registrarSegment, registrarSpill, registrarStripe, registrarParity, registrarRebuild, registrarEpoch, registrarBallot, registrarFence, registrarFlush, registrarMemtable, registrarExtent, registrarManifest, registrarHedge, registrarDebounce, registrarSstable, registrarLatch, registrarThrottle, registrarIterator, registrarPager, registrarEvict, registrarHistogram, registrarGauge, registrarBackfill, registrarSkew, registrarHotspot, registrarTail, registrarSlo, registrarSli, registrarProbe, registrarTrace, registrarScrape, registrarRollup, registrarWebhook, registrarFanout, registrarIngest, registrarOtel, registrarSampler, registrarExemplar, registrarEgress, registrarGateway, registrarFailover, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirOrdemHub, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, temPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarPronuncia, registrarOuvido, registrarNivel, registrarPergunta, registrarReducao, registrarVerbo, registrarLivre, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarRelato, registrarCortesia, registrarAquecer, registrarClaro, registrarDemo, registrarPrazo, registrarStar, registrarEnfase, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarGestor, registrarFinal, registrarViagem, registrarMistura, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarSotaque, registrarDesafioDia, registrarRequisito, registrarMetrica, registrarAprendizado, registrarPasseio, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarSimulado, registrarModelo, registrarFuro, registrarRotina, registrarPapo, registrarFuturo, registrarCultura, registrarAumento, registrarRota as registrarFalaRota, registrarVivo, registrarProduto, registrarFecho, registrarEspaco, registrarMapa, registrarDuro, registrarProposta, registrarNarrar, registrarBanco, registrarRecusa, registrarSprint, registrarSeguro, registrarMeetup, registrarCompleta, registrarRodada, registrarMigra, registrarEstreia, registrarFoco, registrarPoker, registrarLeigo, registrarRecruta, registrarCulpa, registrarRaio, registrarOferta, registrarPedido, registrarCobertura, registrarLoom, registrarCaderno, registrarGrafico, registrarHandoff, registrarElevador, registrarJunta, registrarPista, registrarCalma, registrarFolga, registrarAberta, registrarRespeito, registrarDebito, registrarIndicacao, registrarUx, registrarForum, registrarVisto, registrarMes, registrarFacil, registrarEscolhaStack, registrarSabado, armarSurpresa, resumoSurpresa, registrarBrecha, registrarMuda, registrarGaucho, registrarRadar, registrarAplauso, registrarGripe, registrarPm, registrarLaudo, registrarRumo, registrarAcesso, registrarLicenca, registrarJargao, registrarBandeira, registrarGelo, registrarLimite, registrarCanario, registrarDespedida, registrarRepeticao, registrarCarga, registrarBoletim, registrarDono, registrarManual, registrarVerde, registrarCertificado, registrarRebase, registrarConsulta, registrarReplica, registrarEnsaio, registrarDisco, registrarPagina, registrarSquash, registrarCircuito, registrarJob, registrarColheita, registrarSessao, registrarTanque, registrarSonda, registrarSemente, registrarRegistro, registrarRastro, registrarParada, registrarPod, registrarLint, registrarOrigem, registrarLink, registrarCpu, registrarCopia, registrarEstouro, registrarImpasse, registrarDominio, registrarMorta, registrarPonteiro, registrarEleicao, registrarFreio, registrarPausa, registrarDeriva, registrarDescritor, registrarReserva, registrarVarredura, registrarPorta, registrarInodo, registrarSaida, registrarManada, registrarGotejo, registrarFrio, registrarCadeado, registrarCota, registrarCiclo, registrarZumbi, registrarCisao, registrarRajada, registrarBrasa, registrarDatagrama, registrarPasse, registrarCarimbo, registrarPilha, registrarCano, registrarGiro, registrarCompacta, registrarDiario, registrarVagao, registrarCorrida, registrarIndice, registrarPercentil, registrarSegredo, registrarFantasma, registrarInteiro, registrarFiltro, registrarOrdem, registrarProva, registrarOrfao, registrarAceno, registrarGasto, registrarInstavel, registrarDuplicado, registrarApagao, registrarReplay, registrarEco, registrarLeque, registrarSaga, registrarCaixa, registrarApagado, registrarEspera, registrarCursor, registrarFila, registrarDisjuntor, registrarAluguel, registrarPulso, registrarPiscina, registrarBalde, registrarCerca, registrarTremor, registrarPortaria, registrarCola, registrarAnteparo, registrarDescarte, registrarCronometro, registrarAmostra, registrarNicho, registrarLacre, registrarSemaforo, registrarBarreira, registrarTrinco, registrarRecuo, registrarVigia, registrarAmpulheta, registrarCarona, registrarVeneno, registrarFarol, registrarAncora, registrarMalha, registrarFenda, registrarCofre, registrarAudiencia, registrarRevogacao, registrarQuorum, registrarMaioria, registrarArbitro, registrarLider, registrarMandato, registrarSeguidor, registrarOrquestrador, registrarCoreografia, registrarCompensacao, registrarPrimario, registrarEspelho, registrarAscensao, registrarTravessia, registrarRetaguarda, registrarContorno, registrarRumor, registrarReparo, registrarDeixa, registrarFloco, registrarEpoca, registrarVetor, registrarSujeira, registrarInstantaneo, registrarSerial, registrarFome, registrarInversao, registrarIdade, registrarSidecar, registrarEmbaixador, registrarAdaptador, registrarBizantino, registrarParticao, registrarGeneral, registrarWal, registrarLsn, registrarCheckpoint, registrarNonce, registrarHmac, registrarEnvelope, registrarLease, registrarRenovacao, registrarVencimento, registrarOutbox, registrarInbox, registrarRelay, registrarOffset, registrarLag, registrarAck, registrarSnapshot, registrarRestore, registrarPromote, registrarBloom, registrarCuco, registrarEsboco, registrarMerkle, registrarRadix, registrarTrie, registrarGossip, registrarPhi, registrarAccrual, registrarHint, registrarVacuum, registrarFreeze, registrarBitmap, registrarRoaring, registrarHyper, registrarCrdt, registrarLww, registrarOrset, registrarVector, registrarDot, registrarCausal, registrarShard, registrarRebalance, registrarSplit, registrarWatermark, registrarBarrier, registrarAlign, registrarWitness, registrarVoter, registrarLearner, registrarChecksum, registrarBulkhead, registrarFallback, registrarTombstone, registrarPurge, registrarReclaim, registrarJournal, registrarSegment, registrarSpill, registrarStripe, registrarParity, registrarRebuild, registrarEpoch, registrarBallot, registrarFence, registrarFlush, registrarMemtable, registrarExtent, registrarManifest, registrarHedge, registrarDebounce, registrarSstable, registrarLatch, registrarThrottle, registrarIterator, registrarPager, registrarEvict, registrarHistogram, registrarGauge, registrarBackfill, registrarSkew, registrarHotspot, registrarTail, registrarSlo, registrarSli, registrarProbe, registrarTrace, registrarScrape, registrarRollup, registrarWebhook, registrarFanout, registrarIngest, registrarOtel, registrarSampler, registrarExemplar, registrarEgress, registrarGateway, registrarFailover, registrarOncall, registrarSeverity, registrarIncident, alternarEstrela, estrelaLigada, marcarTreinoAberto, definirOrdemHub, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, temPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, falarSequencia, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES, falarComLocale, falarTrechos } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, montarRodada, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
@@ -1549,17 +1549,19 @@ function telaExercicio() {
   const comboEl = sessao.chefao
     ? h('div', { class: 'combo vidas', title: 'Vidas restantes' }, '❤️'.repeat(Math.max(sessao.vidas, 0)))
     : h('div', { class: 'combo' + (sessao.combo >= 2 ? ' pop' : '') }, sessao.combo >= 2 ? `⚡x${sessao.combo}` : '');
+  const ehFalar = ex.tipo === 'falar';
   const btnVerificar = h('button', {
     class: 'btn btn-verde',
     type: 'button',
+    'aria-disabled': 'true',
     'aria-describedby': 'dica-verificar'
   }, 'VERIFICAR');
   btnVerificar.disabled = true;
   const btnNaoSei = h('button', {
     class: 'btn btn-branco btn-nao-sei',
-    type: 'button',
-    'aria-describedby': 'dica-nao-sei'
-  }, 'NÃO SEI');
+    type: 'button'
+  }, ehFalar ? 'PULAR' : 'NÃO SEI');
+  if (!ehFalar) btnNaoSei.setAttribute('aria-describedby', 'dica-nao-sei');
   const btnDica = h('button', {
     class: 'btn-dica',
     type: 'button',
@@ -1569,9 +1571,8 @@ function telaExercicio() {
     title: 'Dica (tecla D)'
   }, '💡');
   const dicaVerificar = h('p', { class: 'rodape-dica', id: 'dica-verificar' }, dicaDoExercicio(ex));
-  const notaNaoSei = h('p', { class: 'rodape-nota', id: 'dica-nao-sei' }, 'Conta como erro e volta depois');
-  const grupoNaoSei = h('div', { class: 'nao-sei-grupo' }, btnNaoSei, notaNaoSei);
-  const rodape = h('div', { class: 'rodape' }, h('div', { class: 'rodape-conteudo' }, grupoNaoSei, dicaVerificar, btnVerificar));
+  const notaNaoSei = ehFalar ? null : h('p', { class: 'rodape-nota', id: 'dica-nao-sei' }, 'Conta como erro e volta depois');
+  const rodape = h('div', { class: 'rodape' }, h('div', { class: 'rodape-conteudo' }, btnNaoSei, btnVerificar, notaNaoSei, dicaVerificar));
   const feedback = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
   const areaEx = h('div', { class: 'area-exercicio ' + classeDoPalco(ex) });
   areaEx.append(palcoDoExercicio(ex));
@@ -1620,29 +1621,31 @@ function telaExercicio() {
     painel.querySelector('.fechar').focus();
   };
   btnDica.addEventListener('click', alternarDica);
+  const sincronizarVerificar = ligado => {
+    btnVerificar.disabled = !ligado;
+    btnVerificar.setAttribute('aria-disabled', ligado ? 'false' : 'true');
+    dicaVerificar.hidden = !!ligado;
+    if (ligado) btnVerificar.removeAttribute('aria-describedby');
+    else btnVerificar.setAttribute('aria-describedby', 'dica-verificar');
+  };
+  const pularExercicio = () => {
+    sessao.fila.splice(sessao.idx, 1);
+    sessao.planejados = Math.max(1, sessao.planejados - 1);
+    if (sessao.idx >= sessao.fila.length) finalizar();
+    else telaExercicio();
+  };
   const ctrl = montarExercicio(ex, {
-    aoMudar: v => {
-      btnVerificar.disabled = !v;
-      dicaVerificar.hidden = !!v;
-      if (v) btnVerificar.removeAttribute('aria-describedby');
-      else btnVerificar.setAttribute('aria-describedby', 'dica-verificar');
-    },
+    aoMudar: sincronizarVerificar,
     aoAuto: res => processar(ex, res, feedback, btnVerificar),
     aoEnter: () => { if (!btnVerificar.disabled) btnVerificar.click(); },
     aoContinuar: () => continuar(),
-    aoPular: () => {
-      sessao.fila.splice(sessao.idx, 1);
-      sessao.planejados = Math.max(1, sessao.planejados - 1);
-      if (sessao.idx >= sessao.fila.length) finalizar();
-      else telaExercicio();
-    }
+    aoPular: pularExercicio
   });
   if (sessao.tipo === 'escuta' && !temFala) {
     areaEx.append(h('p', { class: 'aviso-fala' }, 'Sem microfone neste navegador. Ouça e escreva a frase.'));
   }
   areaEx.append(ctrl.el);
   if (!ctrl.temVerificar) rodape.style.display = 'none';
-  if (ex.tipo === 'falar') grupoNaoSei.style.display = 'none';
   ligarAtalhos(areaEx, btnVerificar, feedback, alternarDica, () => {
     if (ex.item?.en) falar(ex.item.en);
   });
@@ -1653,6 +1656,8 @@ function telaExercicio() {
     if (btnVerificar.disabled || corrigido) return;
     corrigido = true;
     btnNaoSei.disabled = true;
+    btnVerificar.setAttribute('aria-disabled', 'true');
+    dicaVerificar.hidden = true;
     const res = ctrl.corrigir();
     processar(ex, res, feedback, btnVerificar);
   });
@@ -1660,6 +1665,10 @@ function telaExercicio() {
     if (corrigido) return;
     corrigido = true;
     btnNaoSei.disabled = true;
+    if (ehFalar) {
+      pularExercicio();
+      return;
+    }
     const res = ctrl.corrigir();
     processar(ex, { ...res, correto: false, quase: false, naoSei: true }, feedback, btnVerificar);
   });
@@ -10559,6 +10568,51 @@ function pintarFailover() {
   });
 }
 
+function telaOncalls() {
+  listarCena('oncall', '📟 O oncall', subCena('cobre e fecha'), T.ONCALLS, abrirOncall, valor => { oncallSessao = valor; });
+}
+
+function abrirOncall(id) {
+  abrirCenaLista(id, T.oncallPorId, cena => { oncallSessao = cena; }, pintarOncall, telaOncalls);
+}
+
+function pintarOncall() {
+  pintarCenaLista(oncallSessao, {
+    rota: 'oncall', aoLista: telaOncalls, repintar: pintarOncall,
+    avaliar: T.avaliarOncall, registrar: registrarOncall, tituloFim: 'Oncall no alvo!'
+  });
+}
+
+function telaSeverities() {
+  listarCena('severity', '🚨 O severity', subCena('marca e fecha'), T.SEVERITIES, abrirSeverity, valor => { severitySessao = valor; });
+}
+
+function abrirSeverity(id) {
+  abrirCenaLista(id, T.severityPorId, cena => { severitySessao = cena; }, pintarSeverity, telaSeverities);
+}
+
+function pintarSeverity() {
+  pintarCenaLista(severitySessao, {
+    rota: 'severity', aoLista: telaSeverities, repintar: pintarSeverity,
+    avaliar: T.avaliarSeverity, registrar: registrarSeverity, tituloFim: 'Severity no alvo!'
+  });
+}
+
+function telaIncidents() {
+  listarCena('incident', '🧯 O incident', subCena('abre e fecha'), T.INCIDENTS, abrirIncident, valor => { incidentSessao = valor; });
+}
+
+function abrirIncident(id) {
+  abrirCenaLista(id, T.incidentPorId, cena => { incidentSessao = cena; }, pintarIncident, telaIncidents);
+}
+
+function pintarIncident() {
+  pintarCenaLista(incidentSessao, {
+    rota: 'incident', aoLista: telaIncidents, repintar: pintarIncident,
+    avaliar: T.avaliarIncident, registrar: registrarIncident, tituloFim: 'Incident no alvo!'
+  });
+}
+
 function telaAbertas() {
   abertaSessao = null;
   pintarAberta();
@@ -13499,6 +13553,9 @@ let exemplarSessao = null;
 let egressSessao = null;
 let gatewaySessao = null;
 let failoverSessao = null;
+let oncallSessao = null;
+let severitySessao = null;
+let incidentSessao = null;
 let filtroHub = { categoria: 'todos', busca: '', estrela: false };
 let uniHub = -1;
 const CORU = { trabalho: ['#1CB0F6', '#1899D6', 'Para o trampo'], entrevista: ['#7B61FF', '#5A45D6', 'Na mesa'], cotidiano: ['#58CC02', '#3D9B00', 'No corre'], pronuncia: ['#FF9600', '#D97E00', 'Na lingua'], revisao: ['#FFC800', '#D4A600', 'De novo'] };
@@ -13920,7 +13977,10 @@ function telasDoHub() {
     exemplar: telaExemplars,
     egress: telaEgresses,
     gateway: telaGateways,
-    failover: telaFailovers
+    failover: telaFailovers,
+    oncall: telaOncalls,
+    severity: telaSeverities,
+    incident: telaIncidents
   };
 }
 
@@ -16975,6 +17035,7 @@ function telaResumo() {
       h('p', {}, `Webhooks ${estado.stats.webhooks} · fanouts ${estado.stats.fanouts} · ingests ${estado.stats.ingests}.`),
       h('p', {}, `Otels ${estado.stats.otels} · samplers ${estado.stats.samplers} · exemplars ${estado.stats.exemplars}.`),
       h('p', {}, `Egresses ${estado.stats.egresses} · gateways ${estado.stats.gateways} · failovers ${estado.stats.failovers}.`),
+      h('p', {}, `Oncalls ${estado.stats.oncalls} · severities ${estado.stats.severities} · incidents ${estado.stats.incidents}.`),
       h('p', {}, lembreteMeta(contarFaladas(estado.painel, hojeIso), estado.metaFala, hojeIso))
     ),
     erros.length
@@ -21093,6 +21154,9 @@ async function iniciar() {
     egress: () => (egressSessao && !egressSessao.concluido ? pintarEgress() : telaEgresses()),
     gateway: () => (gatewaySessao && !gatewaySessao.concluido ? pintarGateway() : telaGateways()),
     failover: () => (failoverSessao && !failoverSessao.concluido ? pintarFailover() : telaFailovers()),
+    oncall: () => (oncallSessao && !oncallSessao.concluido ? pintarOncall() : telaOncalls()),
+    severity: () => (severitySessao && !severitySessao.concluido ? pintarSeverity() : telaSeverities()),
+    incident: () => (incidentSessao && !incidentSessao.concluido ? pintarIncident() : telaIncidents()),
     fracos: telaPontosFracos,
     nivel: () => (nivelSessao && !nivelSessao.concluido ? pintarNivel() : telaNivel()),
     pergunta: () => (perguntaSessao && !perguntaSessao.concluido ? pintarPergunta() : telaPerguntas()),

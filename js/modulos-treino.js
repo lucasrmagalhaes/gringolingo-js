@@ -111,5 +111,6 @@ export * from './trace.js';
 export * from './webhook.js';
 export * from './otel.js';
 export * from './egress.js';
+export * from './oncall.js';
 export * from './turno.js';
 export { SOTAQUES as CENAS_SOTAQUE } from './vaga.js';

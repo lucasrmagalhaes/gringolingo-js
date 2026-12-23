@@ -1,4 +1,4 @@
-const VERSAO = 'gringolingo-v156';
+const VERSAO = 'gringolingo-v158';
 
 const ESSENCIAIS = [
   './',
@@ -155,6 +155,7 @@ const TREINOS = [
   './js/webhook.js',
   './js/otel.js',
   './js/egress.js',
+  './js/oncall.js',
   './js/modulos-treino.js'
 ];
 
