@@ -2,7 +2,7 @@ import './armazem.js';
 import { UNIDADES, MASCOTE, BADGES, NOVIDADES, VERSAO_APP, VERBOS, SUJEITOS, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { registrarEvento, registrarAberturaDoDia, metricasLigadas, definirMetricas } from './metricas.js';
-import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarOpiniao, registrarCena, registrarRapido, registrarClaro, registrarEnfase, registrarMistura, registrarSotaque, registrarDesafioDia, registrarPasseio, registrarSimulado, registrarPapo, registrarEspaco, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
+import { estado, streakAtual, streakEmRisco, nivelInfo, itensAprendidos, itensVencidos, registrarLicao, registrarRevisao, registrarRelampago, registrarEscuta, registrarDialogo, registrarSombra, registrarFala, registrarTecnico, registrarIdioma, registrarPerguntaDia, registrarDeslize, registrarEntrevista, registrarConto, registrarNumero, registrarClaro, registrarEnfase, registrarMistura, registrarSotaque, registrarDesafioDia, registrarPasseio, registrarSimulado, registrarPapo, registrarEspaco, registrarCompleta, registrarFoco, registrarCaderno, registrarJunta, registrarAberta, registrarMes, armarSurpresa, resumoSurpresa, alternarEstrela, estrelaLigada, marcarTreinoAberto, marcarEspaco, resumoDesafio, definirMetaFala, definirMetaMinutos, deslizesVencidos, revisarDeslize, errosMaisComuns, agendarFrase, frasesVencidas, ativarSync, mesclarEstado, mesclarDeOutraAba, resetarEstado, limparEstadoMemoria, contaLocal, definirContaLocal, enviarAgora, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, memorizadas, salvar, tentarReenviar, observarPendencia, motivoPendencia, statusDaSync, enfileirarMudanca, syncLigado, exportarEstado, importarEstado, resumoBackup, textoResumoBackup, nomeArquivoBackup, LIMITE_BACKUP, distribuicaoDeCaixas, itensNaCaixa, historicoRecente, licoesConcluidas, definirItensExtras, palavrasFracas, palavrasDoPadrao, resumoPadroes, METAS, METAS_FALA, INTERVALOS } from './game.js';
 import { sons, falar, temTts, destravarAudio, vozesDisponiveis, vozAtual, definirVoz, aoCarregarVozes, velocidadeAtual, definirVelocidade, mudo, definirMudo, VELOCIDADES, falarComLocale, falarTrechos } from './audio.js';
 import { gerarExercicios, gerarDificeis, gerarEscuta, gerarVerbos, exercicioFacil, montarExercicio, temFala } from './exercises.js';
 import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, pontuarSombra, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa, FRASES_SOMBRA } from './conversa.js';
@@ -11,7 +11,7 @@ import { SONS, CLIPS, serieFala, resumoFala, TAXA_NORMAL, TAXA_DEVAGAR } from '.
 import { ROTULO_NIVEL, corrigirIndice, REDUCOES, FRASAIS, preferirNivel, resumoSemana, sugestaoSemana } from './fluencia.js';
 import { CENAS_TECNICAS, cenaTecnicaPorId, avaliarTecnico, IDIOMAS, idiomaPorId, avaliarIdioma, perguntaDoDia, avaliarDia } from './tecnico.js';
 import { ENTREVISTA, avaliarEntrevista, CONTOS, contoPorId, avaliarConto, avaliarDeslize, NUMEROS, numeroPorId } from './ensaio.js';
-import { OPINIOES, opiniaoPorId, avaliarOpiniao, CENAS_FALA, cenaPorId, avaliarCena, RAPIDOS, rapidoPorId, avaliarRapido, SEGUNDOS_RAPIDO, contarFaladas, lembreteMeta } from './opiniao.js';
+import { contarFaladas, lembreteMeta } from './opiniao.js';
 import { diaDaTrilha, textoDoDia } from './trilha.js';
 import { termosDaFala, textoDaPalavra, avaliarPalavra } from './caderno.js';
 import { montarJunta, textoDaJunta, avaliarPassoJunta } from './grafico.js';
@@ -30,7 +30,7 @@ import { logSalvo, limparLog, modoDebug, contextoDoLog } from './erros.js';
 import { buscar, carregarBanco, bancoCarregado, statusDoItem, totalDoCurso } from './dicionario.js';
 import { ehFavorita, alternarFavorita, itensFavoritos } from './game.js';
 import { compartilharCard } from './compartilhar.js';
-import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, intervaloRapido, intervaloRevisao, CHAVE_DESAFIO, timerDeTela, recAtivo, pararReconhecimento, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirIntervaloFala, definirRecAtivo, definirIntervaloRevisao, definirIntervaloRapido, definirSemRede } from './nucleo.js';
+import { T, carregarTreinos, app, sessao, mostrarResultado, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, geracaoAuth, temGoogle, provedores, atalhosAtivos, timerLembrete, avisoPendente, avisoPerfil, desafioAtivo, intervaloRelampago, intervaloRevisao, CHAVE_DESAFIO, timerDeTela, recAtivo, pararReconhecimento, limparTela, TELAS_POR_NOME, registrarRota, normalizarHistorico, voltarTela, pedirSaidaDaLicao, aoVoltarDoNavegador, diaLocalAgora, avancando, reduzirMovimento, transicao, pintarBarraDoSistema, focarTela, botaoTema, calar, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, definirIntervaloRelampago, definirMostrarResultado, definirAtalhosAtivos, definirAvancando, definirDesafioAtivo, definirTemGoogle, definirGeracaoAuth, definirAuthCarregando, definirUsuarioEmail, definirSyncPendente, definirProvedores, definirAvisoPendente, definirTimerLembrete, definirIntervaloFala, definirRecAtivo, definirIntervaloRevisao, definirSemRede } from './nucleo.js';
 import { reconhecerFala, chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala, listarCena, pintarCenaLista, rotuloCall, formatarMinuto } from './motor-cenas.js';
 import { telaSondas, pintarSonda, telaSementes, pintarSemente, telaRegistros, pintarRegistro, telaRastros, pintarRastro, telaParadas, pintarParada, telaPods, pintarPod, telaLints, pintarLint, telaOrigens, pintarOrigem, telaLinks, pintarLink, telaCpus, pintarCpu, telaCopias, pintarCopia, telaEstouros, pintarEstouro, sondaSessao, sementeSessao, registroSessao, rastroSessao, paradaSessao, podSessao, lintSessao, origemSessao, linkSessao, cpuSessao, copiaSessao, estouroSessao } from './cenas-operacao.js';
@@ -55,6 +55,7 @@ import { gestorSessao, finalSessao, viagemSessao, linhaSessao, slackSessao, soci
 import { relatoSessao, cortesiaSessao, aquecerSessao, demoSessao, prazoSessao, starSessao, decisaoSessao, parSessao, plantaoSessao, retroSessao, chegadaSessao, ligacaoSessao, estimativaSessao, consensoSessao, atendimentoSessao, requisitoSessao, metricaSessao, aprendizadoSessao, telaRelatos, pintarRelato, telaCortesias, pintarCortesia, telaAquecer, pintarAquecer, telaDecisoes, pintarDecisao, telaPares, pintarPar, telaPlantoes, pintarPlantao, telaEstimativas, pintarEstimativa, telaConsensos, pintarConsenso, telaAtendimentos, pintarAtendimento, telaRequisitos, pintarRequisito, telaMetricas, pintarMetrica, telaAprendizados, pintarAprendizado, telaRetros, pintarRetro, telaChegadas, pintarChegada, telaLigacoes, pintarLigacao, telaDemos, pintarDemo, telaPrazos, pintarPrazo, telaStars, pintarStar } from './cenas-reuniao.js';
 import { nivelSessao, perguntaSessao, reducaoSessao, frasalSessao, livreSessao, telaNivel, pintarNivel, telaPerguntas, pintarPergunta, telaReducoes, abrirReducao, pintarReducao, telaFrasais, abrirFrasal, pintarFrasal, telaLivres, relogioLivre, pintarLivre } from './treinos-fluencia.js';
 import { pronunciaSessao, ouvidoSessao, telaPronuncia, abrirPronuncia, pintarPronuncia, telaOuvido, abrirOuvido, pintarOuvido } from './telas-ouvir.js';
+import { opiniaoSessao, descreverSessao, rapidoSessao, telaOpinioes, pintarOpiniao, telaDescricoes, pintarDescrever, telaRapidos, pintarRapido } from './treinos-opiniao.js';
 
 const SVG_GOOGLE = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -5035,9 +5036,6 @@ let deslizeSessao = null;
 let remotoSessao = null;
 let contoSessao = null;
 let numeroSessao = null;
-let opiniaoSessao = null;
-let descreverSessao = null;
-let rapidoSessao = null;
 let claroSessao = null;
 let enfaseSessao = null;
 let misturaSessao = null;
@@ -9518,270 +9516,6 @@ function concluirEnfase() {
   };
   descartarVoz();
   pintarFim(enfaseSessao.fim);
-}
-
-function telaOpinioes() {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('opiniao');
-  registrarRota('opiniao');
-  opiniaoSessao = null;
-  const lista = preferirNivel(OPINIOES, estado.nivelFala);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('💬 Opinião', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Dê um motivo e, na segunda fala, concorde ou discorde com educação. A frase modelo só aparece depois.'),
-    ...lista.map(c => cartaoComNivel(c, c.onde, () => abrirOpiniao(c.id)))
-  );
-  focarTela();
-}
-
-function abrirOpiniao(id) {
-  const cena = opiniaoPorId(id);
-  if (!cena) return telaOpinioes();
-  descartarVoz();
-  opiniaoSessao = novaCena(cena);
-  pintarOpiniao();
-}
-
-function pintarOpiniao() {
-  pintarCenaFala(opiniaoSessao, {
-    rota: 'opiniao',
-    aoLista: telaOpinioes,
-    repintar: pintarOpiniao,
-    avaliar: avaliarOpiniao,
-    rotulo: s => `Fala ${s.i + 1} de ${s.cena.rodadas.length} · ${s.cena.nivel}`,
-    aoConcluir: () => concluirCena(opiniaoSessao, registrarOpiniao, {
-      xpBase: 10,
-      xpAcerto: 8,
-      titulo: 'Opinião dada!',
-      destino: telaOpinioes
-    })
-  });
-}
-
-function telaDescricoes() {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('descrever');
-  registrarRota('descrever');
-  descreverSessao = null;
-  const lista = preferirNivel(CENAS_FALA, estado.nivelFala);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('👀 Descrever a cena', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Diga o que acontece e depois um detalhe. A frase modelo só aparece depois da tentativa.'),
-    ...lista.map(c => cartaoComNivel(c, c.onde, () => abrirDescrever(c.id)))
-  );
-  focarTela();
-}
-
-function abrirDescrever(id) {
-  const cena = cenaPorId(id);
-  if (!cena) return telaDescricoes();
-  descartarVoz();
-  descreverSessao = novaCena(cena);
-  pintarDescrever();
-}
-
-function pintarDescrever() {
-  pintarCenaFala(descreverSessao, {
-    rota: 'descrever',
-    aoLista: telaDescricoes,
-    repintar: pintarDescrever,
-    avaliar: avaliarCena,
-    rotulo: s => `Fala ${s.i + 1} de ${s.cena.rodadas.length} · ${s.cena.nivel}`,
-    aoConcluir: () => concluirCena(descreverSessao, registrarCena, {
-      xpBase: 10,
-      xpAcerto: 8,
-      titulo: 'Cena descrita!',
-      destino: telaDescricoes
-    })
-  });
-}
-
-function telaRapidos() {
-  calar();
-  limparTela();
-  descartarVoz();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('rapido');
-  registrarRota('rapido');
-  rapidoSessao = null;
-  const lista = preferirNivel(RAPIDOS, estado.nivelFala);
-  app.innerHTML = '';
-  app.append(
-    topoVoltar('⚡ Pensa em inglês', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, 'Quatro perguntas em português. Vinte segundos cada. A frase em inglês só aparece depois, ou quando o tempo acaba.'),
-    h('button', { class: 'btn btn-verde', type: 'button', onclick: () => abrirRapido() }, 'TREINAR 4'),
-    ...lista.map(item => cartaoComNivel(item, item.pergunta, () => abrirRapido(item.id)))
-  );
-  focarTela();
-}
-
-function abrirRapido(id) {
-  const fila = filaAdaptada(RAPIDOS, id, rapidoPorId);
-  if (!fila.length) return telaRapidos();
-  descartarVoz();
-  rapidoSessao = {
-    fila,
-    i: 0,
-    acertos: 0,
-    notas: [],
-    erros: [],
-    feedback: null,
-    concluido: false,
-    fim: null
-  };
-  pintarRapido();
-}
-
-function ligarCronometroRapido(aoZero) {
-  clearInterval(intervaloRapido);
-  let resta = SEGUNDOS_RAPIDO;
-  const el = document.querySelector('[data-cronometro-rapido]');
-  const pintar = () => {
-    if (!el) return;
-    el.textContent = `0:${String(resta).padStart(2, '0')}`;
-  };
-  pintar();
-  definirIntervaloRapido(setInterval(() => {
-    resta -= 1;
-    if (resta <= 0) {
-      clearInterval(intervaloRapido);
-      definirIntervaloRapido(null);
-      if (el) el.textContent = '0:00';
-      aoZero();
-      return;
-    }
-    pintar();
-  }, 1000));
-}
-
-function pintarRapido() {
-  if (!rapidoSessao || rapidoSessao.concluido) return telaRapidos();
-  calar();
-  limparTela();
-  window.scrollTo(0, 0);
-  definirTelaAtiva('rapido');
-  registrarRota('rapido');
-  const item = rapidoSessao.fila[rapidoSessao.i];
-  const campo = campoResposta('Escreva em inglês...');
-  app.innerHTML = '';
-  const miolo = [
-    topoVoltar('⚡ Pensa em inglês', () => telaRapidos()),
-    h('div', { class: 'revisao-sub' }, `Frase ${rapidoSessao.i + 1} de ${rapidoSessao.fila.length} · ${item.nivel}`),
-    h('p', { class: 'sombra-frase' }, item.pergunta)
-  ];
-  let aoEstourar = null;
-  if (rapidoSessao.feedback) {
-    campo.status.textContent = '';
-    miolo.push(cartaoTutor(rapidoSessao.feedback));
-    miolo.push(h('p', { class: 'fala-en', lang: 'en' }, rapidoSessao.feedback.melhor));
-    miolo.push(barraModelo(rapidoSessao.feedback.melhor, campo.status));
-    miolo.push(campo.status);
-    miolo.push(h('button', {
-      class: 'btn btn-verde',
-      type: 'button',
-      onclick() {
-        if (rapidoSessao.i + 1 >= rapidoSessao.fila.length) concluirRapido();
-        else {
-          descartarVoz();
-          rapidoSessao.i++;
-          rapidoSessao.feedback = null;
-          pintarRapido();
-        }
-      }
-    }, rapidoSessao.i + 1 >= rapidoSessao.fila.length ? 'CONCLUIR' : 'PRÓXIMA'));
-  } else {
-    miolo.push(h('div', {
-      class: 'cronometro-rapido',
-      'data-cronometro-rapido': '1',
-      role: 'timer',
-      'aria-label': 'Tempo restante'
-    }, `0:${String(SEGUNDOS_RAPIDO).padStart(2, '0')}`));
-    miolo.push(h('p', { class: 'ia-aviso' }, 'Vinte segundos. A frase modelo só aparece depois.'));
-    miolo.push(barraGravar(campo.status));
-    miolo.push(campo.status, campo.mic, campo.entrada);
-    const verificar = h('button', { class: 'btn btn-verde', type: 'button', disabled: true }, 'VERIFICAR');
-    campo.entrada.addEventListener('input', () => {
-      verificar.disabled = !campo.entrada.value.trim();
-    });
-    const enviar = async texto => {
-      if (!rapidoSessao || rapidoSessao.feedback) return;
-      rapidoSessao.feedback = { pendente: true };
-      clearInterval(intervaloRapido);
-      definirIntervaloRapido(null);
-      await finalizarGravacao();
-      if (telaAtiva !== 'rapido' || !rapidoSessao) {
-        if (rapidoSessao?.feedback?.pendente) rapidoSessao.feedback = null;
-        return;
-      }
-      const aval = avaliarRapido(item, texto);
-      rapidoSessao.notas.push(aval.nota);
-      if (aval.ok) {
-        rapidoSessao.acertos++;
-        sons.acerto();
-      } else {
-        sons.erro();
-        if (aval.melhor) rapidoSessao.erros.push({ en: aval.melhor, pt: item.pergunta });
-      }
-      rapidoSessao.feedback = aval;
-      pintarRapido();
-    };
-    campo.entrada.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && campo.entrada.value.trim()) enviar(campo.entrada.value);
-    });
-    verificar.addEventListener('click', () => {
-      if (!campo.entrada.value.trim()) return;
-      enviar(campo.entrada.value);
-    });
-    miolo.push(verificar);
-    aoEstourar = () => {
-      if (telaAtiva !== 'rapido' || !rapidoSessao || rapidoSessao.feedback) return;
-      enviar(campo.entrada.value);
-    };
-  }
-  app.append(h('div', {}, miolo));
-  ligarTeclasDaFala();
-  focarTela();
-  if (aoEstourar) {
-    campo.entrada.focus();
-    ligarCronometroRapido(aoEstourar);
-  }
-}
-
-function concluirRapido() {
-  if (!rapidoSessao || rapidoSessao.concluido) return pintarFim(rapidoSessao?.fim);
-  const total = rapidoSessao.fila.length;
-  const nota = fecharNota(rapidoSessao.notas);
-  const xp = 8 + rapidoSessao.acertos * 4;
-  const evento = registrarRapido({
-    xp,
-    acertos: rapidoSessao.acertos,
-    respostas: total,
-    nota,
-    errosFala: rapidoSessao.erros,
-    perfeita: false,
-    comboMax: 0
-  });
-  rapidoSessao.concluido = true;
-  rapidoSessao.fim = {
-    titulo: 'Respondeu no tempo!',
-    sub: 'Pensa em inglês',
-    nota,
-    xp: xp + (evento.bonusMissoes ?? 0),
-    evento,
-    destino: telaRapidos,
-    painel: true,
-    resumo: true
-  };
-  descartarVoz();
-  pintarFim(rapidoSessao.fim);
 }
 
 async function iniciar() {
