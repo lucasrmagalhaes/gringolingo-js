@@ -9,6 +9,7 @@ const ESSENCIAIS = [
   './js/android.js',
   './js/app.js',
   './js/nucleo.js',
+  './js/fala-comum.js',
   './js/armazem.js',
   './js/audio.js',
   './js/cenas.js',
