@@ -202,7 +202,7 @@ describe('iterator, pager e evict', () => {
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
-    assert.match(sw, /gringolingo-v158/);
+    assert.match(sw, /gringolingo-v159/);
     assert.match(sw, /\.\/js\/iterator\.js/);
     assert.match(turno, /iterator\.js/);
     assert.equal(turno.includes('foco.js'), false);
