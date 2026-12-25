@@ -1,5 +1,6 @@
 // Trilha de 30 dias. O dia vem da data, sem sorteio.
 // O treino do dia continua sendo o recomendado.
+// Aqui também fica a regra do passo atual no caminho do hub.
 
 export const DIAS_TRILHA = 30;
 
@@ -36,4 +37,33 @@ export function textoDoDia(info) {
   const total = Number(info?.total) || DIAS_TRILHA;
   if (info?.concluida) return `Dia ${dia} de ${total}. Trilha completa.`;
   return `Dia ${dia} de ${total}.`;
+}
+
+// Resumo e semana só mostram números. Não há o que concluir, então não seguram o passo.
+const SO_CONSULTA = new Set(['resumo', 'semana']);
+
+export function contaNaTrilha(treino) {
+  return !!treino && !SO_CONSULTA.has(treino.id);
+}
+
+// O teste de nível não tem contador: ele está feito quando existe um nível.
+export function treinoFeito(treino, stats, nivel) {
+  if (treino?.id === 'nivel') return !!nivel;
+  return (Number(stats?.[treino?.stat]) || 0) > 0;
+}
+
+// Primeiro a unidade, depois o passo. Unidade com treino por fazer sempre tem um passo atual.
+export function passoDaTrilha(unidades, { escolhida, aberto, recomendado, stats, nivel } = {}) {
+  const lista = Array.isArray(unidades) ? unidades : [];
+  const porFazer = u => (u?.ts || []).filter(t => contaNaTrilha(t) && !treinoFeito(t, stats, nivel));
+  const comPasso = id => lista.find(u => porFazer(u).some(t => t.id === id));
+  const doAberto = lista.find(u => u.ts.some(t => t.id === aberto && contaNaTrilha(t)));
+  const unidade = escolhida
+    || (porFazer(doAberto).length ? doAberto : null)
+    || comPasso(recomendado)
+    || lista.find(u => porFazer(u).length)
+    || doAberto || lista[0] || null;
+  const faltam = porFazer(unidade);
+  const atual = faltam.find(t => t.id === aberto) || faltam.find(t => t.id === recomendado) || faltam[0] || null;
+  return { unidade, atual };
 }

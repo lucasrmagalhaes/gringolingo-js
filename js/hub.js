@@ -1,4 +1,5 @@
 import { planoDaSemana } from './plantao.js';
+import { treinoFeito } from './trilha.js';
 export const CATEGORIAS = [
   { id: 'trabalho', titulo: 'Trabalho' },
   { id: 'entrevista', titulo: 'Entrevista' },
@@ -528,8 +529,8 @@ export function filtrarEstrelas(treinos, estrelas, ativo) {
   const marcas = new Set(Array.isArray(estrelas) ? estrelas : []);
   return lista.filter(t => t && marcas.has(t.id));
 }
-export function estadoDoNo(treino, atualId, stats) {
-  if ((Number(stats?.[treino?.stat]) || 0) > 0) return 'feito';
+export function estadoDoNo(treino, atualId, stats, nivel) {
+  if (treinoFeito(treino, stats, nivel)) return 'feito';
   return treino?.id && treino.id === atualId ? 'atual' : 'bloqueado';
 }
 export function estrelaVisivelNoNo(estadoNo) {

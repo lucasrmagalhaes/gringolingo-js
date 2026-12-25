@@ -574,7 +574,7 @@ navegador.
 - **O oncall**: o plantão é coberto.
 - **O severity**: o grau é marcado.
 - **O incident**: o caso é aberto.
-- Cache `gringolingo-v161`.
+- Cache `gringolingo-v162`.
 
 ### Hábito e gamificação
 

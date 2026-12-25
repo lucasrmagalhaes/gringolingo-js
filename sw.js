@@ -1,4 +1,4 @@
-const VERSAO = 'gringolingo-v161';
+const VERSAO = 'gringolingo-v162';
 
 const ESSENCIAIS = [
   './',
