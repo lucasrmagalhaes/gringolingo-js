@@ -3,7 +3,7 @@
 import { mascote } from './mascote.js';
 import { estado, streakAtual, nivelInfo, resumoSurpresa, alternarEstrela, estrelaLigada, deslizesVencidos, salvar, resumoPadroes } from './game.js';
 import { ROTULO_NIVEL } from './fluencia.js';
-import { diaDaTrilha, textoDoDia } from './trilha.js';
+import { diaDaTrilha, textoDoDia, contaNaTrilha, treinoFeito, passoDaTrilha } from './trilha.js';
 import { termosDaFala } from './caderno.js';
 import { textoDaJunta } from './grafico.js';
 import { montarAbertas, textoDasAbertas } from './pista.js';
@@ -107,7 +107,11 @@ function treinosVisiveis() {
 
 function cartaoDoTreino(treino, atualId) {
   const ligado = estrelaLigada(treino.id);
-  const estadoNo = estadoDoNo(treino, atualId, estado.stats);
+  const estadoNo = estadoDoNo(treino, atualId, estado.stats, estado.nivelFala);
+  const abrir = () => {
+    if (contaNaTrilha(treino)) uniHub = -1;
+    abrirTreino(treino.id);
+  };
   const miolo = estadoNo === 'feito'
     ? h('span', { class: 'no-check', 'aria-hidden': 'true' }, '✓')
     : h('span', { class: 'no-emoji', 'aria-hidden': 'true' }, treino.emoji);
@@ -136,7 +140,7 @@ function cartaoDoTreino(treino, atualId) {
           'data-estado': estadoNo,
           'aria-label': `${treino.titulo}. ${subDoTreino(treino)}`,
           ...(atual ? { 'aria-current': 'step' } : {}),
-          onclick: () => abrirTreino(treino.id)
+          onclick: abrir
         }, miolo),
         estrela
       )
@@ -144,7 +148,7 @@ function cartaoDoTreino(treino, atualId) {
     atual ? h('div', { class: 'trilha-nome' }, treino.titulo) : '',
     atual ? h('div', { class: 'no-tooltip' },
       h('p', { class: 'no-tooltip-titulo' }, treino.titulo),
-      h('button', { type: 'button', class: 'btn no-comecar', onclick: () => abrirTreino(treino.id) }, 'COMEÇAR +XP')
+      h('button', { type: 'button', class: 'btn no-comecar', onclick: abrir }, 'COMEÇAR +XP')
     ) : ''
   );
 }
@@ -183,12 +187,14 @@ export function pintarListaHub(focoId) {
     chip.setAttribute('aria-pressed', filtroHub.estrela ? 'true' : 'false');
   });
   if (!lista) return;
+  const passo = passoAtual();
+  const atualId = passo.atual?.id || '';
   const chave = [
     filtroHub.categoria,
     filtroHub.busca,
     filtroHub.estrela ? '1' : '0',
-    String(uniHub),
-    treinoDoAgora()?.id || '',
+    String(passo.unidade.n),
+    atualId,
     estado.ordemHub,
     (estado.estrelas || []).join(','),
     visiveis.map(t => t.id).join(',')
@@ -199,16 +205,14 @@ export function pintarListaHub(focoId) {
   if (!visiveis.length) {
     nos.push(vazioDoHub(filtroHub.estrela));
   } else if (!filtroHub.busca && !filtroHub.estrela) {
-    const u = unidadeAtual();
-    const atualId = treinoDoAgora()?.id || '';
-    const peso = t => estadoDoNo(t, atualId, estado.stats) === 'feito' ? 0 : t.id === atualId ? 1 : 2;
+    const u = passo.unidade;
+    const peso = t => treinoFeito(t, estado.stats, estado.nivelFala) ? 0 : t.id === atualId ? 1 : 2;
     const ordem = [...u.ts].sort((a, b) => peso(a) - peso(b));
     const itens = ordem.map(t => cartaoDoTreino(t, atualId));
     const iAt = itens.findIndex(el => el.classList.contains('passo-atual'));
     itens.splice(Math.min(itens.length, (iAt < 0 ? itens.length : iAt + 1) + 1), 0, marcoVivo(1));
     itens.push(marcoVivo(0));
-    let ate = ordem.every(t => peso(t) === 0) ? 100 : 0;
-    itens.forEach((el, i) => { if (el.classList.contains('passo-atual')) ate = Math.round(i / itens.length * 100); });
+    const ate = iAt < 0 ? 100 : Math.round(iAt / itens.length * 100);
     nos.push(h('div', { class: 'trilha-linha trilha-viva', role: 'list', 'aria-label': u.c.titulo, style: '--ate:' + ate + '%' }, itens));
   } else {
     const cats = filtroHub.categoria === 'todos'
@@ -220,7 +224,6 @@ export function pintarListaHub(focoId) {
         stats: estado.stats
       });
       if (!grupo.length) continue;
-      const atualId = treinoDoAgora()?.id || '';
       nos.push(h('section', { class: 'trilha-cat', 'data-cat': cat.id, 'aria-labelledby': `hub-cat-${cat.id}` },
         h('div', {
           id: `hub-cat-${cat.id}`,
@@ -277,16 +280,23 @@ function saudacaoDaHora() {
   return 'Boa noite';
 }
 
-function treinoDoAgora() {
-  const aberto = treinoContinuar(TREINOS, estado.treinoAberto);
-  if (aberto) return aberto;
+function passoAtual() {
+  const us = unidadesHub();
+  const cat = filtroHub.categoria;
+  const doFiltro = us.filter(u => cat === 'todos' || u.c.id === cat);
   const rec = treinoRecomendado(TREINOS, {
     nivel: estado.nivelFala,
     stats: estado.stats,
     padroes: resumoPadroes(8),
     deslizes: deslizesVencidos().length
   });
-  return rec?.treino || null;
+  return passoDaTrilha(doFiltro.length ? doFiltro : us, {
+    escolhida: cat === 'todos' ? us[uniHub] : null,
+    aberto: estado.treinoAberto,
+    recomendado: rec?.treino?.id,
+    stats: estado.stats,
+    nivel: estado.nivelFala
+  });
 }
 
 function blocoAgora(alvo) {
@@ -361,12 +371,7 @@ function unidadesHub() {
 }
 
 function unidadeAtual() {
-  const us = unidadesHub();
-  const cat = filtroHub.categoria;
-  if (uniHub >= 0 && us[uniHub] && cat === 'todos') return us[uniHub];
-  const id = treinoDoAgora()?.id;
-  return us.find(u => (cat === 'todos' || u.c.id === cat) && u.ts.some(t => t.id === id))
-    || us.find(u => cat === 'todos' || u.c.id === cat) || us[0];
+  return passoAtual().unidade;
 }
 
 function marcoVivo(bau) {
@@ -377,8 +382,9 @@ function marcoVivo(bau) {
 function bannerUnidade() {
   const u = unidadeAtual();
   const cor = CORU[u.c.id];
-  const feitos = u.ts.filter(t => (Number(estado.stats?.[t.stat]) || 0) > 0).length;
-  const total = u.ts.length || 1;
+  const passos = u.ts.filter(contaNaTrilha);
+  const feitos = passos.filter(t => treinoFeito(t, estado.stats, estado.nivelFala)).length;
+  const total = passos.length || 1;
   const pct = Math.round(feitos / total * 100);
   return h('section', { id: 'banner-unidade', class: 'banner-unidade', style: '--bf:' + cor[0] + ';--bs:' + cor[1] },
     h('p', { class: 'banner-kicker' }, 'UNIDADE ' + u.n),
