@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   SQUASHES, avaliarSquash, CIRCUITOS, avaliarCircuito, JOBS, avaliarJob
@@ -158,7 +159,7 @@ describe('squash, circuito e job', () => {
   test('a versão 2.45 deixa o squash fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.45'/);
@@ -168,17 +169,17 @@ describe('squash, circuito e job', () => {
     assert.match(turno, /corte\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarSquash', 'pintarCircuito', 'pintarJob']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaPaginas'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaPaginas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaSquashes'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaSquashes', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /squash: telaSquashes/);
     assert.match(mapa, /circuito: telaCircuitos/);
     assert.match(mapa, /job: telaJobs/);
-    const estrela = app.slice(app.indexOf('function cartaoEstrela'), app.indexOf('function blocoFluencia'));
+    const estrela = fatia(app, 'function cartaoEstrela', 'function blocoFluencia');
     assert.match(estrela, /fala-estrela/);
     assert.match(estrela, /VER FAVORITOS/);
     assert.match(app, /aria-label': 'Voltar', onclick: \(\) => voltarTela\(\)/);

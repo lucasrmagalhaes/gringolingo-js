@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const { FALHAS, avaliarFalha, MENTORIAS, avaliarMentoria, SOCORROS, avaliarSocorro } = await import('../js/guia.js');
 const {
@@ -200,7 +201,7 @@ describe('falha, mentoria, socorro e backup', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const html = readFileSync(join(raiz, 'index.html'), 'utf8');
     assert.match(data, /versao: '2\.16'/);
     assert.match(data, /versao: '2\.15'/);
@@ -211,9 +212,9 @@ describe('falha, mentoria, socorro e backup', () => {
     assert.match(app, /nomeArquivoBackup/);
     assert.match(app, /textoResumoBackup/);
     assert.match(html, /rel="preload" href="css\/fontes\/nunito-latin\.woff2" as="font"/);
-    const ajuda = app.slice(app.indexOf('function abrirCenaLista'), app.indexOf('function pintarCenaLista'));
+    const ajuda = fatia(app, 'function abrirCenaLista', 'function pintarCenaLista');
     assert.match(ajuda, /novaCena/);
-    const pintura = app.slice(app.indexOf('function pintarCenaLista'), app.indexOf('function telaTecnicos'));
+    const pintura = fatia(app, 'function pintarCenaLista', 'function telaTecnicos');
     assert.match(pintura, /tituloFim/);
     assert.match(pintura, /xpBase/);
   });

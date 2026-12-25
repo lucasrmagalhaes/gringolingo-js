@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   COLHEITAS, avaliarColheita, SESSOES, avaliarSessao, TANQUES, avaliarTanque
@@ -175,7 +176,7 @@ describe('colheita, sessão e tanque', () => {
   test('a versão 2.46 deixa a colheita fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.46'/);
@@ -185,20 +186,20 @@ describe('colheita, sessão e tanque', () => {
     assert.match(turno, /folha\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarColheita', 'pintarSessao', 'pintarTanque']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaJobs'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaJobs'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaColheitas'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaColheitas', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /colheita: telaColheitas/);
     assert.match(mapa, /sessao: telaSessoes/);
     assert.match(mapa, /tanque: telaTanques/);
-    const acerto = app.slice(app.indexOf('function cartaoAcerto'), app.indexOf('function blocoFluencia'));
+    const acerto = fatia(app, 'function cartaoAcerto', 'function blocoFluencia');
     assert.match(acerto, /fala-acerto/);
     assert.match(acerto, /VER O HISTÓRICO/);
-    const conta = app.slice(app.indexOf('function pilulasDeConta'), app.indexOf('function bannerStreak'));
+    const conta = fatia(app, 'function pilulasDeConta', 'function bannerStreak');
     assert.match(conta, /aria-label': 'Entrar'/);
     assert.equal(conta.split("type: 'button'").length - 1, 2);
     const regra = css.slice(css.indexOf('.fala-acerto {'), css.indexOf('.fala-acerto {') + 80);

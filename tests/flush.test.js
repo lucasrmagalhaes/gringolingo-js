@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   FLUSHES, avaliarFlush, MEMTABLES, avaliarMemtable, EXTENTS, avaliarExtent
@@ -190,7 +191,7 @@ describe('flush, memtable e extent', () => {
   test('a versão 3.12 deixa o flush fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.\d\d'/);
@@ -201,17 +202,17 @@ describe('flush, memtable e extent', () => {
     assert.match(turno, /flush\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarFlush', 'pintarMemtable', 'pintarExtent']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarFence'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarFence'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaFlushes'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaFlushes', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /flush: telaFlushes/);
     assert.match(mapa, /memtable: telaMemtables/);
     assert.match(mapa, /extent: telaExtents/);
-    const numero = app.slice(app.indexOf('function cartaoNumero('), app.indexOf('function blocoFluencia'));
+    const numero = fatia(app, 'function cartaoNumero(', 'function blocoFluencia');
     assert.match(numero, /fala-numero/);
     assert.match(numero, /'O número'/);
     assert.match(numero, /ESCOLHER/);

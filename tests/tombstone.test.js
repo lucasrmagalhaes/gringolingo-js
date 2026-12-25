@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   TOMBSTONES, avaliarTombstone, PURGES, avaliarPurge, RECLAIMS, avaliarReclaim
@@ -183,7 +184,7 @@ describe('tombstone, purge e reclaim', () => {
   test('a versão 3.08 deixa o tombstone fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.\d\d'/);
@@ -194,17 +195,17 @@ describe('tombstone, purge e reclaim', () => {
     assert.match(turno, /tombstone\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarTombstone', 'pintarPurge', 'pintarReclaim']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarFallback'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarFallback'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaTombstones'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaTombstones', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /tombstone: telaTombstones/);
     assert.match(mapa, /purge: telaPurges/);
     assert.match(mapa, /reclaim: telaReclaims/);
-    const pergunta = app.slice(app.indexOf('function cartaoPergunta'), app.indexOf('function blocoFluencia'));
+    const pergunta = fatia(app, 'function cartaoPergunta', 'function blocoFluencia');
     assert.match(pergunta, /fala-pergunta/);
     assert.match(pergunta, /'A pergunta'/);
     assert.match(pergunta, /RESPONDER/);

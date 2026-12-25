@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   OTELS, avaliarOtel, SAMPLERS, avaliarSampler, EXEMPLARS, avaliarExemplar
@@ -133,23 +134,23 @@ describe('otel, sampler e exemplar', () => {
   test('a versão 3.22 liga o otel no hub', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.22'/);
     assert.match(data, /versao: '3\.21'/);
-    assert.match(sw, /gringolingo-v160/);
+    assert.match(sw, /gringolingo-v161/);
     assert.match(sw, /\.\/js\/otel\.js/);
     assert.match(turno, /otel\.js/);
     for (const nome of ['pintarOtel', 'pintarSampler', 'pintarExemplar']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarIngest'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarIngest'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaOtels'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaOtels', 'function telaAbertas');
     assert.equal(novo.includes('\u2014'), false);
     assert.equal(novo.includes('\u2013'), false);
     assert.equal(novo.includes('VERIFICAR'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /otel: telaOtels/);
     assert.match(mapa, /sampler: telaSamplers/);
     assert.match(mapa, /exemplar: telaExemplars/);

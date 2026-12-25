@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   INODOS, avaliarInodo, SAIDAS, avaliarSaida, MANADAS, avaliarManada
@@ -172,7 +173,7 @@ describe('inodo, saída e manada', () => {
   test('a versão 2.55 deixa o inodo fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.55'/);
@@ -182,17 +183,17 @@ describe('inodo, saída e manada', () => {
     assert.match(turno, /inodo\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarInodo', 'pintarSaida', 'pintarManada']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaPortas'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaPortas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaInodos'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaInodos', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /inodo: telaInodos/);
     assert.match(mapa, /saida: telaSaidas/);
     assert.match(mapa, /manada: telaManadas/);
-    const ultima = app.slice(app.indexOf('function cartaoUltima'), app.indexOf('function blocoFluencia'));
+    const ultima = fatia(app, 'function cartaoUltima', 'function blocoFluencia');
     assert.match(ultima, /fala-ultima/);
     assert.match(ultima, /VER A SEMANA/);
     assert.equal(ultima.includes('function cartaoDuracao'), false);

@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   COFRES, avaliarCofre, AUDIENCIAS, avaliarAudiencia, REVOGACOES, avaliarRevogacao
@@ -215,7 +216,7 @@ describe('cofre, audiencia e revogacao', () => {
   test('a versão 2.79 deixa o cofre fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.79'/);
@@ -225,17 +226,17 @@ describe('cofre, audiencia e revogacao', () => {
     assert.match(turno, /cofre\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarCofre', 'pintarAudiencia', 'pintarRevogacao']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaFendas'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaFendas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaCofres'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaCofres', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /cofre: telaCofres/);
     assert.match(mapa, /audiencia: telaAudiencias/);
     assert.match(mapa, /revogacao: telaRevogacoes/);
-    const proporcao = app.slice(app.indexOf('function cartaoProporcao'), app.indexOf('function blocoFluencia'));
+    const proporcao = fatia(app, 'function cartaoProporcao', 'function blocoFluencia');
     assert.match(proporcao, /fala-proporcao/);
     assert.match(proporcao, /VER A SEMANA/);
     assert.equal(proporcao.includes('function cartaoVao'), false);

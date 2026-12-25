@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   HINTS, avaliarHint, VACUUMS, avaliarVacuum, FREEZES, avaliarFreeze
@@ -206,7 +207,7 @@ describe('hint, vacuum e freeze', () => {
   test('a versão 3.00 deixa o hint fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '3\.00'/);
@@ -216,17 +217,17 @@ describe('hint, vacuum e freeze', () => {
     assert.match(turno, /hint\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarHint', 'pintarVacuum', 'pintarFreeze']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaAccruals'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaAccruals'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaHints'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaHints', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /hint: telaHints/);
     assert.match(mapa, /vacuum: telaVacuums/);
     assert.match(mapa, /freeze: telaFreezes/);
-    const pratica = app.slice(app.indexOf('function cartaoPratica'), app.indexOf('function blocoFluencia'));
+    const pratica = fatia(app, 'function cartaoPratica', 'function blocoFluencia');
     assert.match(pratica, /fala-pratica/);
     assert.match(pratica, /A prática/);
     assert.match(pratica, /COMEÇAR/);

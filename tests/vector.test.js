@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   VECTORS, avaliarVector, DOTS, avaliarDot, CAUSALS, avaliarCausal
@@ -170,7 +171,7 @@ describe('vector, dot e causal', () => {
   test('a versão 3.03 deixa o vector fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '3\.03'/);
@@ -180,17 +181,17 @@ describe('vector, dot e causal', () => {
     assert.match(turno, /vector\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarVector', 'pintarDot', 'pintarCausal']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaOrsets'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaOrsets'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaVectors'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaVectors', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /vector: telaVectors/);
     assert.match(mapa, /dot: telaDots/);
     assert.match(mapa, /causal: telaCausals/);
-    const vez = app.slice(app.indexOf('function cartaoVez'), app.indexOf('function blocoFluencia'));
+    const vez = fatia(app, 'function cartaoVez', 'function blocoFluencia');
     assert.match(vez, /fala-vez/);
     assert.match(vez, /A vez/);
     assert.match(vez, /COMEÇAR/);

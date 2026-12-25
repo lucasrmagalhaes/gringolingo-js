@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   MANIFESTS, avaliarManifest, HEDGES, avaliarHedge, DEBOUNCES, avaliarDebounce
@@ -192,7 +193,7 @@ describe('manifest, hedge e debounce', () => {
   test('a versão 3.13 deixa o manifest fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.\d\d'/);
@@ -203,17 +204,17 @@ describe('manifest, hedge e debounce', () => {
     assert.match(turno, /manifest\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarManifest', 'pintarHedge', 'pintarDebounce']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarExtent'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarExtent'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaManifests'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaManifests', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /manifest: telaManifests/);
     assert.match(mapa, /hedge: telaHedges/);
     assert.match(mapa, /debounce: telaDebounces/);
-    const reducao = app.slice(app.indexOf('function cartaoReducao('), app.indexOf('function blocoFluencia'));
+    const reducao = fatia(app, 'function cartaoReducao(', 'function blocoFluencia');
     assert.match(reducao, /fala-reducao/);
     assert.match(reducao, /'A redução'/);
     assert.match(reducao, /EXPANDIR/);

@@ -2,6 +2,7 @@ import test, { describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import './ambiente.js';
+import { fonteDoApp } from './fonte-app.js';
 
 const { abertoNoAppAndroid } = await import('../js/android.js');
 const ler = arquivo => readFileSync(new URL('../' + arquivo, import.meta.url), 'utf8');
@@ -53,7 +54,7 @@ describe('páginas públicas da Play Store', () => {
     assert.ok(politica.includes('href="excluir-conta.html"'));
     assert.ok(exclusao.includes('href="privacidade.html"'));
     for (const pagina of [politica, exclusao]) assert.match(pagina, /href="mailto:[^"@]+@[^"]+"/);
-    const app = ler('js/app.js');
+    const app = fonteDoApp();
     assert.ok(app.includes("href: 'privacidade.html'") && app.includes("href: 'excluir-conta.html'"));
   });
 });

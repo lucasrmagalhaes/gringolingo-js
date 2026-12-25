@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const {
   estado, limparEstadoMemoria, definirAgora, salvar, ativarSync,
@@ -139,19 +140,19 @@ describe('fila offline', () => {
   });
 
   test('abrir, foco e online chamam o reenvio', () => {
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
-    const abrir = app.slice(app.indexOf('async function aposLogin'), app.indexOf('function finalizarAuth'));
+    const abrir = fatia(app, 'async function aposLogin', 'function finalizarAuth');
     assert.match(abrir, /tentarReenviar\(\)/);
     assert.match(abrir, /enfileirarMudanca\(\)/);
-    const rede = app.slice(app.indexOf("window.addEventListener('online'"), app.indexOf('window.addEventListener(\'beforeinstallprompt\''));
+    const rede = fatia(app, "window.addEventListener('online'", 'window.addEventListener(\'beforeinstallprompt\'');
     assert.match(rede, /tentarReenviar\(\)/);
     assert.match(rede, /enfileirarMudanca\(\)/);
-    const foco = app.slice(app.indexOf("document.addEventListener('visibilitychange'"), app.indexOf('observarPendencia(pendente'));
+    const foco = fatia(app, "document.addEventListener('visibilitychange'", 'observarPendencia(pendente');
     assert.match(foco, /visibilitychange/);
     assert.match(foco, /addEventListener\('focus'/);
     assert.equal(foco.split('tentarReenviar()').length - 1 >= 2, true);
-    const chip = app.slice(app.indexOf('function chipSync'), app.indexOf('function topoVoltar'));
+    const chip = fatia(app, 'function chipSync', 'function topoVoltar');
     assert.match(chip, /status-sync/);
     assert.match(chip, /Progresso sincronizado/);
     assert.match(chip, /Pendente/);
@@ -159,7 +160,7 @@ describe('fila offline', () => {
     assert.match(chip, /rotulo \? h\('span', \{ class: 'status-rotulo' \}, rotulo\)/);
     assert.equal(chip.includes('\u2014'), false);
     assert.equal(chip.includes('\u2013'), false);
-    const hub = app.slice(app.indexOf("class: 'topo topo-hub topo-vivo'"), app.indexOf('...blocoFluencia()'));
+    const hub = fatia(app, "class: 'topo topo-hub topo-vivo'", '...blocoFluencia()');
     assert.ok(hub.indexOf('chipSync()') > -1);
     assert.ok(hub.indexOf('chipSync()') < hub.indexOf('botaoPerfil()'));
     assert.match(css, /\.status-sync \{/);

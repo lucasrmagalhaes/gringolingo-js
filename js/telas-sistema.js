@@ -1,0 +1,215 @@
+// Sobre, privacidade, novidades, diagnóstico e o registro do service worker.
+
+import { NOVIDADES, VERSAO_APP } from './data.js';
+import { metricasLigadas, definirMetricas } from './metricas.js';
+import { noAppAndroid } from './android.js';
+import { h } from './util.js';
+import { logSalvo, limparLog } from './erros.js';
+import { app, limparTela, registrarRota, voltarTela, focarTela, definirTelaAtiva } from './nucleo.js';
+import { telaPerfil } from './telas-perfil.js';
+
+export function cartaoSobre() {
+  const novo = localStorage.getItem('gringolingo:versao-vista') !== VERSAO_APP;
+  return h('div', { class: 'card sobre-card' },
+    h('div', { class: 'sobre-textos' },
+      h('div', { class: 'nivel-titulo' }, '🦜 Sobre o GringoLingo'),
+      h('div', { class: 'revisao-sub' }, 'Feito em JavaScript puro, sem frameworks: funciona offline, sincroniza na nuvem e é de graça.')
+    ),
+    h('div', { class: 'sobre-botoes' },
+      h('button', {
+        class: 'pilula btn-perfil' + (novo ? ' pilula-fogo' : ''),
+        type: 'button',
+        onclick: telaNovidades
+      }, (novo ? '✨ ' : '') + 'v' + VERSAO_APP),
+      h('button', { class: 'pilula btn-perfil', type: 'button', onclick: telaPrivacidade }, '🔒 Privacidade'),
+      h('a', { class: 'pilula btn-perfil sobre-link', href: 'https://github.com/lucasrmagalhaes/gringolingo-js', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Código fonte. Abre em outra aba.' }, '🐙 Código')
+    )
+  );
+}
+
+function cartaoMetricas() {
+  const ligadas = metricasLigadas();
+  const botao = h('button', { class: 'btn ' + (ligadas ? 'btn-branco' : 'btn-azul'), type: 'button' }, ligadas ? 'DESLIGAR' : 'LIGAR');
+  botao.addEventListener('click', () => {
+    definirMetricas(!ligadas);
+    telaPrivacidade();
+  });
+  return h('div', { class: 'card metricas-card' },
+    h('div', { class: 'metricas-textos' },
+      h('div', { class: 'nivel-titulo' }, '📊 Contagem anônima de uso'),
+      h('div', { class: 'privacidade-linha' }, 'Para saber se o app está sendo usado, ele registra apenas três coisas: que alguém abriu o app hoje, que alguém concluiu uma lição e que alguém instalou o app pelo navegador.'),
+      h('div', { class: 'privacidade-linha' }, 'Não vai junto nenhum identificador. Sem conta, sem cookie, sem localização, sem nada que ligue o registro a você. Nem eu consigo saber que foi você.'),
+      h('div', { class: 'privacidade-linha' }, ligadas ? 'Está ligada. Pode desligar quando quiser.' : 'Está desligada. Nada é enviado.')
+    ),
+    botao
+  );
+}
+
+export function telaPrivacidade() {
+  limparTela();
+  window.scrollTo(0, 0);
+  definirTelaAtiva('privacidade');
+  registrarRota('privacidade');
+  app.innerHTML = '';
+  const bloco = (titulo, ...linhas) => h('div', { class: 'card' },
+    h('div', { class: 'nivel-titulo' }, titulo),
+    ...linhas.map(l => h('div', { class: 'privacidade-linha' }, l))
+  );
+  app.append(
+    h('div', { class: 'topo' },
+      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela(telaPerfil) }, '← Voltar'),
+      h('div', { class: 'espaco' }),
+      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '🔒 Privacidade')
+    ),
+    bloco('📱 O que fica no seu aparelho',
+      'Todo o seu progresso (XP, streak, estrelas, conquistas, agenda de revisão e os padrões de erro do tutor) mora no armazenamento local do navegador.',
+      'Também ficam aqui a sua escolha de tema, de voz e de velocidade da fala, e o registro de erros do diagnóstico (?debug).',
+      'O registro de erros nunca sai do aparelho: não é enviado para lugar nenhum, e some quando você sai da conta.'
+    ),
+    bloco('☁️ O que vai para a nuvem se você criar conta',
+      'Sem conta, o seu progresso não sai do aparelho.',
+      'Com conta, o Supabase guarda o seu e-mail, um identificador da conta e o mesmo pacote de progresso. Se você entra com Google, ele também envia o seu perfil básico, como nome e foto.',
+      'O app não guarda a sua senha: quem cuida dela é o Supabase Auth. Se você entra com Google, nem senha existe.',
+      'Cada pessoa só enxerga a própria linha. Isso é garantido no banco, não só no aplicativo.'
+    ),
+    bloco('🎤 O que sai quando você usa um recurso',
+      'Microfone: quem transforma a fala em texto é o navegador, que pode enviar o áudio ao serviço de voz dele. O app só recebe o texto, e dá para responder por escrito.',
+      'Comparar a sua voz: a gravação de até 8 segundos fica no aparelho.',
+      ...(noAppAndroid ? [] : ['Parceiro de conversa: se você ligar, as mensagens vão para o Gemini, do Google, com a sua chave.'])
+    ),
+    bloco('🙋 O que você controla',
+      'Exportar: baixe todo o seu progresso em um arquivo JSON, no cartão de Backup do perfil.',
+      'Apagar: o botão "Apagar minha conta" remove a conta e o progresso da nuvem de uma vez, sem passar por ninguém.',
+      'Sair: ao sair da conta, o aparelho é limpo (quando o progresso já está salvo na nuvem).'
+    ),
+    cartaoMetricas(),
+    bloco('🚫 O que o app não faz',
+      'Não usa cookies, nem rastreadores, nem publicidade.',
+      'Não coleta localização, contatos ou qualquer dado além do descrito acima.',
+      'Não vende seus dados. Como em qualquer site, os servidores do app (Vercel ou GitHub Pages, e o Supabase) veem o IP da requisição. O código é aberto. Dá para conferir cada linha.'
+    ),
+    h('div', { class: 'card sobre-botoes' },
+      h('a', { class: 'pilula btn-perfil sobre-link', href: 'privacidade.html' }, 'Política de privacidade'),
+      h('a', { class: 'pilula btn-perfil sobre-link', href: 'excluir-conta.html' }, 'Excluir a conta')
+    )
+  );
+  focarTela();
+}
+
+export function telaNovidades() {
+  limparTela();
+  window.scrollTo(0, 0);
+  definirTelaAtiva('novidades');
+  registrarRota('novidades');
+  localStorage.setItem('gringolingo:versao-vista', VERSAO_APP);
+  app.innerHTML = '';
+  app.append(
+    h('div', { class: 'topo' },
+      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela(telaPerfil) }, '← Voltar'),
+      h('div', { class: 'espaco' }),
+      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '✨ Novidades')
+    ),
+    ...NOVIDADES.map(n => h('div', { class: 'card' },
+      h('div', { class: 'novidade-cab' },
+        h('span', { class: 'nivel-titulo' }, n.titulo),
+        h('span', { class: 'dic-tag' }, 'v' + n.versao)
+      ),
+      h('ul', { class: 'novidade-lista' }, n.itens.map(i => h('li', {}, i)))
+    ))
+  );
+  focarTela();
+}
+
+function avisarAtualizacao(registro) {
+  if (document.querySelector('.aviso-versao')) return;
+  const btn = h('button', {
+    class: 'aviso-versao',
+    type: 'button',
+    onclick() {
+      btn.disabled = true;
+      btn.textContent = 'Atualizando…';
+      if (registro.waiting) registro.waiting.postMessage('atualizar');
+      else location.reload();
+    }
+  }, '✨ Nova versão disponível. Tocar para atualizar');
+  document.body.append(btn);
+}
+
+export function registrarServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  let recarregou = false;
+  let tinhaControlador = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!tinhaControlador) {
+      tinhaControlador = true;
+      return;
+    }
+    if (recarregou) return;
+    recarregou = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js').then(registro => {
+    const pedirTreinos = sw => { try { sw.postMessage('precache-treinos'); } catch { /* o cache em runtime cobre o buraco */ } };
+    if (registro.active) pedirTreinos(registro.active);
+    else navigator.serviceWorker.ready.then(pronto => { if (pronto.active) pedirTreinos(pronto.active); });
+    if (registro.waiting && navigator.serviceWorker.controller) avisarAtualizacao(registro);
+    registro.addEventListener('updatefound', () => {
+      const novo = registro.installing;
+      if (!novo) return;
+      novo.addEventListener('statechange', () => {
+        if (novo.state === 'installed' && navigator.serviceWorker.controller) avisarAtualizacao(registro);
+      });
+    });
+  }).catch(() => {});
+}
+
+export function telaDebug() {
+  limparTela();
+  window.scrollTo(0, 0);
+  definirTelaAtiva('debug');
+  registrarRota('debug');
+  const log = logSalvo();
+  app.innerHTML = '';
+  app.append(
+    h('div', { class: 'topo' },
+      h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: () => voltarTela() }, '← Voltar'),
+      h('div', { class: 'espaco' }),
+      h('div', { class: 'logo', role: 'heading', 'aria-level': '1' }, '🐛 Diagnóstico')
+    ),
+    h('div', { class: 'card' },
+      h('div', { class: 'nivel-titulo' }, `${log.length} erro${log.length === 1 ? '' : 's'} registrado${log.length === 1 ? '' : 's'}`),
+      h('div', { class: 'revisao-sub' }, 'Compartilhe esta tela se algo quebrar. Nada é enviado automaticamente.')
+    ),
+    ...log.slice().reverse().map(e => h('div', { class: 'card debug-item' },
+      h('div', { class: 'debug-quando' }, e.quando + ' · ' + e.origem + ' · tela ' + e.tela),
+      h('div', { class: 'debug-msg' }, e.mensagem),
+      h('div', { class: 'debug-pilha' }, e.pilha)
+    )),
+    h('div', { class: 'resultado-botoes' },
+      h('button', { class: 'btn btn-vermelho', type: 'button', onclick: () => { limparLog(); telaDebug(); } }, 'LIMPAR LOG')
+    )
+  );
+}
+
+export function avisarMetricas() {
+  if (!metricasLigadas() || localStorage.getItem('gringolingo:aviso-metricas')) return;
+  try {
+    localStorage.setItem('gringolingo:aviso-metricas', '1');
+  } catch {}
+  const btn = h('button', {
+    class: 'aviso-versao aviso-metricas',
+    type: 'button',
+    'aria-live': 'polite',
+    onclick() {
+      btn.remove();
+      document.body.classList.remove('com-aviso-metricas');
+      telaPrivacidade();
+    }
+  }, '📊 Contamos aberturas de forma anônima. Toque para entender e desligar');
+  document.body.classList.add('com-aviso-metricas');
+  document.body.append(btn);
+  setTimeout(() => {
+    btn.remove();
+    document.body.classList.remove('com-aviso-metricas');
+  }, 12000);
+}

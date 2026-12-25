@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const {
   SISTEMAS, avaliarSistema,
@@ -219,19 +220,19 @@ describe('sistema, código em voz alta, outra área e simulado', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(data, /versao: '2\.18'/);
     assert.match(data, /versao: '2\.17'/);
     assert.match(sw, /\.\/js\/banca\.js/);
-    const fim = app.slice(app.indexOf('function concluirCena'), app.indexOf('function pintarCenaFala'));
+    const fim = fatia(app, 'function concluirCena', 'function pintarCenaFala');
     assert.match(fim, /cfg\.sub/);
     assert.match(fim, /fecharNota/);
-    const lista = app.slice(app.indexOf('function pintarCenaLista'), app.indexOf('function telaTecnicos'));
+    const lista = fatia(app, 'function pintarCenaLista', 'function telaTecnicos');
     assert.match(lista, /sub: cfg\.sub/);
-    const simulado = app.slice(app.indexOf('function telaSimulado'), app.indexOf('function cartaoSobre'));
+    const simulado = fatia(app, 'function telaSimulado', 'function cartaoSobre');
     assert.match(simulado, /function pintarSimulado/);
     assert.match(simulado, /faixaDoSimulado/);
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function pintarSimulado'), false);
     assert.equal(passeio.includes('VERIFICAR'), false);
     assert.match(app, /function telaSistemas/);

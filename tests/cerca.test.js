@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   LINTS, avaliarLint, ORIGENS, avaliarOrigem, LINKS, avaliarLink
@@ -174,7 +175,7 @@ describe('lint, origem e link', () => {
   test('a versão 2.49 deixa o lint fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.49'/);
@@ -184,17 +185,17 @@ describe('lint, origem e link', () => {
     assert.match(turno, /cerca\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarLint', 'pintarOrigem', 'pintarLink']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaPods'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaPods'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaLints'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaLints', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /lint: telaLints/);
     assert.match(mapa, /origem: telaOrigens/);
     assert.match(mapa, /link: telaLinks/);
-    const nota = app.slice(app.indexOf('function cartaoNota'), app.indexOf('function blocoFluencia'));
+    const nota = fatia(app, 'function cartaoNota', 'function blocoFluencia');
     assert.match(nota, /fala-nota/);
     assert.match(nota, /VER O MÊS/);
     const regra = css.slice(css.indexOf('.fala-nota {'), css.indexOf('.fala-nota {') + 80);
@@ -207,7 +208,7 @@ describe('lint, origem e link', () => {
     const pular = css.slice(css.indexOf('.pular:focus {'), css.indexOf('.pular:focus {') + 420);
     assert.match(pular, /min-height: 44px/);
     assert.equal(pular.includes('#'), false);
-    const tema = app.slice(app.indexOf('function botaoTema'), app.indexOf('function checarGoogle'));
+    const tema = fatia(app, 'function botaoTema', 'function checarGoogle');
     assert.match(tema, /type: 'button'/);
     assert.match(app, /Esse link de confirmação expirou\. Cria a conta de novo/);
     assert.equal(app.includes('expirou \u2014 cria'), false);

@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   SUJEIRAS, avaliarSujeira, INSTANTANEOS, avaliarInstantaneo, SERIAIS, avaliarSerial
@@ -228,7 +229,7 @@ describe('sujeira, instantâneo e serial', () => {
   test('a versão 2.87 deixa a sujeira fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.87'/);
@@ -238,17 +239,17 @@ describe('sujeira, instantâneo e serial', () => {
     assert.match(turno, /sujeira\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarSujeira', 'pintarInstantaneo', 'pintarSerial']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaVetores'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaVetores'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaSujeiras'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaSujeiras', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /sujeira: telaSujeiras/);
     assert.match(mapa, /instantaneo: telaInstantaneos/);
     assert.match(mapa, /serial: telaSeriais/);
-    const grao = app.slice(app.indexOf('function cartaoGrao'), app.indexOf('function blocoFluencia'));
+    const grao = fatia(app, 'function cartaoGrao', 'function blocoFluencia');
     assert.match(grao, /fala-grao/);
     assert.match(grao, /VER A SEMANA/);
     assert.equal(grao.includes('function cartaoResto'), false);

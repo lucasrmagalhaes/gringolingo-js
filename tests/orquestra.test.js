@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   ORQUESTRADORES, avaliarOrquestrador, COREOGRAFIAS, avaliarCoreografia, COMPENSACOES, avaliarCompensacao
@@ -222,7 +223,7 @@ describe('orquestrador, coreografia e compensação', () => {
   test('a versão 2.82 deixa o orquestrador fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.82'/);
@@ -232,17 +233,17 @@ describe('orquestrador, coreografia e compensação', () => {
     assert.match(turno, /orquestra\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarOrquestrador', 'pintarCoreografia', 'pintarCompensacao']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaSeguidores'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaSeguidores'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaOrquestradores'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaOrquestradores', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /orquestrador: telaOrquestradores/);
     assert.match(mapa, /coreografia: telaCoreografias/);
     assert.match(mapa, /compensacao: telaCompensacoes/);
-    const cadencia = app.slice(app.indexOf('function cartaoCadencia'), app.indexOf('function blocoFluencia'));
+    const cadencia = fatia(app, 'function cartaoCadencia', 'function blocoFluencia');
     assert.match(cadencia, /fala-cadencia/);
     assert.match(cadencia, /VER A SEMANA/);
     assert.equal(cadencia.includes('function cartaoIntervalo'), false);

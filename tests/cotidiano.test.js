@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp } from './fonte-app.js';
 
 const {
   ESTIMATIVAS, avaliarEstimativa,
@@ -168,7 +169,7 @@ describe('estimativa, consenso e atendimento', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(data, /versao: '2\.11'/);
     assert.match(sw, /\.\/js\/cotidiano\.js/);
     assert.equal(app.includes('setTimeout(ouvir, 280)'), false);

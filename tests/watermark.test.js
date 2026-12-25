@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   WATERMARKS, avaliarWatermark, BARRIERS, avaliarBarrier, ALIGNS, avaliarAlign
@@ -191,7 +192,7 @@ describe('watermark, barrier e align', () => {
   test('a versão 3.05 deixa o watermark fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '3\.05'/);
@@ -201,17 +202,17 @@ describe('watermark, barrier e align', () => {
     assert.match(turno, /watermark\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarWatermark', 'pintarBarrier', 'pintarAlign']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaSplits'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaSplits'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaWatermarks'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaWatermarks', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /watermark: telaWatermarks/);
     assert.match(mapa, /barrier: telaBarriers/);
     assert.match(mapa, /align: telaAligns/);
-    const ficha = app.slice(app.indexOf('function cartaoFicha'), app.indexOf('function blocoFluencia'));
+    const ficha = fatia(app, 'function cartaoFicha', 'function blocoFluencia');
     assert.match(ficha, /fala-ficha/);
     assert.match(ficha, /A ficha/);
     assert.match(ficha, /COMEÇAR/);

@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const {
   REQUISITOS, avaliarRequisito,
@@ -248,16 +249,16 @@ describe('requisito, métrica, lição e passeio', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.15'/);
     assert.match(data, /versao: '2\.14'/);
     assert.match(sw, /\.\/js\/briefing\.js/);
-    const limpa = app.slice(app.indexOf('function limparTela'), app.indexOf('function registrarRota'));
+    const limpa = fatia(app, 'function limparTela', 'function registrarRota');
     assert.match(limpa, /pararReconhecimento\(\)/);
-    const ouvir = app.slice(app.indexOf('function reconhecerFala'), app.indexOf('function formularioIa'));
+    const ouvir = fatia(app, 'function reconhecerFala', 'function formularioIa');
     assert.match(ouvir, /pararReconhecimento\(\)/);
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.match(passeio, /ENVIAR/);
     assert.equal(passeio.includes('VERIFICAR'), false);
     assert.match(passeio, /ESPERA_RESPOSTA_MS/);

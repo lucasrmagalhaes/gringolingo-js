@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   EPOCHS, avaliarEpoch, BALLOTS, avaliarBallot, FENCES, avaliarFence
@@ -188,7 +189,7 @@ describe('epoch, ballot e fence', () => {
   test('a versão 3.11 deixa o epoch fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.\d\d'/);
@@ -199,17 +200,17 @@ describe('epoch, ballot e fence', () => {
     assert.match(turno, /epoch\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarEpoch', 'pintarBallot', 'pintarFence']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarRebuild'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarRebuild'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaEpochs'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaEpochs', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /epoch: telaEpochs/);
     assert.match(mapa, /ballot: telaBallots/);
     assert.match(mapa, /fence: telaFences/);
-    const verbo = app.slice(app.indexOf('function cartaoVerbo('), app.indexOf('function blocoFluencia'));
+    const verbo = fatia(app, 'function cartaoVerbo(', 'function blocoFluencia');
     assert.match(verbo, /fala-verbo/);
     assert.match(verbo, /'O verbo'/);
     assert.match(verbo, /CONJUGAR/);

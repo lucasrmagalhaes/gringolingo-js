@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia } from './fonte-app.js';
 
 const { PALESTRAS, avaliarPalestra, DUVIDAS, avaliarDuvida, SINAIS, avaliarSinal } = await import('../js/plateia.js');
 const { FALHAS, MENTORIAS, SOCORROS } = await import('../js/guia.js');
@@ -203,17 +204,17 @@ describe('palestra, dúvida, sinal e pontos fracos', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.17'/);
     assert.match(data, /versao: '2\.16'/);
     assert.match(sw, /\.\/js\/plateia\.js/);
-    const tela = app.slice(app.indexOf('function telaPontosFracos'), app.indexOf('function treinarPadrao'));
+    const tela = fatia(app, 'function telaPontosFracos', 'function treinarPadrao');
     assert.match(tela, /Treinar o padrão/);
     assert.match(tela, /palavrasDoPadrao/);
     assert.match(tela, /SEM PALAVRA/);
     assert.match(app, /function treinarPadrao/);
-    const passeio = app.slice(app.indexOf('function textoPasseio'), app.indexOf('function telaSalarios'));
+    const passeio = fatia(app, 'function textoPasseio', 'function telaSalarios');
     assert.equal(passeio.includes('function telaPontosFracos'), false);
     const mobile = css.slice(css.indexOf('@media (max-width: 430px)'), css.indexOf('@media (prefers-reduced-motion: reduce)'));
     assert.equal(mobile.includes('.card.revisao'), false);

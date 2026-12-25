@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   MERKLES, avaliarMerkle, RADIXES, avaliarRadix, TRIES, avaliarTrie
@@ -204,7 +205,7 @@ describe('merkle, radix e trie', () => {
   test('a versão 2.98 deixa o merkle fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.98'/);
@@ -214,17 +215,17 @@ describe('merkle, radix e trie', () => {
     assert.match(turno, /merkle\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarMerkle', 'pintarRadix', 'pintarTrie']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaEsbocos'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaEsbocos'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaMerkles'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaMerkles', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /merkle: telaMerkles/);
     assert.match(mapa, /radix: telaRadixes/);
     assert.match(mapa, /trie: telaTries/);
-    const fecho = app.slice(app.indexOf('function cartaoFecho'), app.indexOf('function blocoFluencia'));
+    const fecho = fatia(app, 'function cartaoFecho', 'function blocoFluencia');
     assert.match(fecho, /fala-fecho/);
     assert.match(fecho, /O fecho/);
     assert.match(fecho, /VER A SEMANA/);

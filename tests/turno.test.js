@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, posicao } from './fonte-app.js';
 
 const {
   GESTORES, avaliarGestor,
@@ -191,14 +192,14 @@ describe('1:1, entrevista, viagem e revisão de 3 minutos', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     assert.match(data, /versao: '2\.12'/);
     assert.match(sw, /\.\/js\/turno\.js/);
     assert.equal(app.includes('PRÓXIMA PERGUNTA'), false);
     assert.match(app, /clearInterval\(intervaloRevisao\)/);
     assert.match(app, /data-cronometro-revisao/);
     const marca = "botao.textContent = 'TEM CERTEZA?'";
-    const certeza = app.slice(app.indexOf(marca), app.indexOf(marca) + 500);
+    const certeza = app.slice(posicao(app, marca), posicao(app, marca) + 500);
     assert.match(certeza, /timerDeTela/);
     assert.equal(certeza.includes('setTimeout'), false);
   });

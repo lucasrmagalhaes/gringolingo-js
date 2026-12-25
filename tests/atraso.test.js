@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   REBASES, avaliarRebase, CONSULTAS, avaliarConsulta, REPLICAS, avaliarReplica
@@ -160,7 +161,7 @@ describe('rebase, consulta e réplica', () => {
   test('a versão 2.43 deixa o rebase fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     const caderno = semTravessao('../js/caderno.js');
@@ -172,20 +173,20 @@ describe('rebase, consulta e réplica', () => {
     assert.equal(turno.includes('foco.js'), false);
     assert.match(caderno, /function textoDaPalavra/);
     for (const nome of ['pintarRebase', 'pintarConsulta', 'pintarReplica']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaCertificados'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaCertificados'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaRebases'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaRebases', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /rebase: telaRebases/);
     assert.match(mapa, /consulta: telaConsultas/);
     assert.match(mapa, /replica: telaReplicas/);
-    const palavra = app.slice(app.indexOf('function cartaoPalavra'), app.indexOf('function blocoFluencia'));
+    const palavra = fatia(app, 'function cartaoPalavra', 'function blocoFluencia');
     assert.match(palavra, /fala-palavra/);
     assert.match(palavra, /REPETIR/);
-    const voltar = app.slice(app.indexOf('function topoVoltar'), app.indexOf('function telaConversa'));
+    const voltar = fatia(app, 'function topoVoltar', 'function telaConversa');
     assert.match(voltar, /aria-label': 'Voltar'/);
     assert.match(voltar, /type: 'button'/);
     const regra = css.slice(css.indexOf('.fala-palavra {'), css.indexOf('.fala-palavra {') + 80);

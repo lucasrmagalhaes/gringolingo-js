@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   SKEWS, avaliarSkew, HOTSPOTS, avaliarHotspot, TAILS, avaliarTail
@@ -139,22 +140,22 @@ describe('skew, hotspot e tail', () => {
   test('a versão 3.18 pinta a barra da unidade', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const css = semTravessao('../css/style.css');
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.18'/);
     assert.match(data, /versao: '3\.17'/);
-    assert.match(sw, /gringolingo-v160/);
+    assert.match(sw, /gringolingo-v161/);
     assert.match(sw, /\.\/js\/skew\.js/);
     for (const nome of ['pintarSkew', 'pintarHotspot', 'pintarTail']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarThrottle'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarThrottle'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaSkews'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaSkews', 'function telaAbertas');
     assert.equal(novo.includes('\u2014'), false);
     assert.equal(novo.includes('\u2013'), false);
     assert.equal(novo.includes('VERIFICAR'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /skew: telaSkews/);
     assert.match(mapa, /hotspot: telaHotspots/);
     assert.match(mapa, /tail: telaTails/);

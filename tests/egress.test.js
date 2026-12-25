@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   EGRESSES, avaliarEgress, GATEWAYS, avaliarGateway, FAILOVERS, avaliarFailover
@@ -133,23 +134,23 @@ describe('egress, gateway e failover', () => {
   test('a versão 3.23 liga o egress no hub', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.23'/);
     assert.match(data, /versao: '3\.22'/);
-    assert.match(sw, /gringolingo-v160/);
+    assert.match(sw, /gringolingo-v161/);
     assert.match(sw, /\.\/js\/egress\.js/);
     assert.match(turno, /egress\.js/);
     for (const nome of ['pintarEgress', 'pintarGateway', 'pintarFailover']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarExemplar'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarExemplar'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaEgresses'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaEgresses', 'function telaAbertas');
     assert.equal(novo.includes('\u2014'), false);
     assert.equal(novo.includes('\u2013'), false);
     assert.equal(novo.includes('VERIFICAR'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /egress: telaEgresses/);
     assert.match(mapa, /gateway: telaGateways/);
     assert.match(mapa, /failover: telaFailovers/);

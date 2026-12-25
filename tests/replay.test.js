@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   REPLAYS, avaliarReplay, ECOS, avaliarEco, LEQUES, avaliarLeque
@@ -195,7 +196,7 @@ describe('replay, eco e leque', () => {
   test('a versão 2.67 deixa o replay fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.67'/);
@@ -205,17 +206,17 @@ describe('replay, eco e leque', () => {
     assert.match(turno, /replay\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarReplay', 'pintarEco', 'pintarLeque']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaApagoes'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaApagoes'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaReplays'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaReplays', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /replay: telaReplays/);
     assert.match(mapa, /eco: telaEcos/);
     assert.match(mapa, /leque: telaLeques/);
-    const lote = app.slice(app.indexOf('function cartaoLote'), app.indexOf('function blocoFluencia'));
+    const lote = fatia(app, 'function cartaoLote', 'function blocoFluencia');
     assert.match(lote, /fala-lote/);
     assert.match(lote, /VER A SEMANA/);
     assert.equal(lote.includes('function cartaoTotal'), false);

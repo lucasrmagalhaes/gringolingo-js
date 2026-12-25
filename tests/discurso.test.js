@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp } from './fonte-app.js';
 
 const {
   RETROS, avaliarRetro,
@@ -147,7 +148,7 @@ describe('retrospectiva, onboarding e conectores', () => {
     assert.equal(nomeDoTreino('Deslizes de fala'), 'Treinar Deslizes de fala');
     assert.equal(nomeDoTreino('  Ênfase  '), 'Treinar Ênfase');
     assert.equal(nomeDoTreino(''), 'Treinar');
-    const app = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+    const app = fonteDoApp();
     assert.match(app, /rotuloGravacao\(false\)/);
     assert.match(app, /nomeDoTreino\(item\.titulo\)/);
     assert.match(app, /role: 'status'/);

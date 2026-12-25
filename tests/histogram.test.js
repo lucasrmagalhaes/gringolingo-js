@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   HISTOGRAMS, avaliarHistogram, GAUGES, avaliarGauge, BACKFILLS, avaliarBackfill
@@ -139,29 +140,29 @@ describe('histogram, gauge e backfill', () => {
   test('a versão 3.17 mostra o trilho da unidade', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = semTravessao('../css/style.css');
     assert.match(data, /VERSAO_APP = '3\.24'/);
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
-    assert.match(sw, /gringolingo-v160/);
+    assert.match(sw, /gringolingo-v161/);
     assert.match(sw, /\.\/js\/histogram\.js/);
     assert.match(turno, /histogram\.js/);
     for (const nome of ['pintarHistogram', 'pintarGauge', 'pintarBackfill']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function pintarThrottle'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function pintarThrottle'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaHistograms'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaHistograms', 'function telaAbertas');
     assert.equal(novo.includes('\u2014'), false);
     assert.equal(novo.includes('\u2013'), false);
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /histogram: telaHistograms/);
     assert.match(mapa, /gauge: telaGauges/);
     assert.match(mapa, /backfill: telaBackfills/);
-    const banner = app.slice(app.indexOf('function bannerUnidade'), app.indexOf('function blocoFluencia'));
+    const banner = fatia(app, 'function bannerUnidade', 'function blocoFluencia');
     assert.equal(banner.includes('\u2014'), false);
     assert.equal(banner.includes('\u2013'), false);
     assert.match(banner, /banner-trilho/);

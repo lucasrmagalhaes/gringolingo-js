@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   RASTROS, avaliarRastro, PARADAS, avaliarParada, PODS, avaliarPod
@@ -171,7 +172,7 @@ describe('rastro, parada e pod', () => {
   test('a versão 2.48 deixa o rastro fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     const exercises = readFileSync(join(raiz, 'js/exercises.js'), 'utf8');
@@ -182,17 +183,17 @@ describe('rastro, parada e pod', () => {
     assert.match(turno, /guarda\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarRastro', 'pintarParada', 'pintarPod']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaRegistros'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaRegistros'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaRastros'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaRastros', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /rastro: telaRastros/);
     assert.match(mapa, /parada: telaParadas/);
     assert.match(mapa, /pod: telaPods/);
-    const apoio = app.slice(app.indexOf('function cartaoApoio'), app.indexOf('function blocoFluencia'));
+    const apoio = fatia(app, 'function cartaoApoio', 'function blocoFluencia');
     assert.match(apoio, /fala-apoio/);
     assert.match(apoio, /VER O MÊS/);
     const caixa = css.slice(css.indexOf('button.caixa-treinavel {'), css.indexOf('button.caixa-treinavel:hover'));

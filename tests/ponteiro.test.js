@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   PONTEIROS, avaliarPonteiro, ELEICOES, avaliarEleicao, FREIOS, avaliarFreio
@@ -174,7 +175,7 @@ describe('ponteiros, eleição e freio', () => {
   test('a versão 2.52 deixa os ponteiros fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     const exercicios = readFileSync(join(raiz, 'js/exercises.js'), 'utf8');
@@ -185,17 +186,17 @@ describe('ponteiros, eleição e freio', () => {
     assert.match(turno, /ponteiro\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarPonteiro', 'pintarEleicao', 'pintarFreio']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaMortas'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaMortas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaPonteiros'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaPonteiros', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /ponteiro: telaPonteiros/);
     assert.match(mapa, /eleicao: telaEleicoes/);
     assert.match(mapa, /freio: telaFreios/);
-    const lacuna = app.slice(app.indexOf('function cartaoLacuna'), app.indexOf('function blocoFluencia'));
+    const lacuna = fatia(app, 'function cartaoLacuna', 'function blocoFluencia');
     assert.match(lacuna, /fala-lacuna/);
     assert.match(lacuna, /VER A SEMANA/);
     const regra = css.slice(css.indexOf('.fala-lacuna {'), css.indexOf('.fala-lacuna {') + 80);

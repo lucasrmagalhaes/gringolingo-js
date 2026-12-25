@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   PMS, avaliarPm, LAUDOS, avaliarLaudo, RUMOS, avaliarRumo
@@ -303,7 +304,7 @@ describe('prazo com o PM, laudo e rumo', () => {
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.37'/);
@@ -313,19 +314,19 @@ describe('prazo com o PM, laudo e rumo', () => {
     assert.match(turno, /remoto\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarPm', 'pintarLaudo', 'pintarRumo']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaGripes'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaGripes'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaPms'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaPms', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /pm: telaPms/);
     assert.match(mapa, /laudo: telaLaudos/);
     assert.match(mapa, /rumo: telaRumos/);
-    const semana = app.slice(app.indexOf('function cartaoSemana'), app.indexOf('function telaPainel'));
+    const semana = fatia(app, 'function cartaoSemana', 'function telaPainel');
     assert.match(semana, /role: 'meter'/);
-    const painel = app.slice(app.indexOf('function telaPainel'), app.indexOf('function telaPainel') + 1800);
+    const painel = app.slice(posicao(app, 'function telaPainel'), posicao(app, 'function telaPainel') + 1800);
     assert.match(painel, /Notas dos últimos 7 dias/);
     const regra = css.slice(css.indexOf('.balanco {'), css.indexOf('.balanco .btn'));
     assert.match(regra, /margin:/);

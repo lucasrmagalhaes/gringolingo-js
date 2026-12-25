@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './ambiente.js';
 import { limparArmazenamento } from './ambiente.js';
+import { fonteDoApp, fatia, posicao } from './fonte-app.js';
 
 const {
   IMPASSES, avaliarImpasse, DOMINIOS, avaliarDominio, MORTAS, avaliarMorta
@@ -175,7 +176,7 @@ describe('impasse, domínio e carta morta', () => {
   test('a versão 2.51 deixa o impasse fora do passeio', () => {
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    const app = readFileSync(join(raiz, 'js/app.js'), 'utf8');
+    const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
     assert.match(data, /versao: '2\.51'/);
@@ -185,17 +186,17 @@ describe('impasse, domínio e carta morta', () => {
     assert.match(turno, /impasse\.js/);
     assert.equal(turno.includes('foco.js'), false);
     for (const nome of ['pintarImpasse', 'pintarDominio', 'pintarMorta']) {
-      assert.ok(app.indexOf(`function ${nome}`) > app.indexOf('function telaEstouros'), nome);
-      assert.ok(app.indexOf(`function ${nome}`) < app.indexOf('function telaAbertas'), nome);
+      assert.ok(posicao(app, `function ${nome}`) > posicao(app, 'function telaEstouros'), nome);
+      assert.ok(posicao(app, `function ${nome}`) < posicao(app, 'function telaAbertas'), nome);
     }
-    const novo = app.slice(app.indexOf('function telaImpasses'), app.indexOf('function telaAbertas'));
+    const novo = fatia(app, 'function telaImpasses', 'function telaAbertas');
     assert.equal(novo.includes('VERIFICAR'), false);
     assert.equal(novo.includes('Melhor jeito'), false);
-    const mapa = app.slice(app.indexOf('function telasDoHub'), app.indexOf('function subDoTreino'));
+    const mapa = fatia(app, 'function telasDoHub', 'function subDoTreino');
     assert.match(mapa, /impasse: telaImpasses/);
     assert.match(mapa, /dominio: telaDominios/);
     assert.match(mapa, /morta: telaMortas/);
-    const ritmo = app.slice(app.indexOf('function cartaoRitmo'), app.indexOf('function blocoFluencia'));
+    const ritmo = fatia(app, 'function cartaoRitmo', 'function blocoFluencia');
     assert.match(ritmo, /fala-ritmo/);
     assert.match(ritmo, /VER A SEMANA/);
     const regra = css.slice(css.indexOf('.fala-ritmo {'), css.indexOf('.fala-ritmo {') + 80);
@@ -203,10 +204,10 @@ describe('impasse, domínio e carta morta', () => {
     assert.equal(regra.includes('#'), false);
     const btn = css.slice(css.indexOf('.btn {'), css.indexOf('.btn:hover'));
     assert.match(btn, /min-height: 44px/);
-    const cena = app.slice(app.indexOf('function pintarCenaFala'), app.indexOf('function listarCena'));
+    const cena = fatia(app, 'function pintarCenaFala', 'function listarCena');
     assert.match(cena, /const verificar = h\('button', \{ class: 'btn btn-verde', type: 'button', disabled: true \}, 'VERIFICAR'\)/);
     assert.match(cena, /type: 'button',\s*onclick\(\)/);
-    const card = app.slice(app.indexOf('function cartaoComNivel'), app.indexOf('function filaAdaptada'));
+    const card = fatia(app, 'function cartaoComNivel', 'function filaAdaptada');
     assert.match(card, /type: 'button'/);
   });
 });
