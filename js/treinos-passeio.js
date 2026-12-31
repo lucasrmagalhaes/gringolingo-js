@@ -2,12 +2,14 @@
 
 import { registrarMistura, registrarSotaque, registrarDesafioDia, registrarPasseio, resumoDesafio } from './game.js';
 import { sons, falarComLocale, falarTrechos } from './audio.js';
+import { faladasDaTrilha } from './hub.js';
 import { h } from './util.js';
 import { montarPasseio, decidirPasseio, ESPERA_RESPOSTA_MS, falasDaPergunta } from './briefing.js';
 import { SOTAQUES as CENAS_SOTAQUE, sotaquePorId, rotuloVoz, avaliarSotaque, textoDesafio, montarDesafio, avaliarDesafio } from './vaga.js';
 import { T, app, telaAtiva, intervaloRevisao, timerDeTela, recAtivo, pararReconhecimento, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva, definirRecAtivo, definirIntervaloRevisao } from './nucleo.js';
 import { campoResposta, cartaoTutor, pintarFim, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala, listarCena, rotuloCall, formatarMinuto } from './motor-cenas.js';
+import { trilhaAberta } from './hub-treinos.js';
 import { telaConversa } from './telas-conversa.js';
 import { topoVoltar } from './telas-atalhos.js';
 
@@ -451,7 +453,7 @@ export function telaMisturas() {
   window.scrollTo(0, 0);
   definirTelaAtiva('mistura');
   registrarRota('mistura');
-  const n = T.catalogoFaladas().length;
+  const n = faladasDaTrilha(T.catalogoFaladas(), trilhaAberta()).length;
   app.innerHTML = '';
   app.append(
     topoVoltar('⏱️ Três minutos', () => voltarTela(telaConversa)),
@@ -462,7 +464,7 @@ export function telaMisturas() {
 }
 
 function abrirMistura() {
-  const passos = T.montarRevisao(T.catalogoFaladas(), diaLocalAgora(), 8);
+  const passos = T.montarRevisao(faladasDaTrilha(T.catalogoFaladas(), trilhaAberta()), diaLocalAgora(), 8);
   if (!passos.length) return telaMisturas();
   descartarVoz();
   misturaSessao = novaCena({

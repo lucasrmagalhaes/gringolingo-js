@@ -424,7 +424,7 @@ describe('hub de fluência e carreira', () => {
     const aud = auditarPacote({ html, css, sw, arquivos });
     assert.deepEqual(aud.falhas, []);
     assert.ok(aud.bytes > 100000);
-    assert.ok(statSync(join(raiz, 'js/hub.js')).size < 41500);
+    assert.ok(statSync(join(raiz, 'js/hub.js')).size < 44000);
     assert.ok(statSync(join(raiz, 'js/futuro.js')).size < 40000);
   });
 

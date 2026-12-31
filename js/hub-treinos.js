@@ -11,7 +11,7 @@ import { montarMes, textoDoMes } from './visto.js';
 import { textoDaSurpresa } from './facil.js';
 import { somarSemana, lembreteMinutos } from './semana.js';
 import { filaEspacada } from './espaco.js';
-import { CATEGORIAS as GRUPOS_HUB, TREINOS, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
+import { CATEGORIAS as GRUPOS_HUB, TREINOS, TRILHAS, treinosDaTrilha, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
 import { h } from './util.js';
 import { diaLocalAgora } from './nucleo.js';
 import { cartaoLote, cartaoSaldo, cartaoPasso, cartaoMaior, cartaoMenor, cartaoDiferenca, cartaoMeio, cartaoVariedade, cartaoModa, cartaoRepeticao, cartaoExtensao, cartaoVao, cartaoProporcao, cartaoCobertura, cartaoIntervalo, cartaoCadencia, cartaoDensidade, cartaoPeso, cartaoSobra, cartaoResto, cartaoGrao, cartaoCurto, cartaoLongo, cartaoSalto, cartaoMediana, cartaoMosaico, cartaoTurno, cartaoVirada, cartaoFaixa, cartaoAbertura, cartaoEstacao, cartaoFecho } from './hub-cartoes-ritmo.js';
@@ -33,6 +33,7 @@ export function planoDaJunta() {
 
 export let filtroHub = { categoria: 'todos', busca: '', estrela: false };
 let uniHub = -1;
+const CHAVE_TRILHA = 'gringolingo:trilha-fala';
 const CORU = { trabalho: ['#1CB0F6', '#1899D6', 'Para o trampo'], entrevista: ['#7B61FF', '#5A45D6', 'Na mesa'], cotidiano: ['#58CC02', '#3D9B00', 'No corre'], pronuncia: ['#FF9600', '#D97E00', 'Na lingua'], revisao: ['#FFC800', '#D4A600', 'De novo'] };
 
 function botaoFluencia(emoji, titulo, sub, onclick) {
@@ -98,8 +99,41 @@ function subDoTreino(treino) {
   return treino.sub;
 }
 
+// A escolha fica só neste aparelho. Sem escolha, vale o inglês do dia a dia.
+export function trilhaAberta() {
+  return localStorage.getItem(CHAVE_TRILHA) === 'tecnica' ? 'tecnica' : 'dia';
+}
+
+export function treinosAbertos() {
+  return treinosDaTrilha(TREINOS, trilhaAberta());
+}
+
+function trocarTrilha(id) {
+  if (id === trilhaAberta()) return;
+  localStorage.setItem(CHAVE_TRILHA, id);
+  uniHub = -1;
+  filtroHub = { categoria: 'todos', busca: '', estrela: false };
+  telaConversa();
+  document.querySelector(`[data-trilha="${id}"]`)?.focus({ preventScroll: true });
+}
+
+function seletorDeTrilha() {
+  const aberta = trilhaAberta();
+  return h('div', { class: 'trilhas', role: 'group', 'aria-label': 'Escolher trilha' },
+    TRILHAS.map(t => h('button', {
+      type: 'button',
+      class: 'trilhas-opcao',
+      'data-trilha': t.id,
+      'aria-pressed': t.id === aberta ? 'true' : 'false',
+      onclick: () => trocarTrilha(t.id)
+    }, t.titulo))
+  );
+}
+
+// A busca e os favoritos olham as duas trilhas, para nenhum treino ficar escondido.
 function treinosVisiveis() {
-  return filtrarEstrelas(filtrarTreinos(TREINOS, filtroHub), estado.estrelas, filtroHub.estrela);
+  const lista = filtroHub.busca || filtroHub.estrela ? TREINOS : treinosAbertos();
+  return filtrarEstrelas(filtrarTreinos(lista, filtroHub), estado.estrelas, filtroHub.estrela);
 }
 
 function cartaoDoTreino(treino, atualId) {
@@ -215,8 +249,12 @@ export function pintarListaHub(focoId) {
     const cats = filtroHub.categoria === 'todos'
       ? GRUPOS_HUB
       : GRUPOS_HUB.filter(c => c.id === filtroHub.categoria);
-    for (const cat of cats) {
-      const grupo = ordenarTreinos(visiveis.filter(t => t.categoria === cat.id), {
+    const grupos = [
+      ...cats.map(cat => ({ ...cat, ts: visiveis.filter(t => t.categoria === cat.id && t.trilha === 'dia') })),
+      { id: 'tecnica', titulo: 'Trilha técnica', ts: visiveis.filter(t => t.trilha === 'tecnica') }
+    ];
+    for (const cat of grupos) {
+      const grupo = ordenarTreinos(cat.ts, {
         modo: estado.ordemHub,
         stats: estado.stats
       });
@@ -281,7 +319,7 @@ function passoAtual() {
   const us = unidadesHub();
   const cat = filtroHub.categoria;
   const doFiltro = us.filter(u => cat === 'todos' || u.c.id === cat);
-  const rec = treinoRecomendado(TREINOS, {
+  const rec = treinoRecomendado(treinosAbertos(), {
     nivel: estado.nivelFala,
     stats: estado.stats,
     padroes: resumoPadroes(8),
@@ -361,7 +399,7 @@ function heroDoHub(alvo) {
 function unidadesHub() {
   const out = [];
   for (const c of GRUPOS_HUB) {
-    const ts = TREINOS.filter(t => t.categoria === c.id);
+    const ts = treinosAbertos().filter(t => t.categoria === c.id);
     for (let i = 0; i < ts.length; i += 4) out.push({ c, ts: ts.slice(i, i + 4), n: out.length + 1 });
   }
   return out;
@@ -385,7 +423,7 @@ function bannerUnidade() {
   const pct = Math.round(feitos / total * 100);
   return h('section', { id: 'banner-unidade', class: 'banner-unidade', style: '--bf:' + cor[0] + ';--bs:' + cor[1] },
     h('p', { class: 'banner-kicker' }, 'UNIDADE ' + u.n),
-    h('h2', { class: 'banner-titulo' }, cor[2]),
+    h('h2', { class: 'banner-titulo' }, trilhaAberta() === 'tecnica' ? 'Na técnica' : cor[2]),
     h('div', { class: 'banner-passo' },
       h('span', { class: 'banner-conta' }, feitos + ' de ' + total),
       h('div', {
@@ -406,7 +444,7 @@ function bannerUnidade() {
 
 export function blocoFluencia() {
   const trilha = garantirTrilha();
-  const rec = treinoRecomendado(TREINOS, {
+  const rec = treinoRecomendado(treinosAbertos(), {
     nivel: estado.nivelFala,
     stats: estado.stats,
     padroes: resumoPadroes(8),
@@ -576,6 +614,7 @@ export function blocoFluencia() {
     );
   banner.append(busca);
   return [
+    seletorDeTrilha(),
     banner,
     // Filtro retirado da barra: Menos praticados
     h('p', { id: 'hub-status', class: 'revisao-sub so-leitor', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true', tabindex: '-1' }, textoContagem(total, filtroHub.categoria)),
@@ -624,7 +663,7 @@ function abrirUnidades() {
           const i0 = b.indexOf(ev.currentTarget);
           b[(i0 + (ev.key === 'ArrowRight' ? 1 : -1) + b.length) % b.length].focus();
         }
-      }, 'UNIDADE ' + u.n + ' ' + CORU[u.c.id][2]))),
+      }, 'UNIDADE ' + u.n + ' ' + (trilhaAberta() === 'tecnica' ? u.c.titulo : CORU[u.c.id][2])))),
       h('button', {
         type: 'button',
         class: 'btn btn-branco',

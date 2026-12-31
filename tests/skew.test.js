@@ -142,7 +142,7 @@ describe('skew, hotspot e tail', () => {
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
     const app = fonteDoApp();
     const css = semTravessao('../css/style.css');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.18'/);
     assert.match(data, /versao: '3\.17'/);
     assert.match(sw, /gringolingo-v163/);

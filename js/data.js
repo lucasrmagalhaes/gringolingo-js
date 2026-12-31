@@ -528,9 +528,18 @@ export const NIVEIS = [
   { xp: 3200, titulo: 'Rei da Gringa', emoji: '🌎' }
 ];
 
-export const VERSAO_APP = '3.24';
+export const VERSAO_APP = '3.25';
 
 export const NOVIDADES = [
+  {
+    versao: '3.25',
+    titulo: 'Mais leve, e com duas trilhas',
+    itens: [
+      '⚡ O app abre mais rápido: cada treino só é baixado quando você abre',
+      '📶 No perfil, um botão guarda tudo para usar sem internet',
+      '🧭 Os treinos muito técnicos ganharam uma trilha própria, em Conversar'
+    ]
+  },
   {
     versao: '3.24',
     titulo: 'O oncall',

@@ -138,7 +138,7 @@ describe('slo, sli e probe', () => {
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
     const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.19'/);
     assert.match(data, /versao: '3\.18'/);
     assert.match(sw, /gringolingo-v163/);

@@ -136,7 +136,7 @@ describe('egress, gateway e failover', () => {
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
     const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.23'/);
     assert.match(data, /versao: '3\.22'/);
     assert.match(sw, /gringolingo-v163/);

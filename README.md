@@ -14,7 +14,7 @@ navegador.
 [![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel%20e%20offline-58CC02?style=flat-square)](https://lucasrmagalhaes.github.io/gringolingo-js/)
 [![Sem build](https://img.shields.io/badge/build-nenhum-1CB0F6?style=flat-square)](#decisões-técnicas)
 [![Sem npm install](https://img.shields.io/badge/npm%20install-desnecess%C3%A1rio-FF9600?style=flat-square)](#decisões-técnicas)
-[![Testes](https://img.shields.io/badge/testes-763%20passando-FFC800?style=flat-square)](#testes)
+[![Testes](https://img.shields.io/badge/testes-854%20passando-FFC800?style=flat-square)](#testes)
 [![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-6C5CE7?style=flat-square)](https://lucasrmagalhaes.github.io/gringolingo-js/)
 [![Vanilla JS](https://img.shields.io/badge/JavaScript-ES%20modules%20nativos-FF4B4B?style=flat-square)](#arquitetura)
 
@@ -574,6 +574,7 @@ navegador.
 - **O oncall**: o plantão é coberto.
 - **O severity**: o grau é marcado.
 - **O incident**: o caso é aberto.
+- **Duas trilhas**: em Conversar, Dia a dia e Técnica. Os treinos de servidor, banco e código ficam na Técnica. A busca, os favoritos e o progresso valem para as duas, e a escolha fica neste aparelho.
 - Cache `gringolingo-v163`.
 
 ### Hábito e gamificação
@@ -903,7 +904,7 @@ Abra <http://localhost:8123>. Qualquer servidor estático também serve (`python
 
 ### Testes
 
-A suíte roda no runner nativo do Node: **758 testes em 168 suítes**, sem instalar nada
+A suíte roda no runner nativo do Node: **854 testes em 192 suítes**, sem instalar nada
 (o `package.json` da raiz é só metadado: `"type": "module"`, zero dependências, zero lockfile).
 De dentro da pasta do projeto:
 
@@ -1060,6 +1061,7 @@ O que a suíte cobre:
   palavras de cada caixa de Leitner.
 - **`tests/carregamento.test.js`**: a abertura sem treinos e com menos de 800 KB, uma parte para cada treino e
   o `sw.js` em dia com os arquivos.
+- **`tests/trilhas.test.js`**: cada treino numa trilha só, sem perder nenhum, e os três minutos sem misturar.
 - **`tests/fonte-app.js`**: junta o código do `js/app.js` e dos módulos de tela na ordem de
   `tests/ordem-app.json`, para os testes que conferem o texto do código. Marca que não existe dá erro.
   Declaração nova entra também no `ordem-app.json`.

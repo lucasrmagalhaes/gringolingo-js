@@ -3595,6 +3595,32 @@ button.caixa-treinavel:hover {
   box-shadow: 0 4px 0 var(--azul-esc);
 }
 
+/* As duas trilhas do hub: dia a dia e técnica. */
+.trilhas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.trilhas-opcao {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: var(--fonte-md);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.trilhas-opcao[aria-pressed="true"] {
+  border-color: var(--foco);
+  box-shadow: inset 0 0 0 1px var(--foco);
+}
+
 .offline-card .btn {
   margin-top: 12px;
 }

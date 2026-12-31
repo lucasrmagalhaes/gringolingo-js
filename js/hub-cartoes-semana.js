@@ -7,7 +7,7 @@ import { resumoDaFila } from './espaco.js';
 import { TREINOS, treinoRecomendado, textoDaEstreia, textoDoGrupo, textoDaEstrela } from './hub.js';
 import { h } from './util.js';
 import { diaLocalAgora } from './nucleo.js';
-import { filtroHub, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
+import { filtroHub, treinosAbertos, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
 import { abrirTreino } from './mapa-treinos.js';
 
 export function cartaoBalanco() {
@@ -71,7 +71,7 @@ export function cartaoHoje() {
       class: 'btn btn-branco',
       type: 'button',
       onclick() {
-        const rec = treinoRecomendado(TREINOS, {
+        const rec = treinoRecomendado(treinosAbertos(), {
           nivel: estado.nivelFala,
           stats: estado.stats,
           padroes: resumoPadroes(8),
@@ -84,7 +84,7 @@ export function cartaoHoje() {
 }
 
 export function cartaoEstreia() {
-  const info = textoDaEstreia(TREINOS, estado.stats);
+  const info = textoDaEstreia(treinosAbertos(), estado.stats);
   return h('div', {
     id: 'sem-pratica',
     class: 'card sem-pratica',
@@ -115,7 +115,7 @@ export function cartaoSequencia() {
       class: 'btn btn-branco',
       type: 'button',
       onclick() {
-        const rec = treinoRecomendado(TREINOS, {
+        const rec = treinoRecomendado(treinosAbertos(), {
           nivel: estado.nivelFala,
           stats: estado.stats,
           padroes: resumoPadroes(8),
@@ -141,7 +141,7 @@ export function cartaoComparacao() {
       class: 'btn btn-branco',
       type: 'button',
       onclick() {
-        const rec = treinoRecomendado(TREINOS, {
+        const rec = treinoRecomendado(treinosAbertos(), {
           nivel: estado.nivelFala,
           stats: estado.stats,
           padroes: resumoPadroes(8),
@@ -172,7 +172,7 @@ export function cartaoPalavra() {
 }
 
 export function cartaoGrupo() {
-  const info = textoDoGrupo(TREINOS, estado.stats);
+  const info = textoDoGrupo(treinosAbertos(), estado.stats);
   return h('div', {
     id: 'fala-grupo',
     class: 'card fala-grupo',
