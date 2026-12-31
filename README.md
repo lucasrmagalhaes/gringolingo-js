@@ -872,6 +872,9 @@ próxima versão, então nunca se juntam arquivos velhos e novos. Quem está com
 atualização e resolve com um toque, e o que a pessoa já tinha baixado é baixado de novo na versão nova.
 Requisições para o Supabase nunca passam pelo service worker.
 
+Se mesmo assim o app não abrir por causa de arquivo velho no aparelho, o `js/resgate.js` busca a versão nova
+uma vez. Ele só mexe nos arquivos guardados: o progresso fica no `localStorage`.
+
 **Treinos em partes.** O `index.html` só traz a tela inicial, as lições e o perfil. O hub de fala chega ao
 tocar em Conversar, e cada grupo de cenas chega ao abrir um treino dele, pela tabela de `js/partes.js`.
 Só os treinos que misturam tudo (Três minutos e Entrevista por foco) baixam o catálogo inteiro.

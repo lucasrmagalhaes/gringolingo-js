@@ -10,7 +10,7 @@ const RAIZ = new URL('./', import.meta.url);
 const ler = nome => readFileSync(new URL(nome, RAIZ));
 
 // O que abre a tela inicial, as lições, as revisões e o perfil.
-const BASE = ['index.html', 'manifest.webmanifest', 'css/style.css', 'css/fontes/nunito-latin.woff2'];
+const BASE = ['index.html', 'manifest.webmanifest', 'css/style.css', 'css/fontes/nunito-latin.woff2', 'js/resgate.js'];
 const EXTRAS = ['js/dicionario-dados.js', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-maskable-512.png', 'icones/apple-touch-icon.png'];
 
 export function importsFixos(nome) {
@@ -59,7 +59,7 @@ export function montarSw(atual, l = listas()) {
 export function montarIndex(atual, l = listas()) {
   const padrao = /(<!-- início dos módulos[^>]*-->\n)[^]*?(<!-- fim dos módulos -->)/;
   if (!padrao.test(atual)) throw new Error('o index.html perdeu a marca dos módulos');
-  const linhas = l.essenciais.filter(nome => nome.startsWith('js/'))
+  const linhas = l.essenciais.filter(nome => nome.startsWith('js/') && nome !== 'js/resgate.js')
     .map(nome => `<link rel="modulepreload" href="${nome}">\n`).join('');
   return atual.replace(padrao, (_, a, b) => a + linhas + b);
 }

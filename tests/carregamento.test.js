@@ -57,3 +57,20 @@ describe('carregamento por partes', () => {
     assert.equal(precisaDoCatalogo('viagem'), false);
   });
 });
+
+describe('resgate de arquivo velho', () => {
+  const resgate = ler('js/resgate.js');
+
+  test('roda antes do app, já está guardado e não toca no progresso', () => {
+    const html = ler('index.html');
+    assert.ok(html.indexOf('src="js/resgate.js"') > 0);
+    assert.ok(html.indexOf('src="js/resgate.js"') < html.indexOf('src="js/app.js"'));
+    assert.ok(listas().essenciais.includes('js/resgate.js'));
+    assert.equal(resgate.includes('localStorage.'), false);
+  });
+
+  test('tenta uma vez só, para não recarregar sem parar', () => {
+    assert.match(resgate, /navigator\.onLine === false \|\| sessionStorage\.getItem\(CHAVE\)/);
+    assert.match(resgate, /sessionStorage\.setItem\(CHAVE, '1'\)/);
+  });
+});
