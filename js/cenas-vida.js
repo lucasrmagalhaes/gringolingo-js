@@ -4,7 +4,7 @@ import { registrarPista, registrarCalma, registrarFolga, registrarRespeito, regi
 import { PISTAS, pistaPorId, avaliarPista, CALMAS, calmaPorId, avaliarCalma, FOLGAS, folgaPorId, avaliarFolga } from './pista.js';
 import { UXS, uxPorId, avaliarUx, FORUNS, forumPorId, avaliarForum, VISTOS, vistoPorId, avaliarVisto } from './visto.js';
 import { FACILS, facilPorId, avaliarFacil, ESCOLHAS, escolhaPorId, avaliarEscolhaStack, SABADOS, sabadoPorId, avaliarSabado } from './facil.js';
-import { T } from './nucleo.js';
+import { RESPEITOS, respeitoPorId, avaliarRespeito, DEBITOS, debitoPorId, avaliarDebito, INDICACOES, indicacaoPorId, avaliarIndicacao } from './respeito.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaPistas() {
@@ -90,14 +90,14 @@ export function telaRespeitos() {
     'respeito',
     '🏛️ Com respeito',
     subCena('o ponto e o outro caminho'),
-    T.RESPEITOS,
+    RESPEITOS,
     abrirRespeito,
     valor => { respeitoSessao = valor; }
   );
 }
 
 function abrirRespeito(id) {
-  abrirCenaLista(id, T.respeitoPorId, cena => { respeitoSessao = cena; }, pintarRespeito, telaRespeitos);
+  abrirCenaLista(id, respeitoPorId, cena => { respeitoSessao = cena; }, pintarRespeito, telaRespeitos);
 }
 
 export function pintarRespeito() {
@@ -105,7 +105,7 @@ export function pintarRespeito() {
     rota: 'respeito',
     aoLista: telaRespeitos,
     repintar: pintarRespeito,
-    avaliar: T.avaliarRespeito,
+    avaliar: avaliarRespeito,
     registrar: registrarRespeito,
     tituloFim: 'Ponto dito!'
   });
@@ -116,14 +116,14 @@ export function telaDebitos() {
     'debito',
     '🧱 A dívida',
     subCena('a dívida e o tempo'),
-    T.DEBITOS,
+    DEBITOS,
     abrirDebito,
     valor => { debitoSessao = valor; }
   );
 }
 
 function abrirDebito(id) {
-  abrirCenaLista(id, T.debitoPorId, cena => { debitoSessao = cena; }, pintarDebito, telaDebitos);
+  abrirCenaLista(id, debitoPorId, cena => { debitoSessao = cena; }, pintarDebito, telaDebitos);
 }
 
 export function pintarDebito() {
@@ -131,7 +131,7 @@ export function pintarDebito() {
     rota: 'debito',
     aoLista: telaDebitos,
     repintar: pintarDebito,
-    avaliar: T.avaliarDebito,
+    avaliar: avaliarDebito,
     registrar: registrarDebito,
     tituloFim: 'Tempo pedido!'
   });
@@ -142,14 +142,14 @@ export function telaIndicacoes() {
     'indicacao',
     '✉️ A indicação',
     subCena('o pedido e o contexto'),
-    T.INDICACOES,
+    INDICACOES,
     abrirIndicacao,
     valor => { indicacaoSessao = valor; }
   );
 }
 
 function abrirIndicacao(id) {
-  abrirCenaLista(id, T.indicacaoPorId, cena => { indicacaoSessao = cena; }, pintarIndicacao, telaIndicacoes);
+  abrirCenaLista(id, indicacaoPorId, cena => { indicacaoSessao = cena; }, pintarIndicacao, telaIndicacoes);
 }
 
 export function pintarIndicacao() {
@@ -157,7 +157,7 @@ export function pintarIndicacao() {
     rota: 'indicacao',
     aoLista: telaIndicacoes,
     repintar: pintarIndicacao,
-    avaliar: T.avaliarIndicacao,
+    avaliar: avaliarIndicacao,
     registrar: registrarIndicacao,
     tituloFim: 'Referência pedida!'
   });
@@ -331,3 +331,37 @@ export let vistoSessao = null;
 export let facilSessao = null;
 export let stackSessao = null;
 export let sabadoSessao = null;
+
+export function telasDeVida() {
+  return {
+    pista: telaPistas,
+    calma: telaCalmas,
+    folga: telaFolgas,
+    respeito: telaRespeitos,
+    debito: telaDebitos,
+    indicacao: telaIndicacoes,
+    ux: telaUx,
+    forum: telaForum,
+    visto: telaVisto,
+    facil: telaFacils,
+    stack: telaStacks,
+    sabado: telaSabados
+  };
+}
+
+export function rotasDeVida() {
+  return {
+    pista: () => (pistaSessao && !pistaSessao.concluido ? pintarPista() : telaPistas()),
+    calma: () => (calmaSessao && !calmaSessao.concluido ? pintarCalma() : telaCalmas()),
+    folga: () => (folgaSessao && !folgaSessao.concluido ? pintarFolga() : telaFolgas()),
+    respeito: () => (respeitoSessao && !respeitoSessao.concluido ? pintarRespeito() : telaRespeitos()),
+    debito: () => (debitoSessao && !debitoSessao.concluido ? pintarDebito() : telaDebitos()),
+    indicacao: () => (indicacaoSessao && !indicacaoSessao.concluido ? pintarIndicacao() : telaIndicacoes()),
+    ux: () => (uxSessao && !uxSessao.concluido ? pintarUx() : telaUx()),
+    forum: () => (forumSessao && !forumSessao.concluido ? pintarForum() : telaForum()),
+    visto: () => (vistoSessao && !vistoSessao.concluido ? pintarVisto() : telaVisto()),
+    facil: () => (facilSessao && !facilSessao.concluido ? pintarFacil() : telaFacils()),
+    stack: () => (stackSessao && !stackSessao.concluido ? pintarStack() : telaStacks()),
+    sabado: () => (sabadoSessao && !sabadoSessao.concluido ? pintarSabado() : telaSabados())
+  };
+}

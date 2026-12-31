@@ -136,10 +136,10 @@ describe('webhook, fanout e ingest', () => {
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
     const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.21'/);
     assert.match(data, /versao: '3\.20'/);
-    assert.match(sw, /gringolingo-v162/);
+    assert.match(sw, /gringolingo-v163/);
     assert.match(sw, /\.\/js\/webhook\.js/);
     assert.match(turno, /webhook\.js/);
     for (const nome of ['pintarWebhook', 'pintarFanout', 'pintarIngest']) {

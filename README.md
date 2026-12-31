@@ -14,7 +14,7 @@ navegador.
 [![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel%20e%20offline-58CC02?style=flat-square)](https://lucasrmagalhaes.github.io/gringolingo-js/)
 [![Sem build](https://img.shields.io/badge/build-nenhum-1CB0F6?style=flat-square)](#decisões-técnicas)
 [![Sem npm install](https://img.shields.io/badge/npm%20install-desnecess%C3%A1rio-FF9600?style=flat-square)](#decisões-técnicas)
-[![Testes](https://img.shields.io/badge/testes-763%20passando-FFC800?style=flat-square)](#testes)
+[![Testes](https://img.shields.io/badge/testes-854%20passando-FFC800?style=flat-square)](#testes)
 [![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-6C5CE7?style=flat-square)](https://lucasrmagalhaes.github.io/gringolingo-js/)
 [![Vanilla JS](https://img.shields.io/badge/JavaScript-ES%20modules%20nativos-FF4B4B?style=flat-square)](#arquitetura)
 
@@ -574,7 +574,8 @@ navegador.
 - **O oncall**: o plantão é coberto.
 - **O severity**: o grau é marcado.
 - **O incident**: o caso é aberto.
-- Cache `gringolingo-v162`.
+- **Duas trilhas**: em Conversar, Dia a dia e Técnica. Os treinos de servidor, banco e código ficam na Técnica. A busca, os favoritos e o progresso valem para as duas, e a escolha fica neste aparelho.
+- Cache `gringolingo-v163`.
 
 ### Hábito e gamificação
 
@@ -608,9 +609,9 @@ navegador.
 - **Instalável** no Android e no iPhone; abre em tela cheia, com ícone próprio. Quando o navegador
   oferece instalar, a home mostra INSTALAR e AGORA NÃO. No iPhone, o card explica Compartilhar e
   depois Adicionar à Tela de Início. Esconder o convite vale só neste aparelho.
-- **Funciona offline**: o service worker precacheia o app inteiro e serve o `index.html` como
-  fallback de navegação. Sem internet, a home mostra uma faixa: as lições e o progresso continuam
-  neste aparelho.
+- **Funciona offline**: a primeira visita guarda a tela inicial, as lições, as revisões e o perfil.
+  Cada treino de fala fica guardado depois de aberto uma vez. Sem internet, um treino que nunca foi
+  aberto avisa que ainda não está no aparelho. No perfil, **Usar sem internet** baixa tudo de uma vez.
 - **Aviso de versão nova** no app já aberto: “✨ Nova versão disponível. Tocar para atualizar”.
 - **Lembrete diário** opcional por notificação, no horário que você escolher.
 
@@ -640,6 +641,8 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 | --- | --- |
 | `js/app.js` | A abertura do app e o mapa de rotas do botão voltar. As telas moram nos módulos abaixo. |
 | `js/nucleo.js` | Base de todas as telas: histórico, limpeza, tema, foco, carga dos treinos e o estado que várias telas escrevem. |
+| `js/partes.js` | Que arquivo cada treino pede ao ser aberto. |
+| `js/telas-atalhos.js` | Cartões da tela inicial e do perfil que levam aos treinos de fala. |
 | `js/fala-comum.js` | Peças das telas de fala: topo, campo com microfone, gravação, teclado, tutor e a tela de fim. |
 | `js/motor-cenas.js` | O motor das cenas de fala: a lista, a abertura e as falas uma a uma. |
 | `js/telas-inicio.js` | A tela inicial: nível, metas, missões, instalação e as unidades do curso. |
@@ -698,7 +701,8 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 | `js/plantao.js` | Decisão técnica, pair, plantão e o plano da semana a partir dos deslizes. |
 | `js/discurso.js` | Retrospectiva de sprint, onboarding de uma pessoa nova e conectores do discurso. |
 | `js/cotidiano.js` | Estimativa com incerteza, consenso em reunião, atendimento do dia a dia e o histórico de 14 dias. |
-| `js/turno.js` | Feedback de 1:1, pergunta no fim da entrevista, viagem a trabalho e a revisão de 3 minutos. |
+| `js/gestor.js` | Feedback de 1:1, pergunta no fim da entrevista e viagem a trabalho. |
+| `js/turno.js` | A revisão de 3 minutos, que junta as frases de todos os treinos. |
 | `js/oficina.js` | Linha a linha, recado curto de Slack, papo de happy hour e o som de termos técnicos. |
 | `js/vaga.js` | Salário, portfólio, sotaques na voz do aparelho e o desafio diário de fala. |
 | `js/briefing.js` | Requisitos com o cliente, métricas, um erro que virou lição e o passeio só áudio. |
@@ -713,6 +717,7 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 | `js/vivo.js` | Incidente ao vivo, prazo com o produto e perguntas no fim da entrevista. |
 | `js/espaco.js` | A fila das frases mais erradas, só as que já venceram na agenda. |
 | `js/time.js` | Arquitetura para quem chegou, feedback duro e a proposta técnica. |
+| `js/semana-base.js` | A conta da semana que a tela inicial e o progresso usam. |
 | `js/semana.js` | Minutos de fala, treinos por grupo e a meta semanal de minutos. |
 | `js/narra.js` | Pair narrado, banco ou cache na entrevista e o não educado. |
 | `js/cliente.js` | Demo da sprint, decisão de segurança e papo de meetup. |
@@ -861,10 +866,19 @@ espírito das estatísticas. Backup antigo, sem esses campos, abre normal: as li
 formato da nuvem está na versão 3; um app antigo não sobrescreve esse payload.
 
 **Service worker versionado à mão.** A constante `VERSAO` no topo do `sw.js` nomeia o cache; o `activate`
-apaga todos os outros. Publicar uma versão é incrementar essa constante. E quem já está com o app aberto
-vê o aviso de atualização e resolve com um toque. Sem um plugin de build gerando hash, a invalidação fica
-explícita e óbvia, que é exatamente o que se quer de um cache offline. Requisições para o Supabase nunca
-passam pelo service worker.
+apaga os anteriores. Junto dela vai `CONTEUDO`, uma marca do conteúdo dos arquivos. Mudou qualquer arquivo
+do app, rode `node atualizar-sw.js`: ele refaz a marca, as listas do `sw.js` e os `modulepreload` do
+`index.html`. Se alguém esquecer, `tests/carregamento.test.js` falha. O que está no cache não muda até a
+próxima versão, então nunca se juntam arquivos velhos e novos. Quem está com o app aberto vê o aviso de
+atualização e resolve com um toque, e o que a pessoa já tinha baixado é baixado de novo na versão nova.
+Requisições para o Supabase nunca passam pelo service worker.
+
+Se mesmo assim o app não abrir por causa de arquivo velho no aparelho, o `js/resgate.js` busca a versão nova
+uma vez. Ele só mexe nos arquivos guardados: o progresso fica no `localStorage`.
+
+**Treinos em partes.** O `index.html` só traz a tela inicial, as lições e o perfil. O hub de fala chega ao
+tocar em Conversar, e cada grupo de cenas chega ao abrir um treino dele, pela tabela de `js/partes.js`.
+Só os treinos que misturam tudo (Três minutos e Entrevista por foco) baixam o catálogo inteiro.
 
 **`supabase-js` vendorizado em `js/vendor/`.** Nada de `<script src="cdn…">` no caminho crítico: os
 bundles ESM do `@supabase/supabase-js@2.112.0` estão no repositório, baixados por `js/vendor/_baixar.mjs`,
@@ -890,7 +904,7 @@ Abra <http://localhost:8123>. Qualquer servidor estático também serve (`python
 
 ### Testes
 
-A suíte roda no runner nativo do Node: **758 testes em 168 suítes**, sem instalar nada
+A suíte roda no runner nativo do Node: **854 testes em 192 suítes**, sem instalar nada
 (o `package.json` da raiz é só metadado: `"type": "module"`, zero dependências, zero lockfile).
 De dentro da pasta do projeto:
 
@@ -1045,6 +1059,9 @@ O que a suíte cobre:
   erros, histórico e a agenda conservadora dos itens), `itensVencidos`, `nivelInfo`, `streakAtual` e a
   limpeza de estado. `tests/progresso.test.js` cobre a Escuta (recorde, conquista e merge) e as
   palavras de cada caixa de Leitner.
+- **`tests/carregamento.test.js`**: a abertura sem treinos e com menos de 800 KB, uma parte para cada treino e
+  o `sw.js` em dia com os arquivos.
+- **`tests/trilhas.test.js`**: cada treino numa trilha só, sem perder nenhum, e os três minutos sem misturar.
 - **`tests/fonte-app.js`**: junta o código do `js/app.js` e dos módulos de tela na ordem de
   `tests/ordem-app.json`, para os testes que conferem o texto do código. Marca que não existe dá erro.
   Declaração nova entra também no `ordem-app.json`.

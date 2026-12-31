@@ -1,5 +1,6 @@
 import { UNIDADES } from './data.js';
 import { estado, hoje } from './game.js';
+import { importar } from './util.js';
 
 let bancoGeral = null;
 let carregando = null;
@@ -50,7 +51,7 @@ export function statusDoItem(en) {
 export async function carregarBanco() {
   if (bancoGeral) return bancoGeral;
   if (!carregando) {
-    carregando = import('./dicionario-dados.js')
+    carregando = importar('./dicionario-dados.js')
       .then(m => {
         bancoGeral = m.PALAVRAS.map(p => ({ en: p.en, pt: p.pt, classe: p.classe, doCurso: false }));
         return bancoGeral;

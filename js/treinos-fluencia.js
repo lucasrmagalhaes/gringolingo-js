@@ -7,8 +7,9 @@ import { TAXA_NORMAL, TAXA_DEVAGAR } from './pronuncia.js';
 import { ITENS_NIVEL, ROTULO_NIVEL, corrigirIndice, contarAcertos, nivelDoTeste, PERGUNTAS, perguntaPorId, avaliarPergunta, REDUCOES, reducaoPorId, FRASAIS, frasalPorId, avaliarFrasal, TEMAS, temaPorId, avaliarLivre, preferirNivel } from './fluencia.js';
 import { h } from './util.js';
 import { app, intervaloLivre, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva, definirIntervaloLivre } from './nucleo.js';
-import { reconhecerFala, topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala } from './fala-comum.js';
+import { reconhecerFala, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala } from './fala-comum.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let nivelSessao = null;
 export let perguntaSessao = null;

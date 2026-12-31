@@ -143,10 +143,10 @@ describe('histogram, gauge e backfill', () => {
     const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = semTravessao('../css/style.css');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
-    assert.match(sw, /gringolingo-v162/);
+    assert.match(sw, /gringolingo-v163/);
     assert.match(sw, /\.\/js\/histogram\.js/);
     assert.match(turno, /histogram\.js/);
     for (const nome of ['pintarHistogram', 'pintarGauge', 'pintarBackfill']) {

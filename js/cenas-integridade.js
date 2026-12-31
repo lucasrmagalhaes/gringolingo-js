@@ -1,7 +1,11 @@
 // Cenas de segredos e integridade dos dados, do segredo ao leque.
 
 import { registrarSegredo, registrarFantasma, registrarInteiro, registrarFiltro, registrarOrdem, registrarProva, registrarOrfao, registrarAceno, registrarGasto, registrarInstavel, registrarDuplicado, registrarApagao, registrarReplay, registrarEco, registrarLeque } from './game.js';
-import { T } from './nucleo.js';
+import { SEGREDOS, segredoPorId, avaliarSegredo, FANTASMAS, fantasmaPorId, avaliarFantasma, INTEIROS, inteiroPorId, avaliarInteiro } from './segredo.js';
+import { FILTROS, filtroPorId, avaliarFiltro, ORDENS, ordemPorId, avaliarOrdem, PROVAS, provaPorId, avaliarProva } from './filtro.js';
+import { ORFAOS, orfaoPorId, avaliarOrfao, ACENOS, acenoPorId, avaliarAceno, GASTOS, gastoPorId, avaliarGasto } from './orfao.js';
+import { INSTAVEIS, instavelPorId, avaliarInstavel, DUPLICADOS, duplicadoPorId, avaliarDuplicado, APAGOES, apagaoPorId, avaliarApagao } from './instavel.js';
+import { REPLAYS, replayPorId, avaliarReplay, ECOS, ecoPorId, avaliarEco, LEQUES, lequePorId, avaliarLeque } from './replay.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaSegredos() {
@@ -9,14 +13,14 @@ export function telaSegredos() {
     'segredo',
     '🕵️ O segredo',
     subCena('vaza e apaga'),
-    T.SEGREDOS,
+    SEGREDOS,
     abrirSegredo,
     valor => { segredoSessao = valor; }
   );
 }
 
 function abrirSegredo(id) {
-  abrirCenaLista(id, T.segredoPorId, cena => { segredoSessao = cena; }, pintarSegredo, telaSegredos);
+  abrirCenaLista(id, segredoPorId, cena => { segredoSessao = cena; }, pintarSegredo, telaSegredos);
 }
 
 export function pintarSegredo() {
@@ -24,7 +28,7 @@ export function pintarSegredo() {
     rota: 'segredo',
     aoLista: telaSegredos,
     repintar: pintarSegredo,
-    avaliar: T.avaliarSegredo,
+    avaliar: avaliarSegredo,
     registrar: registrarSegredo,
     tituloFim: 'Segredo quieto!'
   });
@@ -35,14 +39,14 @@ export function telaFantasmas() {
     'fantasma',
     '👻 O fantasma',
     subCena('lê e isola'),
-    T.FANTASMAS,
+    FANTASMAS,
     abrirFantasma,
     valor => { fantasmaSessao = valor; }
   );
 }
 
 function abrirFantasma(id) {
-  abrirCenaLista(id, T.fantasmaPorId, cena => { fantasmaSessao = cena; }, pintarFantasma, telaFantasmas);
+  abrirCenaLista(id, fantasmaPorId, cena => { fantasmaSessao = cena; }, pintarFantasma, telaFantasmas);
 }
 
 export function pintarFantasma() {
@@ -50,7 +54,7 @@ export function pintarFantasma() {
     rota: 'fantasma',
     aoLista: telaFantasmas,
     repintar: pintarFantasma,
-    avaliar: T.avaliarFantasma,
+    avaliar: avaliarFantasma,
     registrar: registrarFantasma,
     tituloFim: 'Leitura estável!'
   });
@@ -61,14 +65,14 @@ export function telaInteiros() {
     'inteiro',
     '🔣 O inteiro',
     subCena('estoura e limita'),
-    T.INTEIROS,
+    INTEIROS,
     abrirInteiro,
     valor => { inteiroSessao = valor; }
   );
 }
 
 function abrirInteiro(id) {
-  abrirCenaLista(id, T.inteiroPorId, cena => { inteiroSessao = cena; }, pintarInteiro, telaInteiros);
+  abrirCenaLista(id, inteiroPorId, cena => { inteiroSessao = cena; }, pintarInteiro, telaInteiros);
 }
 
 export function pintarInteiro() {
@@ -76,7 +80,7 @@ export function pintarInteiro() {
     rota: 'inteiro',
     aoLista: telaInteiros,
     repintar: pintarInteiro,
-    avaliar: T.avaliarInteiro,
+    avaliar: avaliarInteiro,
     registrar: registrarInteiro,
     tituloFim: 'Contador firme!'
   });
@@ -87,14 +91,14 @@ export function telaFiltros() {
     'filtro',
     '🧲 O filtro',
     subCena('avisa e confere'),
-    T.FILTROS,
+    FILTROS,
     abrirFiltro,
     valor => { filtroSessao = valor; }
   );
 }
 
 function abrirFiltro(id) {
-  abrirCenaLista(id, T.filtroPorId, cena => { filtroSessao = cena; }, pintarFiltro, telaFiltros);
+  abrirCenaLista(id, filtroPorId, cena => { filtroSessao = cena; }, pintarFiltro, telaFiltros);
 }
 
 export function pintarFiltro() {
@@ -102,7 +106,7 @@ export function pintarFiltro() {
     rota: 'filtro',
     aoLista: telaFiltros,
     repintar: pintarFiltro,
-    avaliar: T.avaliarFiltro,
+    avaliar: avaliarFiltro,
     registrar: registrarFiltro,
     tituloFim: 'Filtro honesto!'
   });
@@ -113,14 +117,14 @@ export function telaOrdens() {
     'ordem',
     '🔀 A ordem',
     subCena('chega e ordena'),
-    T.ORDENS,
+    ORDENS,
     abrirOrdem,
     valor => { ordemSessao = valor; }
   );
 }
 
 function abrirOrdem(id) {
-  abrirCenaLista(id, T.ordemPorId, cena => { ordemSessao = cena; }, pintarOrdem, telaOrdens);
+  abrirCenaLista(id, ordemPorId, cena => { ordemSessao = cena; }, pintarOrdem, telaOrdens);
 }
 
 export function pintarOrdem() {
@@ -128,7 +132,7 @@ export function pintarOrdem() {
     rota: 'ordem',
     aoLista: telaOrdens,
     repintar: pintarOrdem,
-    avaliar: T.avaliarOrdem,
+    avaliar: avaliarOrdem,
     registrar: registrarOrdem,
     tituloFim: 'Ordem certa!'
   });
@@ -139,14 +143,14 @@ export function telaProvas() {
     'prova',
     '🧬 A prova',
     subCena('mede e recusa'),
-    T.PROVAS,
+    PROVAS,
     abrirProva,
     valor => { provaSessao = valor; }
   );
 }
 
 function abrirProva(id) {
-  abrirCenaLista(id, T.provaPorId, cena => { provaSessao = cena; }, pintarProva, telaProvas);
+  abrirCenaLista(id, provaPorId, cena => { provaSessao = cena; }, pintarProva, telaProvas);
 }
 
 export function pintarProva() {
@@ -154,7 +158,7 @@ export function pintarProva() {
     rota: 'prova',
     aoLista: telaProvas,
     repintar: pintarProva,
-    avaliar: T.avaliarProva,
+    avaliar: avaliarProva,
     registrar: registrarProva,
     tituloFim: 'Prova bateu!'
   });
@@ -165,14 +169,14 @@ export function telaOrfaos() {
     'orfao',
     '🪆 O órfão',
     subCena('aponta e liga'),
-    T.ORFAOS,
+    ORFAOS,
     abrirOrfao,
     valor => { orfaoSessao = valor; }
   );
 }
 
 function abrirOrfao(id) {
-  abrirCenaLista(id, T.orfaoPorId, cena => { orfaoSessao = cena; }, pintarOrfao, telaOrfaos);
+  abrirCenaLista(id, orfaoPorId, cena => { orfaoSessao = cena; }, pintarOrfao, telaOrfaos);
 }
 
 export function pintarOrfao() {
@@ -180,7 +184,7 @@ export function pintarOrfao() {
     rota: 'orfao',
     aoLista: telaOrfaos,
     repintar: pintarOrfao,
-    avaliar: T.avaliarOrfao,
+    avaliar: avaliarOrfao,
     registrar: registrarOrfao,
     tituloFim: 'Pai presente!'
   });
@@ -191,14 +195,14 @@ export function telaAcenos() {
     'aceno',
     '🫡 O aceno',
     subCena('espera e confirma'),
-    T.ACENOS,
+    ACENOS,
     abrirAceno,
     valor => { acenoSessao = valor; }
   );
 }
 
 function abrirAceno(id) {
-  abrirCenaLista(id, T.acenoPorId, cena => { acenoSessao = cena; }, pintarAceno, telaAcenos);
+  abrirCenaLista(id, acenoPorId, cena => { acenoSessao = cena; }, pintarAceno, telaAcenos);
 }
 
 export function pintarAceno() {
@@ -206,7 +210,7 @@ export function pintarAceno() {
     rota: 'aceno',
     aoLista: telaAcenos,
     repintar: pintarAceno,
-    avaliar: T.avaliarAceno,
+    avaliar: avaliarAceno,
     registrar: registrarAceno,
     tituloFim: 'Aceno completo!'
   });
@@ -217,14 +221,14 @@ export function telaGastos() {
     'gasto',
     '🪙 O gasto',
     subCena('gasta e corta'),
-    T.GASTOS,
+    GASTOS,
     abrirGasto,
     valor => { gastoSessao = valor; }
   );
 }
 
 function abrirGasto(id) {
-  abrirCenaLista(id, T.gastoPorId, cena => { gastoSessao = cena; }, pintarGasto, telaGastos);
+  abrirCenaLista(id, gastoPorId, cena => { gastoSessao = cena; }, pintarGasto, telaGastos);
 }
 
 export function pintarGasto() {
@@ -232,7 +236,7 @@ export function pintarGasto() {
     rota: 'gasto',
     aoLista: telaGastos,
     repintar: pintarGasto,
-    avaliar: T.avaliarGasto,
+    avaliar: avaliarGasto,
     registrar: registrarGasto,
     tituloFim: 'Gasto no alvo!'
   });
@@ -243,14 +247,14 @@ export function telaInstaveis() {
     'instavel',
     '🎲 O instável',
     subCena('falha e passa'),
-    T.INSTAVEIS,
+    INSTAVEIS,
     abrirInstavel,
     valor => { instavelSessao = valor; }
   );
 }
 
 function abrirInstavel(id) {
-  abrirCenaLista(id, T.instavelPorId, cena => { instavelSessao = cena; }, pintarInstavel, telaInstaveis);
+  abrirCenaLista(id, instavelPorId, cena => { instavelSessao = cena; }, pintarInstavel, telaInstaveis);
 }
 
 export function pintarInstavel() {
@@ -258,7 +262,7 @@ export function pintarInstavel() {
     rota: 'instavel',
     aoLista: telaInstaveis,
     repintar: pintarInstavel,
-    avaliar: T.avaliarInstavel,
+    avaliar: avaliarInstavel,
     registrar: registrarInstavel,
     tituloFim: 'Teste firme!'
   });
@@ -269,14 +273,14 @@ export function telaDuplicados() {
     'duplicado',
     '📧 O duplicado',
     subCena('grava e recusa'),
-    T.DUPLICADOS,
+    DUPLICADOS,
     abrirDuplicado,
     valor => { duplicadoSessao = valor; }
   );
 }
 
 function abrirDuplicado(id) {
-  abrirCenaLista(id, T.duplicadoPorId, cena => { duplicadoSessao = cena; }, pintarDuplicado, telaDuplicados);
+  abrirCenaLista(id, duplicadoPorId, cena => { duplicadoSessao = cena; }, pintarDuplicado, telaDuplicados);
 }
 
 export function pintarDuplicado() {
@@ -284,7 +288,7 @@ export function pintarDuplicado() {
     rota: 'duplicado',
     aoLista: telaDuplicados,
     repintar: pintarDuplicado,
-    avaliar: T.avaliarDuplicado,
+    avaliar: avaliarDuplicado,
     registrar: registrarDuplicado,
     tituloFim: 'E-mail único!'
   });
@@ -295,14 +299,14 @@ export function telaApagoes() {
     'apagao',
     '🔌 O apagão',
     subCena('desliga e mede'),
-    T.APAGOES,
+    APAGOES,
     abrirApagao,
     valor => { apagaoSessao = valor; }
   );
 }
 
 function abrirApagao(id) {
-  abrirCenaLista(id, T.apagaoPorId, cena => { apagaoSessao = cena; }, pintarApagao, telaApagoes);
+  abrirCenaLista(id, apagaoPorId, cena => { apagaoSessao = cena; }, pintarApagao, telaApagoes);
 }
 
 export function pintarApagao() {
@@ -310,7 +314,7 @@ export function pintarApagao() {
     rota: 'apagao',
     aoLista: telaApagoes,
     repintar: pintarApagao,
-    avaliar: T.avaliarApagao,
+    avaliar: avaliarApagao,
     registrar: registrarApagao,
     tituloFim: 'Queda medida!'
   });
@@ -321,14 +325,14 @@ export function telaReplays() {
     'replay',
     '⏪ O replay',
     subCena('corre e preenche'),
-    T.REPLAYS,
+    REPLAYS,
     abrirReplay,
     valor => { replaySessao = valor; }
   );
 }
 
 function abrirReplay(id) {
-  abrirCenaLista(id, T.replayPorId, cena => { replaySessao = cena; }, pintarReplay, telaReplays);
+  abrirCenaLista(id, replayPorId, cena => { replaySessao = cena; }, pintarReplay, telaReplays);
 }
 
 export function pintarReplay() {
@@ -336,7 +340,7 @@ export function pintarReplay() {
     rota: 'replay',
     aoLista: telaReplays,
     repintar: pintarReplay,
-    avaliar: T.avaliarReplay,
+    avaliar: avaliarReplay,
     registrar: registrarReplay,
     tituloFim: 'Buraco preenchido!'
   });
@@ -347,14 +351,14 @@ export function telaEcos() {
     'eco',
     '🔔 O eco',
     subCena('chega e ignora'),
-    T.ECOS,
+    ECOS,
     abrirEco,
     valor => { ecoSessao = valor; }
   );
 }
 
 function abrirEco(id) {
-  abrirCenaLista(id, T.ecoPorId, cena => { ecoSessao = cena; }, pintarEco, telaEcos);
+  abrirCenaLista(id, ecoPorId, cena => { ecoSessao = cena; }, pintarEco, telaEcos);
 }
 
 export function pintarEco() {
@@ -362,7 +366,7 @@ export function pintarEco() {
     rota: 'eco',
     aoLista: telaEcos,
     repintar: pintarEco,
-    avaliar: T.avaliarEco,
+    avaliar: avaliarEco,
     registrar: registrarEco,
     tituloFim: 'Evento único!'
   });
@@ -373,14 +377,14 @@ export function telaLeques() {
     'leque',
     '🪭 O leque',
     subCena('acorda e junta'),
-    T.LEQUES,
+    LEQUES,
     abrirLeque,
     valor => { lequeSessao = valor; }
   );
 }
 
 function abrirLeque(id) {
-  abrirCenaLista(id, T.lequePorId, cena => { lequeSessao = cena; }, pintarLeque, telaLeques);
+  abrirCenaLista(id, lequePorId, cena => { lequeSessao = cena; }, pintarLeque, telaLeques);
 }
 
 export function pintarLeque() {
@@ -388,7 +392,7 @@ export function pintarLeque() {
     rota: 'leque',
     aoLista: telaLeques,
     repintar: pintarLeque,
-    avaliar: T.avaliarLeque,
+    avaliar: avaliarLeque,
     registrar: registrarLeque,
     tituloFim: 'Leque no alvo!'
   });
@@ -409,3 +413,43 @@ export let apagaoSessao = null;
 export let replaySessao = null;
 export let ecoSessao = null;
 export let lequeSessao = null;
+
+export function telasDeIntegridade() {
+  return {
+    segredo: telaSegredos,
+    fantasma: telaFantasmas,
+    inteiro: telaInteiros,
+    filtro: telaFiltros,
+    ordem: telaOrdens,
+    prova: telaProvas,
+    orfao: telaOrfaos,
+    aceno: telaAcenos,
+    gasto: telaGastos,
+    instavel: telaInstaveis,
+    duplicado: telaDuplicados,
+    apagao: telaApagoes,
+    replay: telaReplays,
+    eco: telaEcos,
+    leque: telaLeques
+  };
+}
+
+export function rotasDeIntegridade() {
+  return {
+    segredo: () => (segredoSessao && !segredoSessao.concluido ? pintarSegredo() : telaSegredos()),
+    fantasma: () => (fantasmaSessao && !fantasmaSessao.concluido ? pintarFantasma() : telaFantasmas()),
+    inteiro: () => (inteiroSessao && !inteiroSessao.concluido ? pintarInteiro() : telaInteiros()),
+    filtro: () => (filtroSessao && !filtroSessao.concluido ? pintarFiltro() : telaFiltros()),
+    ordem: () => (ordemSessao && !ordemSessao.concluido ? pintarOrdem() : telaOrdens()),
+    prova: () => (provaSessao && !provaSessao.concluido ? pintarProva() : telaProvas()),
+    orfao: () => (orfaoSessao && !orfaoSessao.concluido ? pintarOrfao() : telaOrfaos()),
+    aceno: () => (acenoSessao && !acenoSessao.concluido ? pintarAceno() : telaAcenos()),
+    gasto: () => (gastoSessao && !gastoSessao.concluido ? pintarGasto() : telaGastos()),
+    instavel: () => (instavelSessao && !instavelSessao.concluido ? pintarInstavel() : telaInstaveis()),
+    duplicado: () => (duplicadoSessao && !duplicadoSessao.concluido ? pintarDuplicado() : telaDuplicados()),
+    apagao: () => (apagaoSessao && !apagaoSessao.concluido ? pintarApagao() : telaApagoes()),
+    replay: () => (replaySessao && !replaySessao.concluido ? pintarReplay() : telaReplays()),
+    eco: () => (ecoSessao && !ecoSessao.concluido ? pintarEco() : telaEcos()),
+    leque: () => (lequeSessao && !lequeSessao.concluido ? pintarLeque() : telaLeques())
+  };
+}

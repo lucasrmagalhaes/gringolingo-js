@@ -19,7 +19,7 @@ describe('sistema visual 3.15', () => {
     const css = semTravessao('../css/style.css');
     const data = readFileSync(join(raiz, 'js/data.js'), 'utf8');
     const sw = readFileSync(join(raiz, 'sw.js'), 'utf8');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.24'/);
     assert.match(data, /versao: '3\.23'/);
     assert.match(data, /versao: '3\.22'/);
@@ -30,7 +30,7 @@ describe('sistema visual 3.15', () => {
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
     assert.match(data, /versao: '3\.15'/);
-    assert.match(sw, /gringolingo-v162/);
+    assert.match(sw, /gringolingo-v163/);
     assert.match(sw, /nunito-latin\.woff2/);
     assert.match(css, /font-family: 'Nunito'/);
     assert.match(css, /--fundo: #FFF8EF/);
@@ -52,6 +52,9 @@ describe('sistema visual 3.15', () => {
     assert.match(emoji, /height: 44px/);
     const foco = css.slice(css.indexOf('\n:focus-visible {'), css.indexOf('}', css.indexOf('\n:focus-visible {')));
     assert.match(foco, /outline: 3px solid var\(--foco\)/);
+    // Só o foco que o app põe no título, sem teclado, pode ficar sem anel.
+    const semAnel = [...css.matchAll(/([^{}]+)\{[^}]*outline: none/g)].map(m => m[1].replace(/\/\*[^]*?\*\//g, '').trim());
+    assert.deepEqual(semAnel, ['[tabindex="-1"]:focus:not(:focus-visible),\n[tabindex="-1"][data-sem-anel]:focus']);
     const progresso = css.slice(css.indexOf('\n.progresso {'), css.indexOf('}', css.indexOf('\n.progresso {')));
     assert.match(progresso, /height: 16px/);
     const card = css.slice(css.indexOf('\n.card {'), css.indexOf('}', css.indexOf('\n.card {')));

@@ -19,7 +19,7 @@ import { abrirIdioma, telaPerguntaDia } from './treinos-tecnico.js';
 import { pintarSombra, telaFrases, abrirPratica, definirSombraSessao } from './telas-frases.js';
 import { iniciarRevisao } from './telas-licao.js';
 import { iniciarVerbos } from './telas-revisao.js';
-import { filtroHub, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
+import { filtroHub, treinosAbertos, pintarListaHub, definirFiltroHub } from './hub-treinos.js';
 import { abrirTreino } from './mapa-treinos.js';
 
 export function cartaoAusencia() {
@@ -52,7 +52,7 @@ export function cartaoAusencia() {
 }
 
 export function cartaoPratica() {
-  const info = textoDaPratica(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
+  const info = textoDaPratica(estado.painel, diaLocalAgora(), treinosAbertos(), estado.stats);
   const comecar = info.id ? h('button', {
     class: 'btn btn-branco',
     type: 'button',
@@ -77,7 +77,7 @@ export function cartaoPratica() {
 }
 
 export function cartaoReforco() {
-  const info = textoDoReforco(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
+  const info = textoDoReforco(estado.painel, diaLocalAgora(), treinosAbertos(), estado.stats);
   const comecar = info.id ? h('button', {
     class: 'btn btn-branco',
     type: 'button',
@@ -102,7 +102,7 @@ export function cartaoReforco() {
 }
 
 export function cartaoRecado() {
-  const info = textoDoRecado(estado.painel, diaLocalAgora(), TREINOS, estado.stats);
+  const info = textoDoRecado(estado.painel, diaLocalAgora(), treinosAbertos(), estado.stats);
   const comecar = info.id ? h('button', {
     class: 'btn btn-branco',
     type: 'button',

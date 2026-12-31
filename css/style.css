@@ -1636,7 +1636,6 @@ button.conta-entrar {
   font-size: 18px;
   font-family: inherit;
   font-weight: 800;
-  outline: none;
   background: var(--superficie);
   color: var(--texto);
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -2790,9 +2789,8 @@ input.busca-dic::-webkit-search-cancel-button {
   outline-offset: 3px;
 }
 
-.entrada:focus,
-.entrada:focus-visible {
-  outline: none;
+/* O brilho azul sozinho tinha 2,4:1 de contraste: o anel do :focus-visible fica junto. */
+.entrada:focus {
   border-color: var(--azul);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--azul) 16%, transparent);
 }
@@ -3597,6 +3595,63 @@ button.caixa-treinavel:hover {
   box-shadow: 0 4px 0 var(--azul-esc);
 }
 
+/* As duas trilhas do hub: dia a dia e técnica. */
+.trilhas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.trilhas-opcao {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: var(--fonte-md);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.trilhas-opcao[aria-pressed="true"] {
+  border-color: var(--foco);
+  box-shadow: inset 0 0 0 1px var(--foco);
+}
+
+.offline-card .btn {
+  margin-top: 12px;
+}
+
+/* Aviso de parte que ainda não foi baixada. Fica acima da tela para aparecer em qualquer rolagem. */
+.aviso-parte {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+  border-radius: var(--raio-md);
+  box-shadow: 0 4px 0 var(--borda);
+}
+
+.aviso-parte p {
+  flex: 1 1 200px;
+  margin: 0;
+  font-weight: 700;
+}
+
 .aviso-versao:active {
   transform: translateX(-50%) translateY(4px);
   box-shadow: 0 4px 0 var(--borda);
@@ -4063,8 +4118,9 @@ button.caixa-treinavel:hover {
 }
 
 /* Foco programático das trocas de tela (focarTela): anunciado pelo leitor de
-   tela, sem desenhar anel em quem navega por toque/mouse. */
-[tabindex="-1"]:focus {
+   tela, sem desenhar anel em quem navega por toque/mouse. No teclado, o anel aparece. */
+[tabindex="-1"]:focus:not(:focus-visible),
+[tabindex="-1"][data-sem-anel]:focus {
   outline: none;
 }
 

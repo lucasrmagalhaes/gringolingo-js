@@ -2,11 +2,16 @@
 
 import { registrarMistura, registrarSotaque, registrarDesafioDia, registrarPasseio, resumoDesafio } from './game.js';
 import { sons, falarComLocale, falarTrechos } from './audio.js';
+import { faladasDaTrilha } from './hub.js';
 import { h } from './util.js';
+import { montarPasseio, decidirPasseio, ESPERA_RESPOSTA_MS, falasDaPergunta } from './briefing.js';
+import { SOTAQUES as CENAS_SOTAQUE, sotaquePorId, rotuloVoz, avaliarSotaque, textoDesafio, montarDesafio, avaliarDesafio } from './vaga.js';
 import { T, app, telaAtiva, intervaloRevisao, timerDeTela, recAtivo, pararReconhecimento, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva, definirRecAtivo, definirIntervaloRevisao } from './nucleo.js';
-import { topoVoltar, campoResposta, cartaoTutor, pintarFim, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
+import { campoResposta, cartaoTutor, pintarFim, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala, listarCena, rotuloCall, formatarMinuto } from './motor-cenas.js';
+import { trilhaAberta } from './hub-treinos.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let misturaSessao = null;
 export let sotaqueSessao = null;
@@ -14,6 +19,24 @@ export let desafioSessao = null;
 export let passeioSessao = null;
 let passeioGeracao = 0;
 let revisaoPrazo = 0;
+
+export function telasDePasseio() {
+  return {
+    passeio: telaPasseio,
+    sotaque: telaSotaques,
+    desafio: telaDesafio,
+    mistura: telaMisturas
+  };
+}
+
+export function rotasDePasseio() {
+  return {
+    mistura: () => (misturaSessao && !misturaSessao.concluido ? pintarMistura() : telaMisturas()),
+    sotaque: () => (sotaqueSessao && !sotaqueSessao.concluido ? pintarSotaque() : telaSotaques()),
+    desafio: () => (desafioSessao && !desafioSessao.concluido ? pintarDesafio() : telaDesafio()),
+    passeio: () => (passeioSessao && !passeioSessao.concluido ? pintarPasseio() : telaPasseio())
+  };
+}
 
 export function telaPasseio() {
   passeioSessao = null;
@@ -23,7 +46,7 @@ export function telaPasseio() {
   window.scrollTo(0, 0);
   definirTelaAtiva('passeio');
   registrarRota('passeio');
-  const cena = T.montarPasseio(diaLocalAgora());
+  const cena = montarPasseio(diaLocalAgora());
   app.innerHTML = '';
   app.append(
     topoVoltar('🚶 Só áudio', () => voltarTela(telaConversa)),
@@ -40,7 +63,7 @@ export function telaPasseio() {
 }
 
 function abrirPasseio() {
-  const cena = T.montarPasseio(diaLocalAgora());
+  const cena = montarPasseio(diaLocalAgora());
   if (!cena) return telaPasseio();
   descartarVoz();
   passeioSessao = {
@@ -81,7 +104,7 @@ function entregarPasseio(geracao, texto) {
   const sessao = passeioSessao;
   if (!sessao || sessao.fase === 'feedback' || sessao.concluido) return;
   const rodada = sessao.cena.rodadas[sessao.i];
-  const decidir = T.decidirPasseio(texto, rodada);
+  const decidir = decidirPasseio(texto, rodada);
   if (decidir.seguiu && decidir.aval) {
     sessao.notas.push(decidir.aval.nota);
     if (decidir.aval.ok) sessao.acertos += 1;
@@ -199,7 +222,7 @@ function escutarPasseio(geracao, entrada) {
     if (geracao !== passeioGeracao || telaAtiva !== 'passeio') return;
     if (!passeioSessao || passeioSessao.fase !== 'esperando') return;
     entregarPasseio(geracao, entrada.value.trim());
-  }, T.ESPERA_RESPOSTA_MS);
+  }, ESPERA_RESPOSTA_MS);
 }
 
 function lerPergunta(geracao, rodada) {
@@ -211,7 +234,7 @@ function lerPergunta(geracao, rodada) {
       pintarPasseio();
     }, 0);
   };
-  const falou = falarTrechos(T.falasDaPergunta(rodada), seguir);
+  const falou = falarTrechos(falasDaPergunta(rodada), seguir);
   timerDeTela(() => {
     if (geracao !== passeioGeracao || telaAtiva !== 'passeio') return;
     if (!passeioSessao || passeioSessao.fase !== 'lendo') return;
@@ -282,14 +305,14 @@ export function telaSotaques() {
     'sotaque',
     '🎧 Sotaques',
     'Ouça a voz do aparelho e escreva a frase. Americano, britânico e indiano. A frase modelo só aparece depois.',
-    T.CENAS_SOTAQUE,
+    CENAS_SOTAQUE,
     abrirSotaque,
     valor => { sotaqueSessao = valor; }
   );
 }
 
 function abrirSotaque(id) {
-  const cena = T.sotaquePorId(id);
+  const cena = sotaquePorId(id);
   if (!cena) return telaSotaques();
   descartarVoz();
   sotaqueSessao = novaCena(cena);
@@ -310,7 +333,7 @@ export function pintarSotaque() {
   const statusVoz = h('p', { class: 'ia-aviso', role: 'status' }, '');
   const ouvir = () => {
     const resultado = falarComLocale(rodada.melhor, cena.locale);
-    statusVoz.textContent = T.rotuloVoz(resultado, cena.locale);
+    statusVoz.textContent = rotuloVoz(resultado, cena.locale);
   };
   app.innerHTML = '';
   const miolo = [
@@ -353,7 +376,7 @@ export function pintarSotaque() {
     const enviar = async () => {
       if (!campo.entrada.value.trim() || sessao.feedback) return;
       await finalizarGravacao();
-      const aval = T.avaliarSotaque(rodada, campo.entrada.value);
+      const aval = avaliarSotaque(rodada, campo.entrada.value);
       sessao.notas.push(aval.nota);
       if (aval.ok) {
         sessao.acertos++;
@@ -390,7 +413,7 @@ export function telaDesafio() {
   app.innerHTML = '';
   app.append(
     topoVoltar('📅 Desafio do dia', () => voltarTela(telaConversa)),
-    h('p', { class: 'ia-aviso' }, T.textoDesafio(resumo) + ' A frase modelo só aparece depois. Recorde: ' + resumo.recorde + '.'),
+    h('p', { class: 'ia-aviso' }, textoDesafio(resumo) + ' A frase modelo só aparece depois. Recorde: ' + resumo.recorde + '.'),
     h('button', { class: 'btn btn-verde', type: 'button', onclick: abrirDesafio }, resumo.feito ? 'REPETIR' : 'COMEÇAR')
   );
   focarTela();
@@ -398,7 +421,7 @@ export function telaDesafio() {
 
 function abrirDesafio() {
   const resumo = resumoDesafio(diaLocalAgora());
-  const cena = T.montarDesafio(diaLocalAgora(), resumo.entrando);
+  const cena = montarDesafio(diaLocalAgora(), resumo.entrando);
   if (!cena) return telaDesafio();
   descartarVoz();
   desafioSessao = novaCena(cena);
@@ -410,7 +433,7 @@ export function pintarDesafio() {
     rota: 'desafio',
     aoLista: telaDesafio,
     repintar: pintarDesafio,
-    avaliar: T.avaliarDesafio,
+    avaliar: avaliarDesafio,
     rotulo: rotuloCall,
     aoConcluir: () => concluirCena(desafioSessao, registrarDesafioDia, {
       xpBase: 10,
@@ -430,7 +453,7 @@ export function telaMisturas() {
   window.scrollTo(0, 0);
   definirTelaAtiva('mistura');
   registrarRota('mistura');
-  const n = T.catalogoFaladas().length;
+  const n = faladasDaTrilha(T.catalogoFaladas(), trilhaAberta()).length;
   app.innerHTML = '';
   app.append(
     topoVoltar('⏱️ Três minutos', () => voltarTela(telaConversa)),
@@ -441,7 +464,7 @@ export function telaMisturas() {
 }
 
 function abrirMistura() {
-  const passos = T.montarRevisao(T.catalogoFaladas(), diaLocalAgora(), 8);
+  const passos = T.montarRevisao(faladasDaTrilha(T.catalogoFaladas(), trilhaAberta()), diaLocalAgora(), 8);
   if (!passos.length) return telaMisturas();
   descartarVoz();
   misturaSessao = novaCena({

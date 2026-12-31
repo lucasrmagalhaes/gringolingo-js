@@ -358,7 +358,7 @@ export function avaliarSabado(rodada, texto) {
 const FORA_SURPRESA = new Set(['surpresa', 'desafio', 'nivel', 'resumo', 'mes']);
 
 export function poolSurpresa(treinos) {
-  return (Array.isArray(treinos) ? treinos : []).filter(t => t && t.id && t.stat && !FORA_SURPRESA.has(t.id));
+  return (Array.isArray(treinos) ? treinos : []).filter(t => t && t.id && t.stat && t.trilha !== 'tecnica' && !FORA_SURPRESA.has(t.id));
 }
 
 export function treinoDoDia(treinos, diaIso) {

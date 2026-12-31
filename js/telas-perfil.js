@@ -11,14 +11,13 @@ import { h } from './util.js';
 import { provedoresDaConta } from './nuvem.js';
 import { compartilharCard } from './compartilhar.js';
 import { app, usuarioEmail, telaAtiva, temGoogle, provedores, timerLembrete, timerDeTela, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, botaoTema, calar, definirTelaAtiva, definirProvedores, definirSessao, definirTimerLembrete } from './nucleo.js';
-import { chipSync, topoVoltar } from './fala-comum.js';
-import { cartaoSobre } from './telas-sistema.js';
+import { cartaoSobre, cartaoOffline } from './telas-sistema.js';
 import { atualizarItensExtras } from './telas-dicionario.js';
 import { telaExercicio } from './telas-licao.js';
 import { iniciarPontosFracos, iniciarCaixa } from './telas-revisao.js';
 import { checarGoogle, cartaoConta } from './telas-conta.js';
-import { cartaoIa } from './telas-conversa.js';
 import { telaInicial } from './telas-inicio.js';
+import { chipSync, topoVoltar, cartaoIa } from './telas-atalhos.js';
 
 export function telaPerfil() {
   limparTela();
@@ -110,6 +109,7 @@ export function telaPerfil() {
     cartaoFonte(),
     noAppAndroid ? '' : cartaoIa(),
     cartaoLembrete(),
+    cartaoOffline(),
     cartaoBackup(),
     cartaoCompartilhar(),
     cartaoConta(),

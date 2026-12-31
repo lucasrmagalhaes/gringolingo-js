@@ -5,7 +5,7 @@ import { FRASES, itemDaFrase } from './frases.js';
 import { nivelValido, rankNivel, diasDaSemana } from './fluencia.js';
 import { contarFaladas } from './opiniao.js';
 import { frasesDoDesafio } from './vaga.js';
-import { grupoDoTipo, segundosDaFala, somarSemana, GRUPOS, METAS_MINUTOS } from './semana.js';
+import { grupoDoTipo, segundosDaFala, somarSemana, GRUPOS, METAS_MINUTOS } from './semana-base.js';
 import { TREINOS } from './hub.js';
 import { treinoDoDia } from './facil.js';
 

@@ -1,36 +1,87 @@
 // Base de todas as telas: histórico, limpeza, tema, foco, carga dos treinos e o estado que várias telas escrevem.
 
 import { temTts } from './audio.js';
-import { h } from './util.js';
+import { h, importar } from './util.js';
 import { repintarTelaAtual } from './telas-conta.js';
 import { telaInicial } from './telas-inicio.js';
+import { registrar } from './erros.js';
 
 export let T = null;
-let treinosProntos = false;
 let cargaTreino = null;
 
 export function carregarTreinos() {
   if (cargaTreino) return cargaTreino;
-  cargaTreino = import('./modulos-treino.js').then(m => {
+  cargaTreino = importar('./modulos-treino.js').then(m => {
     T = m;
-    treinosProntos = true;
   }).catch(erro => {
     cargaTreino = null;
-    const el = document.getElementById('app');
-    if (el) {
-      let aviso = document.getElementById('aviso-treino');
-      if (!aviso) {
-        aviso = document.createElement('p');
-        aviso.id = 'aviso-treino';
-        aviso.className = 'aviso-fala';
-        aviso.setAttribute('role', 'status');
-        el.prepend(aviso);
-      }
-      aviso.textContent = 'Não consegui abrir o treino. Tente de novo.';
-    }
     throw erro;
   });
   return cargaTreino;
+}
+
+// Telas que só são baixadas quando alguém abre. A tela inicial e as lições não entram aqui.
+const TELAS_TARDIAS = {
+  telaConversa: () => importar('./telas-conversa.js'),
+  telaParceiro: () => importar('./telas-conversa.js'),
+  telaPronuncia: () => importar('./telas-ouvir.js'),
+  abrirFala: () => importar('./telas-frases.js'),
+  telaPainel: () => importar('./telas-painel.js'),
+  telaNivel: () => importar('./treinos-fluencia.js'),
+  telaRapidos: () => importar('./treinos-opiniao.js'),
+  telaPerguntaDia: () => importar('./treinos-tecnico.js'),
+  telaDeslizes: () => importar('./treinos-tecnico.js')
+};
+
+let pedidoDeTela = 0;
+
+function fecharAvisoDeParte() {
+  document.getElementById('aviso-parte')?.remove();
+}
+
+function avisarParte(texto, recarregar) {
+  fecharAvisoDeParte();
+  document.body.append(h('div', { id: 'aviso-parte', class: 'aviso-parte', role: 'status' },
+    h('p', {}, texto),
+    recarregar ? h('button', { class: 'btn btn-branco btn-compacto', type: 'button', onclick: () => location.reload() }, 'RECARREGAR') : '',
+    h('button', { class: 'btn btn-branco btn-compacto', type: 'button', onclick: fecharAvisoDeParte }, 'FECHAR')
+  ));
+}
+
+function avisarParteAusente(erro) {
+  registrar(erro, 'parte');
+  if (navigator.onLine === false) {
+    avisarParte('Esta parte ainda não está neste aparelho. Conecte à internet para abrir pela primeira vez.', false);
+  } else {
+    avisarParte('Não consegui baixar esta parte. Confira a internet e tente de novo.', true);
+  }
+}
+
+// Busca a tela e abre. Se a pessoa for para outro lugar antes de chegar, o pedido é esquecido.
+export async function abrirDepois(buscar, args = []) {
+  const meu = ++pedidoDeTela;
+  const daqui = telaAtiva;
+  const aindaVale = () => meu === pedidoDeTela && daqui === telaAtiva;
+  fecharAvisoDeParte();
+  const espera = setTimeout(() => {
+    if (aindaVale()) avisarParte('Abrindo…', false);
+  }, 400);
+  let tela = null;
+  try {
+    tela = await buscar();
+  } catch (erro) {
+    if (aindaVale()) avisarParteAusente(erro);
+    return;
+  } finally {
+    clearTimeout(espera);
+  }
+  if (!aindaVale()) return;
+  fecharAvisoDeParte();
+  if (typeof tela === 'function') tela(...args);
+}
+
+export function abrirTela(nome, ...args) {
+  return abrirDepois(async () => (await TELAS_TARDIAS[nome]())[nome], args);
 }
 
 export const app = document.getElementById('app');
@@ -71,6 +122,17 @@ export function timerDeTela(fn, ms) {
 }
 
 export let recAtivo = null;
+
+// Quem grava deixa aqui como soltar o microfone, para a tela inicial não depender das telas de fala.
+let soltarGravacao = null;
+
+export function definirSoltarGravacao(valor) {
+  soltarGravacao = valor;
+}
+
+export function pararGravacao() {
+  soltarGravacao?.();
+}
 
 export function pararReconhecimento() {
   const rec = recAtivo;
@@ -209,10 +271,20 @@ export async function aoVoltarDoNavegador(e) {
   }
   if (telaAtiva === 'licao' && temTts) speechSynthesis.cancel();
   const nome = e.state?.tela;
-  const leves = new Set(['inicial', 'perfil', 'dicionario', 'vocabulario', 'login', 'privacidade', 'novidades', 'debug', 'licao', 'resultado']);
-  if (nome && !leves.has(nome)) await carregarTreinos().catch(() => {});
-  const render = TELAS_POR_NOME[nome] ?? telaInicial;
-  render();
+  const meu = ++pedidoDeTela;
+  fecharAvisoDeParte();
+  let render = TELAS_POR_NOME[nome] ?? null;
+  let falta = null;
+  if (!render && nome && nome !== 'licao') {
+    try {
+      render = await (await importar('./mapa-treinos.js')).rotaDoTreino(nome);
+    } catch (erro) {
+      falta = erro;
+    }
+    if (meu !== pedidoDeTela) return;
+  }
+  (render ?? telaInicial)();
+  if (falta) avisarParteAusente(falta);
 }
 
 export function diaLocalAgora() {
@@ -254,6 +326,8 @@ export function focarTela() {
   const alvo = app.querySelector('[data-foco]') || app.querySelector('h1, .enunciado, .logo, .nivel-titulo');
   if (!alvo) return;
   alvo.setAttribute('tabindex', '-1');
+  // Na abertura ninguém tocou em nada ainda, e o navegador mostraria o anel à toa.
+  alvo.toggleAttribute('data-sem-anel', navigator.userActivation?.hasBeenActive === false);
   alvo.focus({ preventScroll: true });
 }
 

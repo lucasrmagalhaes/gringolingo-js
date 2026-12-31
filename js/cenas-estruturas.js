@@ -1,7 +1,13 @@
 // Cenas de estruturas e CRDT, do bloom ao causal.
 
 import { registrarBloom, registrarCuco, registrarEsboco, registrarMerkle, registrarRadix, registrarTrie, registrarGossip, registrarPhi, registrarAccrual, registrarHint, registrarVacuum, registrarFreeze, registrarBitmap, registrarRoaring, registrarHyper, registrarCrdt, registrarLww, registrarOrset, registrarVector, registrarDot, registrarCausal } from './game.js';
-import { T } from './nucleo.js';
+import { BLOOMS, bloomPorId, avaliarBloom, CUCOS, cucoPorId, avaliarCuco, ESBOCOS, esbocoPorId, avaliarEsboco } from './bloom.js';
+import { MERKLES, merklePorId, avaliarMerkle, RADIXES, radixPorId, avaliarRadix, TRIES, triePorId, avaliarTrie } from './merkle.js';
+import { GOSSIPS, gossipPorId, avaliarGossip, PHIS, phiPorId, avaliarPhi, ACCRUALS, accrualPorId, avaliarAccrual } from './gossip.js';
+import { HINTS, hintPorId, avaliarHint, VACUUMS, vacuumPorId, avaliarVacuum, FREEZES, freezePorId, avaliarFreeze } from './hint.js';
+import { BITMAPS, bitmapPorId, avaliarBitmap, ROARINGS, roaringPorId, avaliarRoaring, HYPERS, hyperPorId, avaliarHyper } from './bitmap.js';
+import { CRDTS, crdtPorId, avaliarCrdt, LWWS, lwwPorId, avaliarLww, ORSETS, orsetPorId, avaliarOrset } from './crdt.js';
+import { VECTORS, vectorPorId, avaliarVector, DOTS, dotPorId, avaliarDot, CAUSALS, causalPorId, avaliarCausal } from './vector.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaBlooms() {
@@ -9,14 +15,14 @@ export function telaBlooms() {
     'bloom',
     '🌸 O bloom',
     subCena('marca e segue'),
-    T.BLOOMS,
+    BLOOMS,
     abrirBloom,
     valor => { bloomSessao = valor; }
   );
 }
 
 function abrirBloom(id) {
-  abrirCenaLista(id, T.bloomPorId, cena => { bloomSessao = cena; }, pintarBloom, telaBlooms);
+  abrirCenaLista(id, bloomPorId, cena => { bloomSessao = cena; }, pintarBloom, telaBlooms);
 }
 
 export function pintarBloom() {
@@ -24,7 +30,7 @@ export function pintarBloom() {
     rota: 'bloom',
     aoLista: telaBlooms,
     repintar: pintarBloom,
-    avaliar: T.avaliarBloom,
+    avaliar: avaliarBloom,
     registrar: registrarBloom,
     tituloFim: 'Bloom no alvo!'
   });
@@ -35,14 +41,14 @@ export function telaCucos() {
     'cuco',
     '🪺 O cuco',
     subCena('move e segue'),
-    T.CUCOS,
+    CUCOS,
     abrirCuco,
     valor => { cucoSessao = valor; }
   );
 }
 
 function abrirCuco(id) {
-  abrirCenaLista(id, T.cucoPorId, cena => { cucoSessao = cena; }, pintarCuco, telaCucos);
+  abrirCenaLista(id, cucoPorId, cena => { cucoSessao = cena; }, pintarCuco, telaCucos);
 }
 
 export function pintarCuco() {
@@ -50,7 +56,7 @@ export function pintarCuco() {
     rota: 'cuco',
     aoLista: telaCucos,
     repintar: pintarCuco,
-    avaliar: T.avaliarCuco,
+    avaliar: avaliarCuco,
     registrar: registrarCuco,
     tituloFim: 'Cuco no alvo!'
   });
@@ -61,14 +67,14 @@ export function telaEsbocos() {
     'esboco',
     '✏️ O esboço',
     subCena('conta e segue'),
-    T.ESBOCOS,
+    ESBOCOS,
     abrirEsboco,
     valor => { esbocoSessao = valor; }
   );
 }
 
 function abrirEsboco(id) {
-  abrirCenaLista(id, T.esbocoPorId, cena => { esbocoSessao = cena; }, pintarEsboco, telaEsbocos);
+  abrirCenaLista(id, esbocoPorId, cena => { esbocoSessao = cena; }, pintarEsboco, telaEsbocos);
 }
 
 export function pintarEsboco() {
@@ -76,7 +82,7 @@ export function pintarEsboco() {
     rota: 'esboco',
     aoLista: telaEsbocos,
     repintar: pintarEsboco,
-    avaliar: T.avaliarEsboco,
+    avaliar: avaliarEsboco,
     registrar: registrarEsboco,
     tituloFim: 'Esboço no alvo!'
   });
@@ -87,14 +93,14 @@ export function telaMerkles() {
     'merkle',
     '🌳 O merkle',
     subCena('sela e segue'),
-    T.MERKLES,
+    MERKLES,
     abrirMerkle,
     valor => { merkleSessao = valor; }
   );
 }
 
 function abrirMerkle(id) {
-  abrirCenaLista(id, T.merklePorId, cena => { merkleSessao = cena; }, pintarMerkle, telaMerkles);
+  abrirCenaLista(id, merklePorId, cena => { merkleSessao = cena; }, pintarMerkle, telaMerkles);
 }
 
 export function pintarMerkle() {
@@ -102,7 +108,7 @@ export function pintarMerkle() {
     rota: 'merkle',
     aoLista: telaMerkles,
     repintar: pintarMerkle,
-    avaliar: T.avaliarMerkle,
+    avaliar: avaliarMerkle,
     registrar: registrarMerkle,
     tituloFim: 'Merkle no alvo!'
   });
@@ -113,14 +119,14 @@ export function telaRadixes() {
     'radix',
     '✂️ O radix',
     subCena('corta e segue'),
-    T.RADIXES,
+    RADIXES,
     abrirRadix,
     valor => { radixSessao = valor; }
   );
 }
 
 function abrirRadix(id) {
-  abrirCenaLista(id, T.radixPorId, cena => { radixSessao = cena; }, pintarRadix, telaRadixes);
+  abrirCenaLista(id, radixPorId, cena => { radixSessao = cena; }, pintarRadix, telaRadixes);
 }
 
 export function pintarRadix() {
@@ -128,7 +134,7 @@ export function pintarRadix() {
     rota: 'radix',
     aoLista: telaRadixes,
     repintar: pintarRadix,
-    avaliar: T.avaliarRadix,
+    avaliar: avaliarRadix,
     registrar: registrarRadix,
     tituloFim: 'Radix no alvo!'
   });
@@ -139,14 +145,14 @@ export function telaTries() {
     'trie',
     '🔤 O trie',
     subCena('guarda e segue'),
-    T.TRIES,
+    TRIES,
     abrirTrie,
     valor => { trieSessao = valor; }
   );
 }
 
 function abrirTrie(id) {
-  abrirCenaLista(id, T.triePorId, cena => { trieSessao = cena; }, pintarTrie, telaTries);
+  abrirCenaLista(id, triePorId, cena => { trieSessao = cena; }, pintarTrie, telaTries);
 }
 
 export function pintarTrie() {
@@ -154,7 +160,7 @@ export function pintarTrie() {
     rota: 'trie',
     aoLista: telaTries,
     repintar: pintarTrie,
-    avaliar: T.avaliarTrie,
+    avaliar: avaliarTrie,
     registrar: registrarTrie,
     tituloFim: 'Trie no alvo!'
   });
@@ -165,14 +171,14 @@ export function telaGossips() {
     'gossip',
     '📣 O gossip',
     subCena('troca e segue'),
-    T.GOSSIPS,
+    GOSSIPS,
     abrirGossip,
     valor => { gossipSessao = valor; }
   );
 }
 
 function abrirGossip(id) {
-  abrirCenaLista(id, T.gossipPorId, cena => { gossipSessao = cena; }, pintarGossip, telaGossips);
+  abrirCenaLista(id, gossipPorId, cena => { gossipSessao = cena; }, pintarGossip, telaGossips);
 }
 
 export function pintarGossip() {
@@ -180,7 +186,7 @@ export function pintarGossip() {
     rota: 'gossip',
     aoLista: telaGossips,
     repintar: pintarGossip,
-    avaliar: T.avaliarGossip,
+    avaliar: avaliarGossip,
     registrar: registrarGossip,
     tituloFim: 'Gossip no alvo!'
   });
@@ -191,14 +197,14 @@ export function telaPhis() {
     'phi',
     '📉 O phi',
     subCena('sobe e segue'),
-    T.PHIS,
+    PHIS,
     abrirPhi,
     valor => { phiSessao = valor; }
   );
 }
 
 function abrirPhi(id) {
-  abrirCenaLista(id, T.phiPorId, cena => { phiSessao = cena; }, pintarPhi, telaPhis);
+  abrirCenaLista(id, phiPorId, cena => { phiSessao = cena; }, pintarPhi, telaPhis);
 }
 
 export function pintarPhi() {
@@ -206,7 +212,7 @@ export function pintarPhi() {
     rota: 'phi',
     aoLista: telaPhis,
     repintar: pintarPhi,
-    avaliar: T.avaliarPhi,
+    avaliar: avaliarPhi,
     registrar: registrarPhi,
     tituloFim: 'Phi no alvo!'
   });
@@ -217,14 +223,14 @@ export function telaAccruals() {
     'accrual',
     '🧺 O accrual',
     subCena('soma e segue'),
-    T.ACCRUALS,
+    ACCRUALS,
     abrirAccrual,
     valor => { accrualSessao = valor; }
   );
 }
 
 function abrirAccrual(id) {
-  abrirCenaLista(id, T.accrualPorId, cena => { accrualSessao = cena; }, pintarAccrual, telaAccruals);
+  abrirCenaLista(id, accrualPorId, cena => { accrualSessao = cena; }, pintarAccrual, telaAccruals);
 }
 
 export function pintarAccrual() {
@@ -232,7 +238,7 @@ export function pintarAccrual() {
     rota: 'accrual',
     aoLista: telaAccruals,
     repintar: pintarAccrual,
-    avaliar: T.avaliarAccrual,
+    avaliar: avaliarAccrual,
     registrar: registrarAccrual,
     tituloFim: 'Accrual no alvo!'
   });
@@ -243,14 +249,14 @@ export function telaHints() {
     'hint',
     '🔖 O hint',
     subCena('aponta e segue'),
-    T.HINTS,
+    HINTS,
     abrirHint,
     valor => { hintSessao = valor; }
   );
 }
 
 function abrirHint(id) {
-  abrirCenaLista(id, T.hintPorId, cena => { hintSessao = cena; }, pintarHint, telaHints);
+  abrirCenaLista(id, hintPorId, cena => { hintSessao = cena; }, pintarHint, telaHints);
 }
 
 export function pintarHint() {
@@ -258,7 +264,7 @@ export function pintarHint() {
     rota: 'hint',
     aoLista: telaHints,
     repintar: pintarHint,
-    avaliar: T.avaliarHint,
+    avaliar: avaliarHint,
     registrar: registrarHint,
     tituloFim: 'Hint no alvo!'
   });
@@ -269,14 +275,14 @@ export function telaVacuums() {
     'vacuum',
     '🧹 O vacuum',
     subCena('limpa e segue'),
-    T.VACUUMS,
+    VACUUMS,
     abrirVacuum,
     valor => { vacuumSessao = valor; }
   );
 }
 
 function abrirVacuum(id) {
-  abrirCenaLista(id, T.vacuumPorId, cena => { vacuumSessao = cena; }, pintarVacuum, telaVacuums);
+  abrirCenaLista(id, vacuumPorId, cena => { vacuumSessao = cena; }, pintarVacuum, telaVacuums);
 }
 
 export function pintarVacuum() {
@@ -284,7 +290,7 @@ export function pintarVacuum() {
     rota: 'vacuum',
     aoLista: telaVacuums,
     repintar: pintarVacuum,
-    avaliar: T.avaliarVacuum,
+    avaliar: avaliarVacuum,
     registrar: registrarVacuum,
     tituloFim: 'Vacuum no alvo!'
   });
@@ -295,14 +301,14 @@ export function telaFreezes() {
     'freeze',
     '🧊 O freeze',
     subCena('trava e segue'),
-    T.FREEZES,
+    FREEZES,
     abrirFreeze,
     valor => { freezeSessao = valor; }
   );
 }
 
 function abrirFreeze(id) {
-  abrirCenaLista(id, T.freezePorId, cena => { freezeSessao = cena; }, pintarFreeze, telaFreezes);
+  abrirCenaLista(id, freezePorId, cena => { freezeSessao = cena; }, pintarFreeze, telaFreezes);
 }
 
 export function pintarFreeze() {
@@ -310,7 +316,7 @@ export function pintarFreeze() {
     rota: 'freeze',
     aoLista: telaFreezes,
     repintar: pintarFreeze,
-    avaliar: T.avaliarFreeze,
+    avaliar: avaliarFreeze,
     registrar: registrarFreeze,
     tituloFim: 'Freeze no alvo!'
   });
@@ -321,14 +327,14 @@ export function telaBitmaps() {
     'bitmap',
     '🗺️ O bitmap',
     subCena('marca e segue'),
-    T.BITMAPS,
+    BITMAPS,
     abrirBitmap,
     valor => { bitmapSessao = valor; }
   );
 }
 
 function abrirBitmap(id) {
-  abrirCenaLista(id, T.bitmapPorId, cena => { bitmapSessao = cena; }, pintarBitmap, telaBitmaps);
+  abrirCenaLista(id, bitmapPorId, cena => { bitmapSessao = cena; }, pintarBitmap, telaBitmaps);
 }
 
 export function pintarBitmap() {
@@ -336,7 +342,7 @@ export function pintarBitmap() {
     rota: 'bitmap',
     aoLista: telaBitmaps,
     repintar: pintarBitmap,
-    avaliar: T.avaliarBitmap,
+    avaliar: avaliarBitmap,
     registrar: registrarBitmap,
     tituloFim: 'Bitmap no alvo!'
   });
@@ -347,14 +353,14 @@ export function telaRoarings() {
     'roaring',
     '🦁 O roaring',
     subCena('junta e segue'),
-    T.ROARINGS,
+    ROARINGS,
     abrirRoaring,
     valor => { roaringSessao = valor; }
   );
 }
 
 function abrirRoaring(id) {
-  abrirCenaLista(id, T.roaringPorId, cena => { roaringSessao = cena; }, pintarRoaring, telaRoarings);
+  abrirCenaLista(id, roaringPorId, cena => { roaringSessao = cena; }, pintarRoaring, telaRoarings);
 }
 
 export function pintarRoaring() {
@@ -362,7 +368,7 @@ export function pintarRoaring() {
     rota: 'roaring',
     aoLista: telaRoarings,
     repintar: pintarRoaring,
-    avaliar: T.avaliarRoaring,
+    avaliar: avaliarRoaring,
     registrar: registrarRoaring,
     tituloFim: 'Roaring no alvo!'
   });
@@ -373,14 +379,14 @@ export function telaHypers() {
     'hyper',
     '🧮 O hyper',
     subCena('estima e segue'),
-    T.HYPERS,
+    HYPERS,
     abrirHyper,
     valor => { hyperSessao = valor; }
   );
 }
 
 function abrirHyper(id) {
-  abrirCenaLista(id, T.hyperPorId, cena => { hyperSessao = cena; }, pintarHyper, telaHypers);
+  abrirCenaLista(id, hyperPorId, cena => { hyperSessao = cena; }, pintarHyper, telaHypers);
 }
 
 export function pintarHyper() {
@@ -388,7 +394,7 @@ export function pintarHyper() {
     rota: 'hyper',
     aoLista: telaHypers,
     repintar: pintarHyper,
-    avaliar: T.avaliarHyper,
+    avaliar: avaliarHyper,
     registrar: registrarHyper,
     tituloFim: 'Hyper no alvo!'
   });
@@ -399,14 +405,14 @@ export function telaCrdts() {
     'crdt',
     '🔀 O crdt',
     subCena('junta e segue'),
-    T.CRDTS,
+    CRDTS,
     abrirCrdt,
     valor => { crdtSessao = valor; }
   );
 }
 
 function abrirCrdt(id) {
-  abrirCenaLista(id, T.crdtPorId, cena => { crdtSessao = cena; }, pintarCrdt, telaCrdts);
+  abrirCenaLista(id, crdtPorId, cena => { crdtSessao = cena; }, pintarCrdt, telaCrdts);
 }
 
 export function pintarCrdt() {
@@ -414,7 +420,7 @@ export function pintarCrdt() {
     rota: 'crdt',
     aoLista: telaCrdts,
     repintar: pintarCrdt,
-    avaliar: T.avaliarCrdt,
+    avaliar: avaliarCrdt,
     registrar: registrarCrdt,
     tituloFim: 'Crdt no alvo!'
   });
@@ -425,14 +431,14 @@ export function telaLwws() {
     'lww',
     '🕰️ O lww',
     subCena('vence e segue'),
-    T.LWWS,
+    LWWS,
     abrirLww,
     valor => { lwwSessao = valor; }
   );
 }
 
 function abrirLww(id) {
-  abrirCenaLista(id, T.lwwPorId, cena => { lwwSessao = cena; }, pintarLww, telaLwws);
+  abrirCenaLista(id, lwwPorId, cena => { lwwSessao = cena; }, pintarLww, telaLwws);
 }
 
 export function pintarLww() {
@@ -440,7 +446,7 @@ export function pintarLww() {
     rota: 'lww',
     aoLista: telaLwws,
     repintar: pintarLww,
-    avaliar: T.avaliarLww,
+    avaliar: avaliarLww,
     registrar: registrarLww,
     tituloFim: 'Lww no alvo!'
   });
@@ -451,14 +457,14 @@ export function telaOrsets() {
     'orset',
     '📦 O orset',
     subCena('guarda e segue'),
-    T.ORSETS,
+    ORSETS,
     abrirOrset,
     valor => { orsetSessao = valor; }
   );
 }
 
 function abrirOrset(id) {
-  abrirCenaLista(id, T.orsetPorId, cena => { orsetSessao = cena; }, pintarOrset, telaOrsets);
+  abrirCenaLista(id, orsetPorId, cena => { orsetSessao = cena; }, pintarOrset, telaOrsets);
 }
 
 export function pintarOrset() {
@@ -466,7 +472,7 @@ export function pintarOrset() {
     rota: 'orset',
     aoLista: telaOrsets,
     repintar: pintarOrset,
-    avaliar: T.avaliarOrset,
+    avaliar: avaliarOrset,
     registrar: registrarOrset,
     tituloFim: 'Orset no alvo!'
   });
@@ -477,14 +483,14 @@ export function telaVectors() {
     'vector',
     '🧭 O vector',
     subCena('marca e segue'),
-    T.VECTORS,
+    VECTORS,
     abrirVector,
     valor => { vectorSessao = valor; }
   );
 }
 
 function abrirVector(id) {
-  abrirCenaLista(id, T.vectorPorId, cena => { vectorSessao = cena; }, pintarVector, telaVectors);
+  abrirCenaLista(id, vectorPorId, cena => { vectorSessao = cena; }, pintarVector, telaVectors);
 }
 
 export function pintarVector() {
@@ -492,7 +498,7 @@ export function pintarVector() {
     rota: 'vector',
     aoLista: telaVectors,
     repintar: pintarVector,
-    avaliar: T.avaliarVector,
+    avaliar: avaliarVector,
     registrar: registrarVector,
     tituloFim: 'Vector no alvo!'
   });
@@ -503,14 +509,14 @@ export function telaDots() {
     'dot',
     '⚫ O dot',
     subCena('nomeia e segue'),
-    T.DOTS,
+    DOTS,
     abrirDot,
     valor => { dotSessao = valor; }
   );
 }
 
 function abrirDot(id) {
-  abrirCenaLista(id, T.dotPorId, cena => { dotSessao = cena; }, pintarDot, telaDots);
+  abrirCenaLista(id, dotPorId, cena => { dotSessao = cena; }, pintarDot, telaDots);
 }
 
 export function pintarDot() {
@@ -518,7 +524,7 @@ export function pintarDot() {
     rota: 'dot',
     aoLista: telaDots,
     repintar: pintarDot,
-    avaliar: T.avaliarDot,
+    avaliar: avaliarDot,
     registrar: registrarDot,
     tituloFim: 'Dot no alvo!'
   });
@@ -529,14 +535,14 @@ export function telaCausals() {
     'causal',
     '🔗 O causal',
     subCena('chega e segue'),
-    T.CAUSALS,
+    CAUSALS,
     abrirCausal,
     valor => { causalSessao = valor; }
   );
 }
 
 function abrirCausal(id) {
-  abrirCenaLista(id, T.causalPorId, cena => { causalSessao = cena; }, pintarCausal, telaCausals);
+  abrirCenaLista(id, causalPorId, cena => { causalSessao = cena; }, pintarCausal, telaCausals);
 }
 
 export function pintarCausal() {
@@ -544,7 +550,7 @@ export function pintarCausal() {
     rota: 'causal',
     aoLista: telaCausals,
     repintar: pintarCausal,
-    avaliar: T.avaliarCausal,
+    avaliar: avaliarCausal,
     registrar: registrarCausal,
     tituloFim: 'Causal no alvo!'
   });
@@ -571,3 +577,55 @@ export let orsetSessao = null;
 export let vectorSessao = null;
 export let dotSessao = null;
 export let causalSessao = null;
+
+export function telasDeEstruturas() {
+  return {
+    bloom: telaBlooms,
+    cuco: telaCucos,
+    esboco: telaEsbocos,
+    merkle: telaMerkles,
+    radix: telaRadixes,
+    trie: telaTries,
+    gossip: telaGossips,
+    phi: telaPhis,
+    accrual: telaAccruals,
+    hint: telaHints,
+    vacuum: telaVacuums,
+    freeze: telaFreezes,
+    bitmap: telaBitmaps,
+    roaring: telaRoarings,
+    hyper: telaHypers,
+    crdt: telaCrdts,
+    lww: telaLwws,
+    orset: telaOrsets,
+    vector: telaVectors,
+    dot: telaDots,
+    causal: telaCausals
+  };
+}
+
+export function rotasDeEstruturas() {
+  return {
+    bloom: () => (bloomSessao && !bloomSessao.concluido ? pintarBloom() : telaBlooms()),
+    cuco: () => (cucoSessao && !cucoSessao.concluido ? pintarCuco() : telaCucos()),
+    esboco: () => (esbocoSessao && !esbocoSessao.concluido ? pintarEsboco() : telaEsbocos()),
+    merkle: () => (merkleSessao && !merkleSessao.concluido ? pintarMerkle() : telaMerkles()),
+    radix: () => (radixSessao && !radixSessao.concluido ? pintarRadix() : telaRadixes()),
+    trie: () => (trieSessao && !trieSessao.concluido ? pintarTrie() : telaTries()),
+    gossip: () => (gossipSessao && !gossipSessao.concluido ? pintarGossip() : telaGossips()),
+    phi: () => (phiSessao && !phiSessao.concluido ? pintarPhi() : telaPhis()),
+    accrual: () => (accrualSessao && !accrualSessao.concluido ? pintarAccrual() : telaAccruals()),
+    hint: () => (hintSessao && !hintSessao.concluido ? pintarHint() : telaHints()),
+    vacuum: () => (vacuumSessao && !vacuumSessao.concluido ? pintarVacuum() : telaVacuums()),
+    freeze: () => (freezeSessao && !freezeSessao.concluido ? pintarFreeze() : telaFreezes()),
+    bitmap: () => (bitmapSessao && !bitmapSessao.concluido ? pintarBitmap() : telaBitmaps()),
+    roaring: () => (roaringSessao && !roaringSessao.concluido ? pintarRoaring() : telaRoarings()),
+    hyper: () => (hyperSessao && !hyperSessao.concluido ? pintarHyper() : telaHypers()),
+    crdt: () => (crdtSessao && !crdtSessao.concluido ? pintarCrdt() : telaCrdts()),
+    lww: () => (lwwSessao && !lwwSessao.concluido ? pintarLww() : telaLwws()),
+    orset: () => (orsetSessao && !orsetSessao.concluido ? pintarOrset() : telaOrsets()),
+    vector: () => (vectorSessao && !vectorSessao.concluido ? pintarVector() : telaVectors()),
+    dot: () => (dotSessao && !dotSessao.concluido ? pintarDot() : telaDots()),
+    causal: () => (causalSessao && !causalSessao.concluido ? pintarCausal() : telaCausals())
+  };
+}

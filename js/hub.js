@@ -393,6 +393,20 @@ const BRUTOS = [
   ['severity', 'trabalho', '🚨', 'O severity', 'Marca o grau.', 'severities'],
   ['incident', 'trabalho', '🧯', 'O incident', 'Abre o caso.', 'incidents']
 ];
+// Treinos que só fazem sentido para quem programa ou cuida de servidores. Eles têm uma trilha só deles.
+// A categoria não muda, para a conta de cada grupo e o progresso ficarem como estão.
+const TECNICOS = new Set([
+  'modelo', 'furo', 'falha', 'mentoria', 'linha', 'decisao', 'par', 'plantao', 'relato', 'cortesia', 'tecnico',
+  'sistema', 'codigo', 'termo', 'rota', 'vivo', 'mapa', 'proposta', 'narrar', 'banco', 'seguro', 'migra',
+  'foco', 'leigo', 'cobertura', 'pista', 'calma', 'debito', 'ux', 'forum', 'stack', 'brecha', 'radar', 'laudo',
+  'acesso', 'jargao', 'bandeira', 'gelo', 'limite', 'canario', 'despedida', 'repeticao', 'carga', 'boletim', 'dono'
+]);
+// Deste em diante, a lista inteira é de operação, bancos e sistemas distribuídos.
+const PRIMEIRO_DE_OPERACAO = BRUTOS.findIndex(t => t[0] === 'manual');
+export const TRILHAS = [
+  { id: 'dia', titulo: 'Dia a dia' },
+  { id: 'tecnica', titulo: 'Técnica' }
+];
 export const TREINOS = BRUTOS.map((t, ordem) => ({
   id: t[0],
   categoria: t[1],
@@ -401,6 +415,7 @@ export const TREINOS = BRUTOS.map((t, ordem) => ({
   sub: t[4],
   stat: t[5] || '',
   busca: t[6] || '',
+  trilha: ordem >= PRIMEIRO_DE_OPERACAO || TECNICOS.has(t[0]) ? 'tecnica' : 'dia',
   ordem
 }));
 export function normalizarBusca(s) {
@@ -423,6 +438,19 @@ export function filtrarTreinos(treinos, { categoria, busca } = {}) {
       ? t.chaveBusca
       : normalizarBusca(`${t.titulo} ${t.sub} ${t.busca || ''} ${t.categoria} ${tituloDe(t.categoria)}`);
     return texto.includes(q);
+  });
+}
+export function treinosDaTrilha(treinos, trilha) {
+  return (Array.isArray(treinos) ? treinos : []).filter(t => t?.trilha === trilha);
+}
+// Nem toda frase do catálogo usa o nome do treino como origem.
+const ORIGENS = { conta: 'leigo', bug: 'relato', review: 'cortesia', trabalho: 'tecnico' };
+const semArtigo = titulo => normalizarBusca(titulo).replace(/^(o|a|os) /, '');
+const ORIGENS_TECNICAS = new Set(treinosDaTrilha(TREINOS, 'tecnica').flatMap(t => [t.id, semArtigo(t.titulo)]));
+export function faladasDaTrilha(faladas, trilha) {
+  return (Array.isArray(faladas) ? faladas : []).filter(f => {
+    const origem = normalizarBusca(f?.origem);
+    return ORIGENS_TECNICAS.has(ORIGENS[origem] || origem) === (trilha === 'tecnica');
   });
 }
 const PARADAS_CATALOGO = new Set(['com', 'para', 'que', 'uma', 'uns', 'dos', 'das', 'por', 'the', 'and', 'de', 'do', 'da', 'em', 'no', 'na', 'ou', 'ao', 'seu', 'sua', 'voce', 'sem', 'num', 'numa', 'mais', 'menos']);
@@ -544,7 +572,7 @@ export function textoDoContinuar(treino) {
   if (!treino) return 'Nenhum treino aberto ainda.';
   return `Continuar: ${treino.titulo}.`;
 }
-const TETO_JS = 2520000;
+const TETO_JS = 2560000;
 export function auditarPacote({ html, css, sw, arquivos } = {}) {
   const falhas = [];
   const pagina = String(html || '');

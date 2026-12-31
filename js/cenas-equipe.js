@@ -3,7 +3,10 @@
 import { registrarSprint, registrarSeguro, registrarMeetup, registrarRodada, registrarMigra, registrarEstreia, registrarPoker, registrarLeigo, registrarRecruta, registrarCulpa, registrarRaio, registrarOferta, registrarPedido, registrarCobertura, registrarLoom, registrarGrafico, registrarHandoff, registrarElevador } from './game.js';
 import { PEDIDOS, pedidoPorId, avaliarPedido, COBERTURAS, coberturaPorId, avaliarCobertura, LOOMS, loomPorId, avaliarLoom } from './caderno.js';
 import { GRAFICOS, graficoPorId, avaliarGrafico, HANDOFFS, handoffPorId, avaliarHandoff, ELEVADORES, elevadorPorId, avaliarElevador } from './grafico.js';
-import { T } from './nucleo.js';
+import { SPRINTS, sprintPorId, avaliarSprint, SEGUROS, seguroPorId, avaliarSeguro, MEETUPS, meetupPorId, avaliarMeetup } from './cliente.js';
+import { MESAS, mesaPorId, avaliarMesa, MIGRAS, migraPorId, avaliarMigra, ESTREIAS, estreiaPorId, avaliarEstreia } from './rodada.js';
+import { POKERS, pokerPorId, avaliarPoker, LEIGOS, leigoPorId, avaliarLeigo, RECRUTAS, recrutaPorId, avaliarRecruta } from './carta.js';
+import { CULPAS, culpaPorId, avaliarCulpa, RAIOS, raioPorId, avaliarRaio, OFERTAS, ofertaPorId, avaliarOferta } from './raio.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaSprints() {
@@ -11,14 +14,14 @@ export function telaSprints() {
     'sprint',
     '🖥️ Demo da sprint',
     subCena('o que saiu e a pergunta que você não esperava'),
-    T.SPRINTS,
+    SPRINTS,
     abrirSprint,
     valor => { sprintSessao = valor; }
   );
 }
 
 function abrirSprint(id) {
-  abrirCenaLista(id, T.sprintPorId, cena => { sprintSessao = cena; }, pintarSprint, telaSprints);
+  abrirCenaLista(id, sprintPorId, cena => { sprintSessao = cena; }, pintarSprint, telaSprints);
 }
 
 export function pintarSprint() {
@@ -26,7 +29,7 @@ export function pintarSprint() {
     rota: 'sprint',
     aoLista: telaSprints,
     repintar: pintarSprint,
-    avaliar: T.avaliarSprint,
+    avaliar: avaliarSprint,
     registrar: registrarSprint,
     tituloFim: 'Sprint dita!'
   });
@@ -37,14 +40,14 @@ export function telaSeguros() {
     'seguro',
     '🔐 A decisão segura',
     subCena('o risco e o plano'),
-    T.SEGUROS,
+    SEGUROS,
     abrirSeguro,
     valor => { seguroSessao = valor; }
   );
 }
 
 function abrirSeguro(id) {
-  abrirCenaLista(id, T.seguroPorId, cena => { seguroSessao = cena; }, pintarSeguro, telaSeguros);
+  abrirCenaLista(id, seguroPorId, cena => { seguroSessao = cena; }, pintarSeguro, telaSeguros);
 }
 
 export function pintarSeguro() {
@@ -52,7 +55,7 @@ export function pintarSeguro() {
     rota: 'seguro',
     aoLista: telaSeguros,
     repintar: pintarSeguro,
-    avaliar: T.avaliarSeguro,
+    avaliar: avaliarSeguro,
     registrar: registrarSeguro,
     tituloFim: 'Decisão dita!'
   });
@@ -63,14 +66,14 @@ export function telaMeetups() {
     'meetup',
     '🎫 No meetup',
     subCena('o oi e o assunto'),
-    T.MEETUPS,
+    MEETUPS,
     abrirMeetup,
     valor => { meetupSessao = valor; }
   );
 }
 
 function abrirMeetup(id) {
-  abrirCenaLista(id, T.meetupPorId, cena => { meetupSessao = cena; }, pintarMeetup, telaMeetups);
+  abrirCenaLista(id, meetupPorId, cena => { meetupSessao = cena; }, pintarMeetup, telaMeetups);
 }
 
 export function pintarMeetup() {
@@ -78,7 +81,7 @@ export function pintarMeetup() {
     rota: 'meetup',
     aoLista: telaMeetups,
     repintar: pintarMeetup,
-    avaliar: T.avaliarMeetup,
+    avaliar: avaliarMeetup,
     registrar: registrarMeetup,
     tituloFim: 'Contato feito!'
   });
@@ -89,14 +92,14 @@ export function telaRodadas() {
     'rodada',
     '📝 A mesa da retro',
     'Três falas: o fato, o ajuste e o dono. A frase modelo só aparece depois.',
-    T.MESAS,
+    MESAS,
     abrirRodada,
     valor => { rodadaSessao = valor; }
   );
 }
 
 function abrirRodada(id) {
-  abrirCenaLista(id, T.mesaPorId, cena => { rodadaSessao = cena; }, pintarRodada, telaRodadas);
+  abrirCenaLista(id, mesaPorId, cena => { rodadaSessao = cena; }, pintarRodada, telaRodadas);
 }
 
 export function pintarRodada() {
@@ -104,7 +107,7 @@ export function pintarRodada() {
     rota: 'rodada',
     aoLista: telaRodadas,
     repintar: pintarRodada,
-    avaliar: T.avaliarMesa,
+    avaliar: avaliarMesa,
     registrar: registrarRodada,
     tituloFim: 'Mesa feita!'
   });
@@ -115,14 +118,14 @@ export function telaMigras() {
     'migra',
     '🚚 A migração',
     subCena('a mudança e o risco'),
-    T.MIGRAS,
+    MIGRAS,
     abrirMigra,
     valor => { migraSessao = valor; }
   );
 }
 
 function abrirMigra(id) {
-  abrirCenaLista(id, T.migraPorId, cena => { migraSessao = cena; }, pintarMigra, telaMigras);
+  abrirCenaLista(id, migraPorId, cena => { migraSessao = cena; }, pintarMigra, telaMigras);
 }
 
 export function pintarMigra() {
@@ -130,7 +133,7 @@ export function pintarMigra() {
     rota: 'migra',
     aoLista: telaMigras,
     repintar: pintarMigra,
-    avaliar: T.avaliarMigra,
+    avaliar: avaliarMigra,
     registrar: registrarMigra,
     tituloFim: 'Risco dito!'
   });
@@ -141,14 +144,14 @@ export function telaEstreias() {
     'estreia',
     '👋 Primeiro dia',
     subCena('o oi e o pedido'),
-    T.ESTREIAS,
+    ESTREIAS,
     abrirEstreia,
     valor => { estreiaSessao = valor; }
   );
 }
 
 function abrirEstreia(id) {
-  abrirCenaLista(id, T.estreiaPorId, cena => { estreiaSessao = cena; }, pintarEstreia, telaEstreias);
+  abrirCenaLista(id, estreiaPorId, cena => { estreiaSessao = cena; }, pintarEstreia, telaEstreias);
 }
 
 export function pintarEstreia() {
@@ -156,7 +159,7 @@ export function pintarEstreia() {
     rota: 'estreia',
     aoLista: telaEstreias,
     repintar: pintarEstreia,
-    avaliar: T.avaliarEstreia,
+    avaliar: avaliarEstreia,
     registrar: registrarEstreia,
     tituloFim: 'Oi feito!'
   });
@@ -167,14 +170,14 @@ export function telaPokers() {
     'poker',
     '🃏 A carta',
     subCena('a carta e o motivo'),
-    T.POKERS,
+    POKERS,
     abrirPoker,
     valor => { pokerSessao = valor; }
   );
 }
 
 function abrirPoker(id) {
-  abrirCenaLista(id, T.pokerPorId, cena => { pokerSessao = cena; }, pintarPoker, telaPokers);
+  abrirCenaLista(id, pokerPorId, cena => { pokerSessao = cena; }, pintarPoker, telaPokers);
 }
 
 export function pintarPoker() {
@@ -182,7 +185,7 @@ export function pintarPoker() {
     rota: 'poker',
     aoLista: telaPokers,
     repintar: pintarPoker,
-    avaliar: T.avaliarPoker,
+    avaliar: avaliarPoker,
     registrar: registrarPoker,
     tituloFim: 'Carta dita!'
   });
@@ -193,14 +196,14 @@ export function telaLeigos() {
     'leigo',
     '🧮 A conta da IA',
     subCena('a conta e o limite'),
-    T.LEIGOS,
+    LEIGOS,
     abrirLeigo,
     valor => { leigoSessao = valor; }
   );
 }
 
 function abrirLeigo(id) {
-  abrirCenaLista(id, T.leigoPorId, cena => { leigoSessao = cena; }, pintarLeigo, telaLeigos);
+  abrirCenaLista(id, leigoPorId, cena => { leigoSessao = cena; }, pintarLeigo, telaLeigos);
 }
 
 export function pintarLeigo() {
@@ -208,7 +211,7 @@ export function pintarLeigo() {
     rota: 'leigo',
     aoLista: telaLeigos,
     repintar: pintarLeigo,
-    avaliar: T.avaliarLeigo,
+    avaliar: avaliarLeigo,
     registrar: registrarLeigo,
     tituloFim: 'Conta dita!'
   });
@@ -219,14 +222,14 @@ export function telaRecrutas() {
     'recruta',
     '📞 A ligação',
     subCena('a pretensão e a janela'),
-    T.RECRUTAS,
+    RECRUTAS,
     abrirRecruta,
     valor => { recrutaSessao = valor; }
   );
 }
 
 function abrirRecruta(id) {
-  abrirCenaLista(id, T.recrutaPorId, cena => { recrutaSessao = cena; }, pintarRecruta, telaRecrutas);
+  abrirCenaLista(id, recrutaPorId, cena => { recrutaSessao = cena; }, pintarRecruta, telaRecrutas);
 }
 
 export function pintarRecruta() {
@@ -234,7 +237,7 @@ export function pintarRecruta() {
     rota: 'recruta',
     aoLista: telaRecrutas,
     repintar: pintarRecruta,
-    avaliar: T.avaliarRecruta,
+    avaliar: avaliarRecruta,
     registrar: registrarRecruta,
     tituloFim: 'Ligação feita!'
   });
@@ -245,14 +248,14 @@ export function telaCulpas() {
     'culpa',
     '🙏 A desculpa',
     subCena('o erro e o plano'),
-    T.CULPAS,
+    CULPAS,
     abrirCulpa,
     valor => { culpaSessao = valor; }
   );
 }
 
 function abrirCulpa(id) {
-  abrirCenaLista(id, T.culpaPorId, cena => { culpaSessao = cena; }, pintarCulpa, telaCulpas);
+  abrirCenaLista(id, culpaPorId, cena => { culpaSessao = cena; }, pintarCulpa, telaCulpas);
 }
 
 export function pintarCulpa() {
@@ -260,7 +263,7 @@ export function pintarCulpa() {
     rota: 'culpa',
     aoLista: telaCulpas,
     repintar: pintarCulpa,
-    avaliar: T.avaliarCulpa,
+    avaliar: avaliarCulpa,
     registrar: registrarCulpa,
     tituloFim: 'Erro assumido!'
   });
@@ -271,14 +274,14 @@ export function telaRaios() {
     'raio',
     '🔦 O relâmpago',
     subCena('o tempo e o projeto'),
-    T.RAIOS,
+    RAIOS,
     abrirRaio,
     valor => { raioSessao = valor; }
   );
 }
 
 function abrirRaio(id) {
-  abrirCenaLista(id, T.raioPorId, cena => { raioSessao = cena; }, pintarRaio, telaRaios);
+  abrirCenaLista(id, raioPorId, cena => { raioSessao = cena; }, pintarRaio, telaRaios);
 }
 
 export function pintarRaio() {
@@ -286,7 +289,7 @@ export function pintarRaio() {
     rota: 'raio',
     aoLista: telaRaios,
     repintar: pintarRaio,
-    avaliar: T.avaliarRaio,
+    avaliar: avaliarRaio,
     registrar: registrarRaio,
     tituloFim: 'Relâmpago feito!'
   });
@@ -297,14 +300,14 @@ export function telaOfertas() {
     'oferta',
     '💻 A oferta',
     subCena('o pedido e a data'),
-    T.OFERTAS,
+    OFERTAS,
     abrirOferta,
     valor => { ofertaSessao = valor; }
   );
 }
 
 function abrirOferta(id) {
-  abrirCenaLista(id, T.ofertaPorId, cena => { ofertaSessao = cena; }, pintarOferta, telaOfertas);
+  abrirCenaLista(id, ofertaPorId, cena => { ofertaSessao = cena; }, pintarOferta, telaOfertas);
 }
 
 export function pintarOferta() {
@@ -312,7 +315,7 @@ export function pintarOferta() {
     rota: 'oferta',
     aoLista: telaOfertas,
     repintar: pintarOferta,
-    avaliar: T.avaliarOferta,
+    avaliar: avaliarOferta,
     registrar: registrarOferta,
     tituloFim: 'Oferta falada!'
   });
@@ -492,3 +495,49 @@ export let loomSessao = null;
 export let graficoSessao = null;
 export let handoffSessao = null;
 export let elevadorSessao = null;
+
+export function telasDeEquipe() {
+  return {
+    sprint: telaSprints,
+    seguro: telaSeguros,
+    meetup: telaMeetups,
+    rodada: telaRodadas,
+    migra: telaMigras,
+    estreia: telaEstreias,
+    poker: telaPokers,
+    leigo: telaLeigos,
+    recruta: telaRecrutas,
+    culpa: telaCulpas,
+    raio: telaRaios,
+    oferta: telaOfertas,
+    pedido: telaPedidos,
+    cobertura: telaCoberturas,
+    loom: telaLooms,
+    grafico: telaGraficos,
+    handoff: telaHandoffs,
+    elevador: telaElevadores
+  };
+}
+
+export function rotasDeEquipe() {
+  return {
+    sprint: () => (sprintSessao && !sprintSessao.concluido ? pintarSprint() : telaSprints()),
+    seguro: () => (seguroSessao && !seguroSessao.concluido ? pintarSeguro() : telaSeguros()),
+    meetup: () => (meetupSessao && !meetupSessao.concluido ? pintarMeetup() : telaMeetups()),
+    rodada: () => (rodadaSessao && !rodadaSessao.concluido ? pintarRodada() : telaRodadas()),
+    migra: () => (migraSessao && !migraSessao.concluido ? pintarMigra() : telaMigras()),
+    estreia: () => (estreiaSessao && !estreiaSessao.concluido ? pintarEstreia() : telaEstreias()),
+    poker: () => (pokerSessao && !pokerSessao.concluido ? pintarPoker() : telaPokers()),
+    leigo: () => (leigoSessao && !leigoSessao.concluido ? pintarLeigo() : telaLeigos()),
+    recruta: () => (recrutaSessao && !recrutaSessao.concluido ? pintarRecruta() : telaRecrutas()),
+    culpa: () => (culpaSessao && !culpaSessao.concluido ? pintarCulpa() : telaCulpas()),
+    raio: () => (raioSessao && !raioSessao.concluido ? pintarRaio() : telaRaios()),
+    oferta: () => (ofertaSessao && !ofertaSessao.concluido ? pintarOferta() : telaOfertas()),
+    pedido: () => (pedidoSessao && !pedidoSessao.concluido ? pintarPedido() : telaPedidos()),
+    cobertura: () => (coberturaSessao && !coberturaSessao.concluido ? pintarCobertura() : telaCoberturas()),
+    loom: () => (loomSessao && !loomSessao.concluido ? pintarLoom() : telaLooms()),
+    grafico: () => (graficoSessao && !graficoSessao.concluido ? pintarGrafico() : telaGraficos()),
+    handoff: () => (handoffSessao && !handoffSessao.concluido ? pintarHandoff() : telaHandoffs()),
+    elevador: () => (elevadorSessao && !elevadorSessao.concluido ? pintarElevador() : telaElevadores())
+  };
+}

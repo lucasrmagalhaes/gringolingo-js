@@ -8,10 +8,11 @@ import { avaliarDeslize } from './ensaio.js';
 import { filaEspacada, diasAoAcertar, textoVolta } from './espaco.js';
 import { h } from './util.js';
 import { app, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
+import { campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala } from './motor-cenas.js';
 import { telaConversa } from './telas-conversa.js';
 import { telaInicial } from './telas-inicio.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let tecnicoSessao = null;
 export let idiomaSessao = null;
@@ -194,20 +195,6 @@ function concluirIdioma() {
   pintarFim(idiomaSessao.fim);
 }
 
-export function cartaoPerguntaDia() {
-  const feito = estado.perguntaDia === diaLocalAgora();
-  return h('button', { class: 'card revisao dia-atalho', type: 'button', onclick: telaPerguntaDia },
-    h('span', { class: 'revisao-emoji' }, '☀️'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, feito ? 'Pergunta do dia feita' : 'Pergunta do dia'),
-      h('div', { class: 'revisao-sub' }, feito
-        ? 'Feita hoje. Amanhã vem outra, com uma segunda pergunta.'
-        : 'Uma pergunta de trabalho e outra em seguida.')
-    ),
-    h('span', { class: 'revisao-seta' }, feito ? '✓' : '›')
-  );
-}
-
 export function telaPerguntaDia() {
   descartarVoz();
   diaSessao = novaCena(perguntaDoDia(diaLocalAgora()));
@@ -231,19 +218,6 @@ export function pintarPerguntaDia() {
       destino: telaInicial
     })
   });
-}
-
-export function cartaoDeslizes() {
-  const n = deslizesVencidos().length;
-  if (!n) return '';
-  return h('button', { class: 'card revisao', type: 'button', onclick: telaDeslizes },
-    h('span', { class: 'revisao-emoji' }, '🔁'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Deslizes de fala'),
-      h('div', { class: 'revisao-sub' }, `${n} frase${n > 1 ? 's' : ''} para repetir hoje.`)
-    ),
-    h('span', { class: 'revisao-seta' }, '›')
-  );
 }
 
 export function telaDeslizes() {

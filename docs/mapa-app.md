@@ -12,6 +12,8 @@ Este documento é o plano da fase 1. A divisão foi feita depois, com o ok do Lu
 - A `VERSAO` subiu uma vez só, de v160 para v161, e não a cada extração. Quarenta e seis números passariam de v199, e nove testes exigem `gringolingo-v1` seguido de dois dígitos. As versões do meio nunca vão ao ar.
 - Uma asserção mudou de forma: `mostrarResultado = () =>` virou `definirMostrarResultado(() =>`, porque o estado mora em outro módulo.
 
+- Em 31/12/2026, as cenas deixaram de ser baixadas na abertura. Cada módulo de cenas guarda as próprias rotas, e o `js/partes.js` diz qual arquivo cada treino pede.
+
 ## Resumo
 
 - O `js/app.js` tem 21.260 linhas, 1.487 funções e 439 variáveis e constantes de topo (429 com `let`). São 405 telas, mais o mapa `telasDoHub`.

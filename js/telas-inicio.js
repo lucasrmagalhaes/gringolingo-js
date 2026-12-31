@@ -4,24 +4,18 @@ import { UNIDADES, HISTORIAS } from './data.js';
 import { mascote } from './mascote.js';
 import { estado, streakAtual, streakEmRisco, nivelInfo, definirMetaFala, xpDoDia, metaBatida, definirMeta, semanaAtual, missoesDeHoje, METAS, METAS_FALA } from './game.js';
 import { contarFaladas, lembreteMeta } from './opiniao.js';
-import { somarSemana, lembreteMinutos } from './semana.js';
+import { somarSemana, lembreteMinutos } from './semana-base.js';
 import { dicaDoDia } from './dicas.js';
 import { h } from './util.js';
 import { nuvemConfigurada } from './nuvem.js';
-import { app, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, limparTela, normalizarHistorico, diaLocalAgora, focarTela, botaoTema, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar } from './nucleo.js';
-import { chipSync, descartarVoz } from './fala-comum.js';
-import { telaNivel } from './treinos-fluencia.js';
-import { telaRapidos } from './treinos-opiniao.js';
-import { cartaoPerguntaDia, telaPerguntaDia, cartaoDeslizes } from './treinos-tecnico.js';
+import { app, usuarioEmail, telaAtiva, syncPendente, semRede, pedidoInstalar, authCarregando, limparTela, normalizarHistorico, diaLocalAgora, focarTela, botaoTema, definirTelaAtiva, definirAvisoPerfil, definirSessao, definirPedidoInstalar, abrirTela, pararGravacao } from './nucleo.js';
 import { botaoVocabulario, botaoDicionario } from './telas-dicionario.js';
 import { iniciarHistoria, iniciarChefao, iniciarLicao } from './telas-licao.js';
 import { bannerDesafio } from './telas-resultado.js';
 import { botaoPontosFracos, botaoMinhaLista, botaoEscuta, botaoRelampago, botaoVerbos, botaoRevisao } from './telas-revisao.js';
-import { telaPainel } from './telas-painel.js';
 import { telaLogin } from './telas-conta.js';
 import { telaPerfil } from './telas-perfil.js';
-import { cartaoNivel } from './hub-treinos.js';
-import { botaoConversa, cartaoPronuncia, cartaoFala } from './telas-conversa.js';
+import { chipSync, cartaoPerguntaDia, cartaoDeslizes, cartaoNivel, botaoConversa, cartaoPronuncia, cartaoFala } from './telas-atalhos.js';
 
 function licaoFeita(l) {
   return !!estado.licoes[l.id];
@@ -38,7 +32,7 @@ function licaoDesbloqueada(u, idx) {
 
 export function telaInicial() {
   limparTela();
-  descartarVoz();
+  pararGravacao();
   window.scrollTo(0, 0);
   definirTelaAtiva('inicial');
   definirAvisoPerfil(null);
@@ -199,7 +193,7 @@ function cartaoMetaFala() {
       h('div', { class: 'meta-titulo' }, pronto ? 'Meta de fala da semana' : 'Falas desta semana'),
       h('div', { class: 'meta-xp' }, lembreteMeta(n, meta, hojeIso)),
       h('p', { class: 'ia-aviso' }, 'O lembrete fica nesta tela. O app não pede aviso do celular.'),
-      h('button', { class: 'btn btn-verde meta-fala-acao', type: 'button', onclick: telaRapidos }, 'PENSAR EM INGLÊS')
+      h('button', { class: 'btn btn-verde meta-fala-acao', type: 'button', onclick: () => abrirTela('telaRapidos') }, 'PENSAR EM INGLÊS')
     ),
     h('div', { class: 'metas', role: 'group', 'aria-label': 'Escolher meta semanal de falas' },
       METAS_FALA.map(m => h('button', {
@@ -227,7 +221,7 @@ function cartaoMinutos() {
       h('div', { class: 'meta-titulo' }, 'Minutos desta semana'),
       h('div', { class: 'meta-xp' }, aviso),
       h('p', { class: 'ia-aviso' }, 'O lembrete fica nesta tela. O app não pede aviso do celular.'),
-      h('button', { class: 'btn btn-verde', type: 'button', onclick: telaPainel }, 'ABRIR A SEMANA')
+      h('button', { class: 'btn btn-verde', type: 'button', onclick: () => abrirTela('telaPainel') }, 'ABRIR A SEMANA')
     )
   );
 }
@@ -298,8 +292,8 @@ function cartaoBoasVindas() {
     ),
     h('div', { class: 'boas-acoes' },
       h('button', { class: 'btn btn-verde', type: 'button', onclick: () => iniciarLicao(UNIDADES[0], UNIDADES[0].licoes[0]) }, 'PRIMEIRA LIÇÃO'),
-      h('button', { class: 'btn btn-branco', type: 'button', onclick: telaNivel }, 'TESTE DE NÍVEL'),
-      h('button', { class: 'btn btn-branco', type: 'button', onclick: telaPerguntaDia }, 'PERGUNTA DO DIA')
+      h('button', { class: 'btn btn-branco', type: 'button', onclick: () => abrirTela('telaNivel') }, 'TESTE DE NÍVEL'),
+      h('button', { class: 'btn btn-branco', type: 'button', onclick: () => abrirTela('telaPerguntaDia') }, 'PERGUNTA DO DIA')
     )
   );
 }
@@ -315,7 +309,7 @@ function pareceIOS() {
 
 function faixaOffline() {
   if (!semRede) return '';
-  return h('div', { class: 'faixa-offline', role: 'status' }, 'Sem internet agora. As lições e o seu progresso continuam neste aparelho.');
+  return h('div', { class: 'faixa-offline', role: 'status' }, 'Sem internet agora. As lições, os treinos que você já abriu e o seu progresso continuam neste aparelho.');
 }
 
 function cartaoInstalar() {

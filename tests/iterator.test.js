@@ -200,10 +200,10 @@ describe('iterator, pager e evict', () => {
     const app = fonteDoApp();
     const turno = readFileSync(join(raiz, 'js/turno.js'), 'utf8');
     const css = readFileSync(join(raiz, 'css/style.css'), 'utf8');
-    assert.match(data, /VERSAO_APP = '3\.24'/);
+    assert.match(data, /VERSAO_APP = '3\.25'/);
     assert.match(data, /versao: '3\.17'/);
     assert.match(data, /versao: '3\.16'/);
-    assert.match(sw, /gringolingo-v162/);
+    assert.match(sw, /gringolingo-v163/);
     assert.match(sw, /\.\/js\/iterator\.js/);
     assert.match(turno, /iterator\.js/);
     assert.equal(turno.includes('foco.js'), false);
