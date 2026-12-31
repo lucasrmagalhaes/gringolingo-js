@@ -11,7 +11,7 @@ const ler = nome => readFileSync(new URL(nome, RAIZ));
 
 // O que abre a tela inicial, as lições, as revisões e o perfil.
 const BASE = ['index.html', 'manifest.webmanifest', 'css/style.css', 'css/fontes/nunito-latin.woff2', 'js/resgate.js'];
-const EXTRAS = ['js/dicionario-dados.js', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-maskable-512.png', 'icones/apple-touch-icon.png'];
+const EXTRAS = ['js/dicionario-dados.js', 'css/pagina.css', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-maskable-512.png', 'icones/apple-touch-icon.png'];
 
 export function importsFixos(nome) {
   const texto = ler(nome).toString();

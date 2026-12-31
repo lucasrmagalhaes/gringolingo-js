@@ -1,6 +1,6 @@
 const VERSAO = 'gringolingo-v163';
 // Listas e marca são escritas por atualizar-sw.js. Não edite à mão.
-const CONTEUDO = 'd81cd85b00';
+const CONTEUDO = '3ab19819e5';
 const CACHE = `${VERSAO}-${CONTEUDO}`;
 
 // Guardado na instalação: tela inicial, lições, revisões e perfil.
@@ -228,6 +228,7 @@ const OPCIONAIS = [
   './js/vendor/supabase-storage-js-2.112.0.js',
   './js/vendor/supabase.js',
   './js/vendor/tslib-2.8.1.js',
+  './css/pagina.css',
   './icones/icone-192.png',
   './icones/icone-512.png',
   './icones/icone-maskable-512.png',
