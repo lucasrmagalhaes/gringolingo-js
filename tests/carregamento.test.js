@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import './ambiente.js';
 import { lerModulo } from './fonte-app.js';
-import { comDependencias, listas, montarIndex, montarSw } from '../atualizar-sw.js';
+import { comDependencias, importsFixos as importsNoDisco, listas, montarIndex, montarSw } from '../atualizar-sw.js';
 
 const { TREINOS } = await import('../js/hub.js');
 const { temParte, precisaDoCatalogo } = await import('../js/partes.js');
+const { importsFixos } = await import('../js/util.js');
 const raiz = new URL('../', import.meta.url);
 const ler = nome => readFileSync(new URL(nome, raiz), 'utf8');
 
@@ -72,5 +73,33 @@ describe('resgate de arquivo velho', () => {
   test('tenta uma vez só, para não recarregar sem parar', () => {
     assert.match(resgate, /navigator\.onLine === false \|\| sessionStorage\.getItem\(CHAVE\)/);
     assert.match(resgate, /sessionStorage\.setItem\(CHAVE, '1'\)/);
+  });
+});
+
+describe('tentar de novo quando um arquivo não chega', () => {
+  test('a conferência enxerga os mesmos imports que a lista do sw.js', () => {
+    const { essenciais, treinos } = listas();
+    for (const nome of [...essenciais, ...treinos].filter(n => n.endsWith('.js'))) {
+      assert.deepEqual(importsFixos(ler(nome)).map(n => 'js/' + n.slice(2)), importsNoDisco(nome), nome);
+    }
+    assert.ok(importsFixos(ler('js/cenas-lsm.js')).includes('./sstable.js'));
+  });
+
+  test('o que ficou de fora da conferência é só o que a abertura já trouxe', () => {
+    const pre = [...ler('index.html').matchAll(/rel="modulepreload" href="([^"]+)"/g)].map(m => m[1]);
+    const { essenciais } = listas();
+    for (const nome of pre) assert.ok(essenciais.includes(nome), nome);
+    assert.match(ler('js/util.js'), /await conferir\(endereco\.href, [^]*?return import\(endereco\);/);
+  });
+
+  test('o aviso do treino refaz o mesmo pedido, com ou sem internet', () => {
+    const nucleo = lerModulo('nucleo.js');
+    assert.match(nucleo, /avisarParteAusente\(erro, \(\) => abrirDepois\(buscar, args\)\)/);
+    assert.equal(nucleo.match(/\{ tentar(?:, recarregar: true)? \}\);/g).length, 2);
+    for (const rotulo of ['TENTAR DE NOVO', 'RECARREGAR', 'FECHAR']) assert.ok(nucleo.includes(`'${rotulo}'`), rotulo);
+  });
+
+  test('o dicionário avisa que o banco não veio e deixa tentar de novo', () => {
+    assert.match(lerModulo('telas-dicionario.js'), /if \(!bancoCarregado\(\)\) aviso\.replaceChildren\(avisoSemBanco\(carregar\)\)/);
   });
 });
