@@ -28,3 +28,15 @@ export function amostra(arr, n) {
 export function aleatorio(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
+
+// O Chrome guarda a falha de um import() e não tenta de novo até a página recarregar.
+// Por isso o arquivo é conferido antes: sem internet, a falha acontece aqui e a próxima tentativa vale.
+export async function importar(caminho) {
+  const endereco = new URL(caminho, import.meta.url);
+  if (endereco.protocol.startsWith('http')) {
+    const resposta = await fetch(endereco);
+    if (!resposta.ok) throw new Error(`${caminho} respondeu ${resposta.status}`);
+    await resposta.arrayBuffer();
+  }
+  return import(endereco);
+}

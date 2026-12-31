@@ -5,20 +5,24 @@ import { sons } from './audio.js';
 import { temFala } from './exercises.js';
 import { avaliarResposta } from './conversa.js';
 import { termosDaFala, avaliarPalavra } from './caderno.js';
-import { montarJunta, textoDaJunta, avaliarPassoJunta } from './grafico.js';
+import { textoDaJunta, avaliarPassoJunta } from './grafico.js';
 import { montarAbertas, avaliarAberta, textoDaAberta, textoDasAbertas, textoDoPreenchimento, textoDosConectores } from './pista.js';
 import { montarMes, textoDoMes, textoDaSemana, rotuloSemana } from './visto.js';
 import { textoDaSurpresa, textoDoRecorde } from './facil.js';
-import { somarSemana } from './semana.js';
 import { diasAoAcertar, textoVolta } from './espaco.js';
 import { h } from './util.js';
+import { montarPapo } from './lar.js';
+import { montarSimulado, faixaDoSimulado } from './banca.js';
+import { montarCompleta, faixaDaCompleta } from './completa.js';
 import { T, app, timerDeTela, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { reconhecerFala, topoVoltar, campoResposta, cartaoTutor, pintarFim, fecharNota, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
+import { reconhecerFala, campoResposta, cartaoTutor, pintarFim, fecharNota, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, pintarCenaLista } from './motor-cenas.js';
 import { relogioLivre } from './treinos-fluencia.js';
 import { abrirSombra } from './telas-frases.js';
 import { abrirTreino } from './mapa-treinos.js';
 import { telaConversa } from './telas-conversa.js';
+import { planoDaJunta } from './hub-treinos.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export function telaPapo() {
   calar();
@@ -28,7 +32,7 @@ export function telaPapo() {
   definirTelaAtiva('papo');
   registrarRota('papo');
   papoSessao = null;
-  const cena = T.montarPapo(diaLocalAgora());
+  const cena = montarPapo(diaLocalAgora());
   app.innerHTML = '';
   app.append(
     topoVoltar('💬 Conversa livre', () => voltarTela(telaConversa)),
@@ -41,7 +45,7 @@ export function telaPapo() {
 }
 
 function abrirPapo() {
-  const cena = T.montarPapo(diaLocalAgora());
+  const cena = montarPapo(diaLocalAgora());
   if (!cena) return telaPapo();
   descartarVoz();
   papoSessao = novaCena(cena);
@@ -67,7 +71,7 @@ export function telaSimulado() {
   definirTelaAtiva('simulado');
   registrarRota('simulado');
   simuladoSessao = null;
-  const cena = T.montarSimulado(diaLocalAgora());
+  const cena = montarSimulado(diaLocalAgora());
   app.innerHTML = '';
   app.append(
     topoVoltar('🎯 Simulado remoto', () => voltarTela(telaConversa)),
@@ -80,7 +84,7 @@ export function telaSimulado() {
 }
 
 function abrirSimulado() {
-  const cena = T.montarSimulado(diaLocalAgora());
+  const cena = montarSimulado(diaLocalAgora());
   if (!cena) return telaSimulado();
   descartarVoz();
   simuladoSessao = novaCena(cena);
@@ -95,7 +99,7 @@ export function pintarSimulado() {
     avaliar: avaliarResposta,
     registrar: registrarSimulado,
     tituloFim: 'Simulado feito!',
-    sub: nota => T.faixaDoSimulado(nota)
+    sub: nota => faixaDoSimulado(nota)
   });
 }
 
@@ -107,7 +111,7 @@ export function telaCompleta() {
   definirTelaAtiva('completa');
   registrarRota('completa');
   completaSessao = null;
-  const cena = T.montarCompleta(diaLocalAgora());
+  const cena = montarCompleta(diaLocalAgora());
   app.innerHTML = '';
   app.append(
     topoVoltar('🎓 Entrevista completa', () => voltarTela(telaConversa)),
@@ -123,7 +127,7 @@ export function telaCompleta() {
 }
 
 function abrirCompleta() {
-  const cena = T.montarCompleta(diaLocalAgora());
+  const cena = montarCompleta(diaLocalAgora());
   if (!cena) return telaCompleta();
   descartarVoz();
   completaSessao = novaCena(cena);
@@ -138,7 +142,7 @@ export function pintarCompleta() {
     avaliar: avaliarResposta,
     registrar: registrarCompleta,
     tituloFim: 'Entrevista feita!',
-    sub: nota => T.faixaDaCompleta(nota),
+    sub: nota => faixaDaCompleta(nota),
     rotulo: s => `Treino ${s.i + 1} de ${s.cena.rodadas.length} · ${s.cena.rodadas[s.i].etapa}`
   });
 }
@@ -325,17 +329,6 @@ export function pintarCaderno() {
   app.append(h('div', {}, miolo));
   focarTela();
   if (!cadernoFeedback) campo.entrada.focus();
-}
-
-export function planoDaJunta() {
-  const soma = somarSemana(estado.painel, diaLocalAgora());
-  return montarJunta({
-    erros: estado.errosFala,
-    agenda: estado.agendaFala,
-    hoje: diaLocalAgora(),
-    minutos: soma.minutos,
-    meta: estado.metaMinutos
-  });
 }
 
 export function telaJunta() {
@@ -710,3 +703,32 @@ let cadernoPalavra = '';
 let cadernoFeedback = null;
 let juntaSessao = null;
 let abertaSessao = null;
+
+export function telasDeMontados() {
+  return {
+    simulado: telaSimulado,
+    papo: telaPapo,
+    completa: telaCompleta,
+    foco: telaFoco,
+    sombra: telaSombra,
+    caderno: telaCaderno,
+    junta: telaJunta,
+    abertas: telaAbertas,
+    mes: telaMes,
+    surpresa: telaSurpresa
+  };
+}
+
+export function rotasDeMontados() {
+  return {
+    simulado: () => (simuladoSessao && !simuladoSessao.concluido ? pintarSimulado() : telaSimulado()),
+    papo: () => (papoSessao && !papoSessao.concluido ? pintarPapo() : telaPapo()),
+    completa: () => (completaSessao && !completaSessao.concluido ? pintarCompleta() : telaCompleta()),
+    foco: () => (focoSessao && !focoSessao.concluido ? pintarFoco() : telaFoco()),
+    caderno: () => pintarCaderno(),
+    junta: () => pintarJunta(),
+    abertas: () => pintarAberta(),
+    mes: () => telaMes(),
+    surpresa: () => telaSurpresa()
+  };
+}

@@ -6,10 +6,13 @@ import { TAXA_NORMAL, TAXA_DEVAGAR } from './pronuncia.js';
 import { corrigirIndice, preferirNivel } from './fluencia.js';
 import { ENTREVISTA, avaliarEntrevista, CONTOS, contoPorId, avaliarConto, NUMEROS, numeroPorId } from './ensaio.js';
 import { h } from './util.js';
-import { T, app, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
+import { CLAROS, claroPorId, avaliarClaro } from './call.js';
+import { ENFASES, enfasePorId, avaliarToque, avaliarEnfase } from './palco.js';
+import { app, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
+import { campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala } from './motor-cenas.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let remotoSessao = null;
 export let contoSessao = null;
@@ -258,7 +261,7 @@ export function telaClaros() {
   definirTelaAtiva('claro');
   registrarRota('claro');
   claroSessao = null;
-  const lista = preferirNivel(T.CLAROS, estado.nivelFala);
+  const lista = preferirNivel(CLAROS, estado.nivelFala);
   app.innerHTML = '';
   app.append(
     topoVoltar('🔎 Esclarecer', () => voltarTela(telaConversa)),
@@ -270,7 +273,7 @@ export function telaClaros() {
 }
 
 function abrirClaro(id) {
-  const fila = filaAdaptada(T.CLAROS, id, T.claroPorId);
+  const fila = filaAdaptada(CLAROS, id, claroPorId);
   if (!fila.length) return telaClaros();
   descartarVoz();
   claroSessao = {
@@ -331,7 +334,7 @@ export function pintarClaro() {
     const enviar = async () => {
       if (!campo.entrada.value.trim() || claroSessao.feedback) return;
       await finalizarGravacao();
-      const aval = T.avaliarClaro(item, campo.entrada.value);
+      const aval = avaliarClaro(item, campo.entrada.value);
       claroSessao.notas.push(aval.nota);
       if (aval.ok) {
         claroSessao.acertos++;
@@ -400,7 +403,7 @@ export function telaEnfases() {
   definirTelaAtiva('enfase');
   registrarRota('enfase');
   enfaseSessao = null;
-  const lista = preferirNivel(T.ENFASES, estado.nivelFala);
+  const lista = preferirNivel(ENFASES, estado.nivelFala);
   app.innerHTML = '';
   app.append(
     topoVoltar('🎵 Ênfase', () => voltarTela(telaConversa)),
@@ -412,7 +415,7 @@ export function telaEnfases() {
 }
 
 function abrirEnfase(id) {
-  const fila = filaAdaptada(T.ENFASES, id, T.enfasePorId);
+  const fila = filaAdaptada(ENFASES, id, enfasePorId);
   if (!fila.length) return telaEnfases();
   descartarVoz();
   enfaseSessao = {
@@ -475,7 +478,7 @@ export function pintarEnfase() {
       type: 'button',
       lang: item.tipo === 'curva' ? 'pt' : 'en',
       onclick() {
-        const toque = T.avaliarToque(item, op.valor);
+        const toque = avaliarToque(item, op.valor);
         if (toque.ok) enfaseSessao.toques++;
         enfaseSessao.escolha = { ok: toque.ok };
         pintarEnfase();
@@ -493,7 +496,7 @@ export function pintarEnfase() {
     const enviar = async () => {
       if (!campo.entrada.value.trim() || enfaseSessao.feedback) return;
       await finalizarGravacao();
-      const aval = T.avaliarEnfase(item, campo.entrada.value);
+      const aval = avaliarEnfase(item, campo.entrada.value);
       enfaseSessao.notas.push(aval.nota);
       if (aval.ok) {
         enfaseSessao.acertos++;

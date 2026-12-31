@@ -1,7 +1,12 @@
 // Cenas de limites, rede e desempenho, da cota ao percentil.
 
 import { registrarCota, registrarCiclo, registrarZumbi, registrarCisao, registrarRajada, registrarBrasa, registrarDatagrama, registrarPasse, registrarCarimbo, registrarPilha, registrarCano, registrarGiro, registrarCompacta, registrarDiario, registrarVagao, registrarCorrida, registrarIndice, registrarPercentil } from './game.js';
-import { T } from './nucleo.js';
+import { COTAS, cotaPorId, avaliarCota, CICLOS, cicloPorId, avaliarCiclo, ZUMBIS, zumbiPorId, avaliarZumbi } from './cota.js';
+import { CISOES, cisaoPorId, avaliarCisao, RAJADAS, rajadaPorId, avaliarRajada, BRASAS, brasaPorId, avaliarBrasa } from './cisao.js';
+import { DATAGRAMAS, datagramaPorId, avaliarDatagrama, PASSES, passePorId, avaliarPasse, CARIMBOS, carimboPorId, avaliarCarimbo } from './datagrama.js';
+import { PILHAS, pilhaPorId, avaliarPilha, CANOS, canoPorId, avaliarCano, GIROS, giroPorId, avaliarGiro } from './pilha.js';
+import { COMPACTAS, compactaPorId, avaliarCompacta, DIARIOS, diarioPorId, avaliarDiario, VAGOES, vagaoPorId, avaliarVagao } from './compacta.js';
+import { CORRIDAS, corridaPorId, avaliarCorrida, INDICES, indicePorId, avaliarIndice, PERCENTIS, percentilPorId, avaliarPercentil } from './corrida.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaCotas() {
@@ -9,14 +14,14 @@ export function telaCotas() {
     'cota',
     '📏 A cota',
     subCena('fecha e abre'),
-    T.COTAS,
+    COTAS,
     abrirCota,
     valor => { cotaSessao = valor; }
   );
 }
 
 function abrirCota(id) {
-  abrirCenaLista(id, T.cotaPorId, cena => { cotaSessao = cena; }, pintarCota, telaCotas);
+  abrirCenaLista(id, cotaPorId, cena => { cotaSessao = cena; }, pintarCota, telaCotas);
 }
 
 export function pintarCota() {
@@ -24,7 +29,7 @@ export function pintarCota() {
     rota: 'cota',
     aoLista: telaCotas,
     repintar: pintarCota,
-    avaliar: T.avaliarCota,
+    avaliar: avaliarCota,
     registrar: registrarCota,
     tituloFim: 'Cota aberta!'
   });
@@ -35,14 +40,14 @@ export function telaCiclos() {
     'ciclo',
     '🔁 O ciclo',
     subCena('cai e fica'),
-    T.CICLOS,
+    CICLOS,
     abrirCiclo,
     valor => { cicloSessao = valor; }
   );
 }
 
 function abrirCiclo(id) {
-  abrirCenaLista(id, T.cicloPorId, cena => { cicloSessao = cena; }, pintarCiclo, telaCiclos);
+  abrirCenaLista(id, cicloPorId, cena => { cicloSessao = cena; }, pintarCiclo, telaCiclos);
 }
 
 export function pintarCiclo() {
@@ -50,7 +55,7 @@ export function pintarCiclo() {
     rota: 'ciclo',
     aoLista: telaCiclos,
     repintar: pintarCiclo,
-    avaliar: T.avaliarCiclo,
+    avaliar: avaliarCiclo,
     registrar: registrarCiclo,
     tituloFim: 'Ciclo firme!'
   });
@@ -61,14 +66,14 @@ export function telaZumbis() {
     'zumbi',
     '🧟 O zumbi',
     subCena('termina e espera'),
-    T.ZUMBIS,
+    ZUMBIS,
     abrirZumbi,
     valor => { zumbiSessao = valor; }
   );
 }
 
 function abrirZumbi(id) {
-  abrirCenaLista(id, T.zumbiPorId, cena => { zumbiSessao = cena; }, pintarZumbi, telaZumbis);
+  abrirCenaLista(id, zumbiPorId, cena => { zumbiSessao = cena; }, pintarZumbi, telaZumbis);
 }
 
 export function pintarZumbi() {
@@ -76,7 +81,7 @@ export function pintarZumbi() {
     rota: 'zumbi',
     aoLista: telaZumbis,
     repintar: pintarZumbi,
-    avaliar: T.avaliarZumbi,
+    avaliar: avaliarZumbi,
     registrar: registrarZumbi,
     tituloFim: 'Zumbi saiu!'
   });
@@ -87,14 +92,14 @@ export function telaCisoes() {
     'cisao',
     '🪞 A cisão',
     subCena('divide e junta'),
-    T.CISOES,
+    CISOES,
     abrirCisao,
     valor => { cisaoSessao = valor; }
   );
 }
 
 function abrirCisao(id) {
-  abrirCenaLista(id, T.cisaoPorId, cena => { cisaoSessao = cena; }, pintarCisao, telaCisoes);
+  abrirCenaLista(id, cisaoPorId, cena => { cisaoSessao = cena; }, pintarCisao, telaCisoes);
 }
 
 export function pintarCisao() {
@@ -102,7 +107,7 @@ export function pintarCisao() {
     rota: 'cisao',
     aoLista: telaCisoes,
     repintar: pintarCisao,
-    avaliar: T.avaliarCisao,
+    avaliar: avaliarCisao,
     registrar: registrarCisao,
     tituloFim: 'Cisão resolvida!'
   });
@@ -113,14 +118,14 @@ export function telaRajadas() {
     'rajada',
     '🌊 A rajada',
     subCena('tenta e acalma'),
-    T.RAJADAS,
+    RAJADAS,
     abrirRajada,
     valor => { rajadaSessao = valor; }
   );
 }
 
 function abrirRajada(id) {
-  abrirCenaLista(id, T.rajadaPorId, cena => { rajadaSessao = cena; }, pintarRajada, telaRajadas);
+  abrirCenaLista(id, rajadaPorId, cena => { rajadaSessao = cena; }, pintarRajada, telaRajadas);
 }
 
 export function pintarRajada() {
@@ -128,7 +133,7 @@ export function pintarRajada() {
     rota: 'rajada',
     aoLista: telaRajadas,
     repintar: pintarRajada,
-    avaliar: T.avaliarRajada,
+    avaliar: avaliarRajada,
     registrar: registrarRajada,
     tituloFim: 'Rajada calma!'
   });
@@ -139,14 +144,14 @@ export function telaBrasas() {
     'brasa',
     '🔥 A brasa',
     subCena('concentra e espalha'),
-    T.BRASAS,
+    BRASAS,
     abrirBrasa,
     valor => { brasaSessao = valor; }
   );
 }
 
 function abrirBrasa(id) {
-  abrirCenaLista(id, T.brasaPorId, cena => { brasaSessao = cena; }, pintarBrasa, telaBrasas);
+  abrirCenaLista(id, brasaPorId, cena => { brasaSessao = cena; }, pintarBrasa, telaBrasas);
 }
 
 export function pintarBrasa() {
@@ -154,7 +159,7 @@ export function pintarBrasa() {
     rota: 'brasa',
     aoLista: telaBrasas,
     repintar: pintarBrasa,
-    avaliar: T.avaliarBrasa,
+    avaliar: avaliarBrasa,
     registrar: registrarBrasa,
     tituloFim: 'Chave espalhada!'
   });
@@ -165,14 +170,14 @@ export function telaDatagramas() {
     'datagrama',
     '📨 O datagrama',
     subCena('perde e chega'),
-    T.DATAGRAMAS,
+    DATAGRAMAS,
     abrirDatagrama,
     valor => { datagramaSessao = valor; }
   );
 }
 
 function abrirDatagrama(id) {
-  abrirCenaLista(id, T.datagramaPorId, cena => { datagramaSessao = cena; }, pintarDatagrama, telaDatagramas);
+  abrirCenaLista(id, datagramaPorId, cena => { datagramaSessao = cena; }, pintarDatagrama, telaDatagramas);
 }
 
 export function pintarDatagrama() {
@@ -180,7 +185,7 @@ export function pintarDatagrama() {
     rota: 'datagrama',
     aoLista: telaDatagramas,
     repintar: pintarDatagrama,
-    avaliar: T.avaliarDatagrama,
+    avaliar: avaliarDatagrama,
     registrar: registrarDatagrama,
     tituloFim: 'Datagrama no destino!'
   });
@@ -191,14 +196,14 @@ export function telaPasses() {
     'passe',
     '🎫 O passe',
     subCena('vence e renova'),
-    T.PASSES,
+    PASSES,
     abrirPasse,
     valor => { passeSessao = valor; }
   );
 }
 
 function abrirPasse(id) {
-  abrirCenaLista(id, T.passePorId, cena => { passeSessao = cena; }, pintarPasse, telaPasses);
+  abrirCenaLista(id, passePorId, cena => { passeSessao = cena; }, pintarPasse, telaPasses);
 }
 
 export function pintarPasse() {
@@ -206,7 +211,7 @@ export function pintarPasse() {
     rota: 'passe',
     aoLista: telaPasses,
     repintar: pintarPasse,
-    avaliar: T.avaliarPasse,
+    avaliar: avaliarPasse,
     registrar: registrarPasse,
     tituloFim: 'Passe novo!'
   });
@@ -217,14 +222,14 @@ export function telaCarimbos() {
     'carimbo',
     '🖊️ O carimbo',
     subCena('muda e grava'),
-    T.CARIMBOS,
+    CARIMBOS,
     abrirCarimbo,
     valor => { carimboSessao = valor; }
   );
 }
 
 function abrirCarimbo(id) {
-  abrirCenaLista(id, T.carimboPorId, cena => { carimboSessao = cena; }, pintarCarimbo, telaCarimbos);
+  abrirCenaLista(id, carimboPorId, cena => { carimboSessao = cena; }, pintarCarimbo, telaCarimbos);
 }
 
 export function pintarCarimbo() {
@@ -232,7 +237,7 @@ export function pintarCarimbo() {
     rota: 'carimbo',
     aoLista: telaCarimbos,
     repintar: pintarCarimbo,
-    avaliar: T.avaliarCarimbo,
+    avaliar: avaliarCarimbo,
     registrar: registrarCarimbo,
     tituloFim: 'Carimbo novo!'
   });
@@ -243,14 +248,14 @@ export function telaPilhas() {
     'pilha',
     '📚 A pilha',
     subCena('sobe e corta'),
-    T.PILHAS,
+    PILHAS,
     abrirPilha,
     valor => { pilhaSessao = valor; }
   );
 }
 
 function abrirPilha(id) {
-  abrirCenaLista(id, T.pilhaPorId, cena => { pilhaSessao = cena; }, pintarPilha, telaPilhas);
+  abrirCenaLista(id, pilhaPorId, cena => { pilhaSessao = cena; }, pintarPilha, telaPilhas);
 }
 
 export function pintarPilha() {
@@ -258,7 +263,7 @@ export function pintarPilha() {
     rota: 'pilha',
     aoLista: telaPilhas,
     repintar: pintarPilha,
-    avaliar: T.avaliarPilha,
+    avaliar: avaliarPilha,
     registrar: registrarPilha,
     tituloFim: 'Pilha quieta!'
   });
@@ -269,14 +274,14 @@ export function telaCanos() {
     'cano',
     '🔧 O cano',
     subCena('fecha e abre'),
-    T.CANOS,
+    CANOS,
     abrirCano,
     valor => { canoSessao = valor; }
   );
 }
 
 function abrirCano(id) {
-  abrirCenaLista(id, T.canoPorId, cena => { canoSessao = cena; }, pintarCano, telaCanos);
+  abrirCenaLista(id, canoPorId, cena => { canoSessao = cena; }, pintarCano, telaCanos);
 }
 
 export function pintarCano() {
@@ -284,7 +289,7 @@ export function pintarCano() {
     rota: 'cano',
     aoLista: telaCanos,
     repintar: pintarCano,
-    avaliar: T.avaliarCano,
+    avaliar: avaliarCano,
     registrar: registrarCano,
     tituloFim: 'Cano livre!'
   });
@@ -295,14 +300,14 @@ export function telaGiros() {
     'giro',
     '🌀 O giro',
     subCena('gira e para'),
-    T.GIROS,
+    GIROS,
     abrirGiro,
     valor => { giroSessao = valor; }
   );
 }
 
 function abrirGiro(id) {
-  abrirCenaLista(id, T.giroPorId, cena => { giroSessao = cena; }, pintarGiro, telaGiros);
+  abrirCenaLista(id, giroPorId, cena => { giroSessao = cena; }, pintarGiro, telaGiros);
 }
 
 export function pintarGiro() {
@@ -310,7 +315,7 @@ export function pintarGiro() {
     rota: 'giro',
     aoLista: telaGiros,
     repintar: pintarGiro,
-    avaliar: T.avaliarGiro,
+    avaliar: avaliarGiro,
     registrar: registrarGiro,
     tituloFim: 'Giro parado!'
   });
@@ -321,14 +326,14 @@ export function telaCompactas() {
     'compacta',
     '🗜️ A compactação',
     subCena('reescreve e solta'),
-    T.COMPACTAS,
+    COMPACTAS,
     abrirCompacta,
     valor => { compactaSessao = valor; }
   );
 }
 
 function abrirCompacta(id) {
-  abrirCenaLista(id, T.compactaPorId, cena => { compactaSessao = cena; }, pintarCompacta, telaCompactas);
+  abrirCenaLista(id, compactaPorId, cena => { compactaSessao = cena; }, pintarCompacta, telaCompactas);
 }
 
 export function pintarCompacta() {
@@ -336,7 +341,7 @@ export function pintarCompacta() {
     rota: 'compacta',
     aoLista: telaCompactas,
     repintar: pintarCompacta,
-    avaliar: T.avaliarCompacta,
+    avaliar: avaliarCompacta,
     registrar: registrarCompacta,
     tituloFim: 'Compactação quieta!'
   });
@@ -347,14 +352,14 @@ export function telaDiarios() {
     'diario',
     '✒️ O diário',
     subCena('ocupa e segue'),
-    T.DIARIOS,
+    DIARIOS,
     abrirDiario,
     valor => { diarioSessao = valor; }
   );
 }
 
 function abrirDiario(id) {
-  abrirCenaLista(id, T.diarioPorId, cena => { diarioSessao = cena; }, pintarDiario, telaDiarios);
+  abrirCenaLista(id, diarioPorId, cena => { diarioSessao = cena; }, pintarDiario, telaDiarios);
 }
 
 export function pintarDiario() {
@@ -362,7 +367,7 @@ export function pintarDiario() {
     rota: 'diario',
     aoLista: telaDiarios,
     repintar: pintarDiario,
-    avaliar: T.avaliarDiario,
+    avaliar: avaliarDiario,
     registrar: registrarDiario,
     tituloFim: 'Diário livre!'
   });
@@ -373,14 +378,14 @@ export function telaVagoes() {
     'vagao',
     '🚃 O vagão',
     subCena('atrasa e alcança'),
-    T.VAGOES,
+    VAGOES,
     abrirVagao,
     valor => { vagaoSessao = valor; }
   );
 }
 
 function abrirVagao(id) {
-  abrirCenaLista(id, T.vagaoPorId, cena => { vagaoSessao = cena; }, pintarVagao, telaVagoes);
+  abrirCenaLista(id, vagaoPorId, cena => { vagaoSessao = cena; }, pintarVagao, telaVagoes);
 }
 
 export function pintarVagao() {
@@ -388,7 +393,7 @@ export function pintarVagao() {
     rota: 'vagao',
     aoLista: telaVagoes,
     repintar: pintarVagao,
-    avaliar: T.avaliarVagao,
+    avaliar: avaliarVagao,
     registrar: registrarVagao,
     tituloFim: 'Leitor junto!'
   });
@@ -399,14 +404,14 @@ export function telaCorridas() {
     'corrida',
     '🏎️ A corrida',
     subCena('disputa e separa'),
-    T.CORRIDAS,
+    CORRIDAS,
     abrirCorrida,
     valor => { corridaSessao = valor; }
   );
 }
 
 function abrirCorrida(id) {
-  abrirCenaLista(id, T.corridaPorId, cena => { corridaSessao = cena; }, pintarCorrida, telaCorridas);
+  abrirCenaLista(id, corridaPorId, cena => { corridaSessao = cena; }, pintarCorrida, telaCorridas);
 }
 
 export function pintarCorrida() {
@@ -414,7 +419,7 @@ export function pintarCorrida() {
     rota: 'corrida',
     aoLista: telaCorridas,
     repintar: pintarCorrida,
-    avaliar: T.avaliarCorrida,
+    avaliar: avaliarCorrida,
     registrar: registrarCorrida,
     tituloFim: 'Corrida quieta!'
   });
@@ -425,14 +430,14 @@ export function telaIndices() {
     'indice',
     '📇 O índice',
     subCena('varre e cria'),
-    T.INDICES,
+    INDICES,
     abrirIndice,
     valor => { indiceSessao = valor; }
   );
 }
 
 function abrirIndice(id) {
-  abrirCenaLista(id, T.indicePorId, cena => { indiceSessao = cena; }, pintarIndice, telaIndices);
+  abrirCenaLista(id, indicePorId, cena => { indiceSessao = cena; }, pintarIndice, telaIndices);
 }
 
 export function pintarIndice() {
@@ -440,7 +445,7 @@ export function pintarIndice() {
     rota: 'indice',
     aoLista: telaIndices,
     repintar: pintarIndice,
-    avaliar: T.avaliarIndice,
+    avaliar: avaliarIndice,
     registrar: registrarIndice,
     tituloFim: 'Índice pronto!'
   });
@@ -451,14 +456,14 @@ export function telaPercentis() {
     'percentil',
     '📐 O percentil',
     subCena('mede e limita'),
-    T.PERCENTIS,
+    PERCENTIS,
     abrirPercentil,
     valor => { percentilSessao = valor; }
   );
 }
 
 function abrirPercentil(id) {
-  abrirCenaLista(id, T.percentilPorId, cena => { percentilSessao = cena; }, pintarPercentil, telaPercentis);
+  abrirCenaLista(id, percentilPorId, cena => { percentilSessao = cena; }, pintarPercentil, telaPercentis);
 }
 
 export function pintarPercentil() {
@@ -466,7 +471,7 @@ export function pintarPercentil() {
     rota: 'percentil',
     aoLista: telaPercentis,
     repintar: pintarPercentil,
-    avaliar: T.avaliarPercentil,
+    avaliar: avaliarPercentil,
     registrar: registrarPercentil,
     tituloFim: 'Percentil no alvo!'
   });
@@ -490,3 +495,49 @@ export let vagaoSessao = null;
 export let corridaSessao = null;
 export let indiceSessao = null;
 export let percentilSessao = null;
+
+export function telasDeLimites() {
+  return {
+    cota: telaCotas,
+    ciclo: telaCiclos,
+    zumbi: telaZumbis,
+    cisao: telaCisoes,
+    rajada: telaRajadas,
+    brasa: telaBrasas,
+    datagrama: telaDatagramas,
+    passe: telaPasses,
+    carimbo: telaCarimbos,
+    pilha: telaPilhas,
+    cano: telaCanos,
+    giro: telaGiros,
+    compacta: telaCompactas,
+    diario: telaDiarios,
+    vagao: telaVagoes,
+    corrida: telaCorridas,
+    indice: telaIndices,
+    percentil: telaPercentis
+  };
+}
+
+export function rotasDeLimites() {
+  return {
+    cota: () => (cotaSessao && !cotaSessao.concluido ? pintarCota() : telaCotas()),
+    ciclo: () => (cicloSessao && !cicloSessao.concluido ? pintarCiclo() : telaCiclos()),
+    zumbi: () => (zumbiSessao && !zumbiSessao.concluido ? pintarZumbi() : telaZumbis()),
+    cisao: () => (cisaoSessao && !cisaoSessao.concluido ? pintarCisao() : telaCisoes()),
+    rajada: () => (rajadaSessao && !rajadaSessao.concluido ? pintarRajada() : telaRajadas()),
+    brasa: () => (brasaSessao && !brasaSessao.concluido ? pintarBrasa() : telaBrasas()),
+    datagrama: () => (datagramaSessao && !datagramaSessao.concluido ? pintarDatagrama() : telaDatagramas()),
+    passe: () => (passeSessao && !passeSessao.concluido ? pintarPasse() : telaPasses()),
+    carimbo: () => (carimboSessao && !carimboSessao.concluido ? pintarCarimbo() : telaCarimbos()),
+    pilha: () => (pilhaSessao && !pilhaSessao.concluido ? pintarPilha() : telaPilhas()),
+    cano: () => (canoSessao && !canoSessao.concluido ? pintarCano() : telaCanos()),
+    giro: () => (giroSessao && !giroSessao.concluido ? pintarGiro() : telaGiros()),
+    compacta: () => (compactaSessao && !compactaSessao.concluido ? pintarCompacta() : telaCompactas()),
+    diario: () => (diarioSessao && !diarioSessao.concluido ? pintarDiario() : telaDiarios()),
+    vagao: () => (vagaoSessao && !vagaoSessao.concluido ? pintarVagao() : telaVagoes()),
+    corrida: () => (corridaSessao && !corridaSessao.concluido ? pintarCorrida() : telaCorridas()),
+    indice: () => (indiceSessao && !indiceSessao.concluido ? pintarIndice() : telaIndices()),
+    percentil: () => (percentilSessao && !percentilSessao.concluido ? pintarPercentil() : telaPercentis())
+  };
+}

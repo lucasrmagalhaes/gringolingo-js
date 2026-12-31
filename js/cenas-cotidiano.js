@@ -1,7 +1,13 @@
 // Cenas do trabalho e da rotina, do sistema à viagem.
 
 import { registrarGestor, registrarFinal, registrarViagem, registrarLinha, registrarSlack, registrarSocial, registrarTermo, registrarSalario, registrarProjeto, registrarFalha, registrarMentoria, registrarSocorro, registrarPalestra, registrarDuvida, registrarSinal, registrarSistema, registrarCodigo, registrarColega, registrarModelo, registrarFuro, registrarRotina } from './game.js';
-import { T } from './nucleo.js';
+import { SISTEMAS, sistemaPorId, avaliarSistema, CODIGOS, codigoPorId, avaliarCodigo, COLEGAS, colegaPorId, avaliarColega } from './banca.js';
+import { MODELOS, modeloPorId, avaliarModelo, FUROS, furoPorId, avaliarFuro, ROTINAS, rotinaPorId, avaliarRotina } from './lar.js';
+import { PALESTRAS, palestraPorId, avaliarPalestra, DUVIDAS, duvidaPorId, avaliarDuvida, SINAIS, sinalPorId, avaliarSinal } from './plateia.js';
+import { FALHAS, falhaPorId, avaliarFalha, MENTORIAS, mentoriaPorId, avaliarMentoria, SOCORROS, socorroPorId, avaliarSocorro } from './guia.js';
+import { SALARIOS, salarioPorId, avaliarSalario, PROJETOS, projetoPorId, avaliarProjeto } from './vaga.js';
+import { LINHAS, linhaPorId, avaliarLinha, SLACKS, slackPorId, avaliarSlack, SOCIAIS, socialPorId, avaliarSocial, TERMOS, termoPorId, avaliarTermo } from './oficina.js';
+import { GESTORES, gestorPorId, avaliarGestor, FINAIS, finalPorId, avaliarFinal, VIAGENS, viagemPorId, avaliarViagem } from './gestor.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export let gestorSessao = null;
@@ -26,19 +32,71 @@ export let modeloSessao = null;
 export let furoSessao = null;
 export let rotinaSessao = null;
 
+export function telasDeCotidiano() {
+  return {
+    modelo: telaModelos,
+    furo: telaFuros,
+    colega: telaColegas,
+    palestra: telaPalestras,
+    duvida: telaDuvidas,
+    sinal: telaSinais,
+    falha: telaFalhas,
+    mentoria: telaMentorias,
+    linha: telaLinhas,
+    slack: telaSlacks,
+    gestor: telaGestores,
+    sistema: telaSistemas,
+    codigo: telaCodigos,
+    salario: telaSalarios,
+    projeto: telaProjetos,
+    final: telaFinais,
+    rotina: telaRotinas,
+    socorro: telaSocorros,
+    social: telaSociais,
+    viagem: telaViagens,
+    termo: telaTermos
+  };
+}
+
+export function rotasDeCotidiano() {
+  return {
+    gestor: () => (gestorSessao && !gestorSessao.concluido ? pintarGestor() : telaGestores()),
+    final: () => (finalSessao && !finalSessao.concluido ? pintarFinal() : telaFinais()),
+    viagem: () => (viagemSessao && !viagemSessao.concluido ? pintarViagem() : telaViagens()),
+    linha: () => (linhaSessao && !linhaSessao.concluido ? pintarLinha() : telaLinhas()),
+    slack: () => (slackSessao && !slackSessao.concluido ? pintarSlack() : telaSlacks()),
+    social: () => (socialSessao && !socialSessao.concluido ? pintarSocial() : telaSociais()),
+    termo: () => (termoSessao && !termoSessao.concluido ? pintarTermo() : telaTermos()),
+    salario: () => (salarioSessao && !salarioSessao.concluido ? pintarSalario() : telaSalarios()),
+    projeto: () => (projetoSessao && !projetoSessao.concluido ? pintarProjeto() : telaProjetos()),
+    falha: () => (falhaSessao && !falhaSessao.concluido ? pintarFalha() : telaFalhas()),
+    mentoria: () => (mentoriaSessao && !mentoriaSessao.concluido ? pintarMentoria() : telaMentorias()),
+    socorro: () => (socorroSessao && !socorroSessao.concluido ? pintarSocorro() : telaSocorros()),
+    palestra: () => (palestraSessao && !palestraSessao.concluido ? pintarPalestra() : telaPalestras()),
+    duvida: () => (duvidaSessao && !duvidaSessao.concluido ? pintarDuvida() : telaDuvidas()),
+    sinal: () => (sinalSessao && !sinalSessao.concluido ? pintarSinal() : telaSinais()),
+    sistema: () => (sistemaSessao && !sistemaSessao.concluido ? pintarSistema() : telaSistemas()),
+    codigo: () => (codigoSessao && !codigoSessao.concluido ? pintarCodigo() : telaCodigos()),
+    colega: () => (colegaSessao && !colegaSessao.concluido ? pintarColega() : telaColegas()),
+    modelo: () => (modeloSessao && !modeloSessao.concluido ? pintarModelo() : telaModelos()),
+    furo: () => (furoSessao && !furoSessao.concluido ? pintarFuro() : telaFuros()),
+    rotina: () => (rotinaSessao && !rotinaSessao.concluido ? pintarRotina() : telaRotinas())
+  };
+}
+
 export function telaSistemas() {
   listarCena(
     'sistema',
     '🏗️ Sistema',
     subCena('o pedido e o limite. Feed, escala e gargalo'),
-    T.SISTEMAS,
+    SISTEMAS,
     abrirSistema,
     valor => { sistemaSessao = valor; }
   );
 }
 
 function abrirSistema(id) {
-  abrirCenaLista(id, T.sistemaPorId, cena => { sistemaSessao = cena; }, pintarSistema, telaSistemas);
+  abrirCenaLista(id, sistemaPorId, cena => { sistemaSessao = cena; }, pintarSistema, telaSistemas);
 }
 
 export function pintarSistema() {
@@ -46,7 +104,7 @@ export function pintarSistema() {
     rota: 'sistema',
     aoLista: telaSistemas,
     repintar: pintarSistema,
-    avaliar: T.avaliarSistema,
+    avaliar: avaliarSistema,
     registrar: registrarSistema,
     tituloFim: 'Sistema desenhado!'
   });
@@ -57,14 +115,14 @@ export function telaCodigos() {
     'codigo',
     '💻 Em voz alta',
     subCena('o que você pensa e o passo seguinte'),
-    T.CODIGOS,
+    CODIGOS,
     abrirCodigo,
     valor => { codigoSessao = valor; }
   );
 }
 
 function abrirCodigo(id) {
-  abrirCenaLista(id, T.codigoPorId, cena => { codigoSessao = cena; }, pintarCodigo, telaCodigos);
+  abrirCenaLista(id, codigoPorId, cena => { codigoSessao = cena; }, pintarCodigo, telaCodigos);
 }
 
 export function pintarCodigo() {
@@ -72,7 +130,7 @@ export function pintarCodigo() {
     rota: 'codigo',
     aoLista: telaCodigos,
     repintar: pintarCodigo,
-    avaliar: T.avaliarCodigo,
+    avaliar: avaliarCodigo,
     registrar: registrarCodigo,
     tituloFim: 'Código falado!'
   });
@@ -83,14 +141,14 @@ export function telaColegas() {
     'colega',
     '🤝 Outra área',
     subCena('o pedido e a oferta. Design, QA e produto'),
-    T.COLEGAS,
+    COLEGAS,
     abrirColega,
     valor => { colegaSessao = valor; }
   );
 }
 
 function abrirColega(id) {
-  abrirCenaLista(id, T.colegaPorId, cena => { colegaSessao = cena; }, pintarColega, telaColegas);
+  abrirCenaLista(id, colegaPorId, cena => { colegaSessao = cena; }, pintarColega, telaColegas);
 }
 
 export function pintarColega() {
@@ -98,7 +156,7 @@ export function pintarColega() {
     rota: 'colega',
     aoLista: telaColegas,
     repintar: pintarColega,
-    avaliar: T.avaliarColega,
+    avaliar: avaliarColega,
     registrar: registrarColega,
     tituloFim: 'Ajuda combinada!'
   });
@@ -109,14 +167,14 @@ export function telaModelos() {
     'modelo',
     '🤖 Para leigos',
     subCena('a ideia e um exemplo. Prompt, alucinação e notas'),
-    T.MODELOS,
+    MODELOS,
     abrirModelo,
     valor => { modeloSessao = valor; }
   );
 }
 
 function abrirModelo(id) {
-  abrirCenaLista(id, T.modeloPorId, cena => { modeloSessao = cena; }, pintarModelo, telaModelos);
+  abrirCenaLista(id, modeloPorId, cena => { modeloSessao = cena; }, pintarModelo, telaModelos);
 }
 
 export function pintarModelo() {
@@ -124,7 +182,7 @@ export function pintarModelo() {
     rota: 'modelo',
     aoLista: telaModelos,
     repintar: pintarModelo,
-    avaliar: T.avaliarModelo,
+    avaliar: avaliarModelo,
     registrar: registrarModelo,
     tituloFim: 'Ideia explicada!'
   });
@@ -135,14 +193,14 @@ export function telaFuros() {
     'furo',
     '🛡️ O furo',
     subCena('o aviso e o plano. CVE, patch e dependência'),
-    T.FUROS,
+    FUROS,
     abrirFuro,
     valor => { furoSessao = valor; }
   );
 }
 
 function abrirFuro(id) {
-  abrirCenaLista(id, T.furoPorId, cena => { furoSessao = cena; }, pintarFuro, telaFuros);
+  abrirCenaLista(id, furoPorId, cena => { furoSessao = cena; }, pintarFuro, telaFuros);
 }
 
 export function pintarFuro() {
@@ -150,7 +208,7 @@ export function pintarFuro() {
     rota: 'furo',
     aoLista: telaFuros,
     repintar: pintarFuro,
-    avaliar: T.avaliarFuro,
+    avaliar: avaliarFuro,
     registrar: registrarFuro,
     tituloFim: 'Furo fechado!'
   });
@@ -161,14 +219,14 @@ export function telaRotinas() {
     'rotina',
     '🏠 Em casa',
     subCena('a casa e a família. Manhã, jantar e noite'),
-    T.ROTINAS,
+    ROTINAS,
     abrirRotina,
     valor => { rotinaSessao = valor; }
   );
 }
 
 function abrirRotina(id) {
-  abrirCenaLista(id, T.rotinaPorId, cena => { rotinaSessao = cena; }, pintarRotina, telaRotinas);
+  abrirCenaLista(id, rotinaPorId, cena => { rotinaSessao = cena; }, pintarRotina, telaRotinas);
 }
 
 export function pintarRotina() {
@@ -176,7 +234,7 @@ export function pintarRotina() {
     rota: 'rotina',
     aoLista: telaRotinas,
     repintar: pintarRotina,
-    avaliar: T.avaliarRotina,
+    avaliar: avaliarRotina,
     registrar: registrarRotina,
     tituloFim: 'Casa contada!'
   });
@@ -187,14 +245,14 @@ export function telaPalestras() {
     'palestra',
     '🎤 Palestra',
     subCena('a abertura, a troca de slide ou o convite às perguntas'),
-    T.PALESTRAS,
+    PALESTRAS,
     abrirPalestra,
     valor => { palestraSessao = valor; }
   );
 }
 
 function abrirPalestra(id) {
-  abrirCenaLista(id, T.palestraPorId, cena => { palestraSessao = cena; }, pintarPalestra, telaPalestras);
+  abrirCenaLista(id, palestraPorId, cena => { palestraSessao = cena; }, pintarPalestra, telaPalestras);
 }
 
 export function pintarPalestra() {
@@ -202,7 +260,7 @@ export function pintarPalestra() {
     rota: 'palestra',
     aoLista: telaPalestras,
     repintar: pintarPalestra,
-    avaliar: T.avaliarPalestra,
+    avaliar: avaliarPalestra,
     registrar: registrarPalestra,
     tituloFim: 'Palestra feita!'
   });
@@ -213,14 +271,14 @@ export function telaDuvidas() {
     'duvida',
     '🙋 Sem a resposta',
     subCena('ganhe tempo e diga quando volta'),
-    T.DUVIDAS,
+    DUVIDAS,
     abrirDuvida,
     valor => { duvidaSessao = valor; }
   );
 }
 
 function abrirDuvida(id) {
-  abrirCenaLista(id, T.duvidaPorId, cena => { duvidaSessao = cena; }, pintarDuvida, telaDuvidas);
+  abrirCenaLista(id, duvidaPorId, cena => { duvidaSessao = cena; }, pintarDuvida, telaDuvidas);
 }
 
 export function pintarDuvida() {
@@ -228,7 +286,7 @@ export function pintarDuvida() {
     rota: 'duvida',
     aoLista: telaDuvidas,
     repintar: pintarDuvida,
-    avaliar: T.avaliarDuvida,
+    avaliar: avaliarDuvida,
     registrar: registrarDuvida,
     tituloFim: 'Resposta adiada!'
   });
@@ -239,14 +297,14 @@ export function telaSinais() {
     'sinal',
     '📶 Sinal ruim',
     subCena('o que falhou na chamada e o que você pede'),
-    T.SINAIS,
+    SINAIS,
     abrirSinal,
     valor => { sinalSessao = valor; }
   );
 }
 
 function abrirSinal(id) {
-  abrirCenaLista(id, T.sinalPorId, cena => { sinalSessao = cena; }, pintarSinal, telaSinais);
+  abrirCenaLista(id, sinalPorId, cena => { sinalSessao = cena; }, pintarSinal, telaSinais);
 }
 
 export function pintarSinal() {
@@ -254,7 +312,7 @@ export function pintarSinal() {
     rota: 'sinal',
     aoLista: telaSinais,
     repintar: pintarSinal,
-    avaliar: T.avaliarSinal,
+    avaliar: avaliarSinal,
     registrar: registrarSinal,
     tituloFim: 'Chamada salva!'
   });
@@ -265,14 +323,14 @@ export function telaFalhas() {
     'falha',
     '🛠️ Por que falhou',
     subCena('o que quebrou e a causa. Deploy, CI e permissão'),
-    T.FALHAS,
+    FALHAS,
     abrirFalha,
     valor => { falhaSessao = valor; }
   );
 }
 
 function abrirFalha(id) {
-  abrirCenaLista(id, T.falhaPorId, cena => { falhaSessao = cena; }, pintarFalha, telaFalhas);
+  abrirCenaLista(id, falhaPorId, cena => { falhaSessao = cena; }, pintarFalha, telaFalhas);
 }
 
 export function pintarFalha() {
@@ -280,7 +338,7 @@ export function pintarFalha() {
     rota: 'falha',
     aoLista: telaFalhas,
     repintar: pintarFalha,
-    avaliar: T.avaliarFalha,
+    avaliar: avaliarFalha,
     registrar: registrarFalha,
     tituloFim: 'Causa dita!'
   });
@@ -291,14 +349,14 @@ export function telaMentorias() {
     'mentoria',
     '🌱 Mentoria',
     subCena('a dica e a ideia por trás'),
-    T.MENTORIAS,
+    MENTORIAS,
     abrirMentoria,
     valor => { mentoriaSessao = valor; }
   );
 }
 
 function abrirMentoria(id) {
-  abrirCenaLista(id, T.mentoriaPorId, cena => { mentoriaSessao = cena; }, pintarMentoria, telaMentorias);
+  abrirCenaLista(id, mentoriaPorId, cena => { mentoriaSessao = cena; }, pintarMentoria, telaMentorias);
 }
 
 export function pintarMentoria() {
@@ -306,7 +364,7 @@ export function pintarMentoria() {
     rota: 'mentoria',
     aoLista: telaMentorias,
     repintar: pintarMentoria,
-    avaliar: T.avaliarMentoria,
+    avaliar: avaliarMentoria,
     registrar: registrarMentoria,
     tituloFim: 'Dica dada!'
   });
@@ -317,14 +375,14 @@ export function telaSocorros() {
     'socorro',
     '🩺 No exterior',
     subCena('o pedido e o detalhe. Farmácia, médico e emergência'),
-    T.SOCORROS,
+    SOCORROS,
     abrirSocorro,
     valor => { socorroSessao = valor; }
   );
 }
 
 function abrirSocorro(id) {
-  abrirCenaLista(id, T.socorroPorId, cena => { socorroSessao = cena; }, pintarSocorro, telaSocorros);
+  abrirCenaLista(id, socorroPorId, cena => { socorroSessao = cena; }, pintarSocorro, telaSocorros);
 }
 
 export function pintarSocorro() {
@@ -332,7 +390,7 @@ export function pintarSocorro() {
     rota: 'socorro',
     aoLista: telaSocorros,
     repintar: pintarSocorro,
-    avaliar: T.avaliarSocorro,
+    avaliar: avaliarSocorro,
     registrar: registrarSocorro,
     tituloFim: 'Socorro dito!'
   });
@@ -343,14 +401,14 @@ export function telaSalarios() {
     'salario',
     '💰 Salário',
     subCena('o pedido e a troca. Faixa, plano de saúde e ações'),
-    T.SALARIOS,
+    SALARIOS,
     abrirSalario,
     valor => { salarioSessao = valor; }
   );
 }
 
 function abrirSalario(id) {
-  abrirCenaLista(id, T.salarioPorId, cena => { salarioSessao = cena; }, pintarSalario, telaSalarios);
+  abrirCenaLista(id, salarioPorId, cena => { salarioSessao = cena; }, pintarSalario, telaSalarios);
 }
 
 export function pintarSalario() {
@@ -358,7 +416,7 @@ export function pintarSalario() {
     rota: 'salario',
     aoLista: telaSalarios,
     repintar: pintarSalario,
-    avaliar: T.avaliarSalario,
+    avaliar: avaliarSalario,
     registrar: registrarSalario,
     tituloFim: 'Oferta falada!'
   });
@@ -369,14 +427,14 @@ export function telaProjetos() {
     'projeto',
     '🧰 Portfólio',
     'Três falas: o problema, a stack e o resultado. A frase modelo só aparece depois.',
-    T.PROJETOS,
+    PROJETOS,
     abrirProjeto,
     valor => { projetoSessao = valor; }
   );
 }
 
 function abrirProjeto(id) {
-  abrirCenaLista(id, T.projetoPorId, cena => { projetoSessao = cena; }, pintarProjeto, telaProjetos);
+  abrirCenaLista(id, projetoPorId, cena => { projetoSessao = cena; }, pintarProjeto, telaProjetos);
 }
 
 export function pintarProjeto() {
@@ -384,7 +442,7 @@ export function pintarProjeto() {
     rota: 'projeto',
     aoLista: telaProjetos,
     repintar: pintarProjeto,
-    avaliar: T.avaliarProjeto,
+    avaliar: avaliarProjeto,
     registrar: registrarProjeto,
     tituloFim: 'Projeto contado!'
   });
@@ -395,14 +453,14 @@ export function telaLinhas() {
     'linha',
     '💻 Linha a linha',
     subCena('o que a linha faz e o nome. Loop, callback, null check e edge case'),
-    T.LINHAS,
+    LINHAS,
     abrirLinha,
     valor => { linhaSessao = valor; }
   );
 }
 
 function abrirLinha(id) {
-  abrirCenaLista(id, T.linhaPorId, cena => { linhaSessao = cena; }, pintarLinha, telaLinhas);
+  abrirCenaLista(id, linhaPorId, cena => { linhaSessao = cena; }, pintarLinha, telaLinhas);
 }
 
 export function pintarLinha() {
@@ -410,7 +468,7 @@ export function pintarLinha() {
     rota: 'linha',
     aoLista: telaLinhas,
     repintar: pintarLinha,
-    avaliar: T.avaliarLinha,
+    avaliar: avaliarLinha,
     registrar: registrarLinha,
     tituloFim: 'Linha dita!'
   });
@@ -421,14 +479,14 @@ export function telaSlacks() {
     'slack',
     '💬 Slack',
     'Duas falas curtas. Você escreve ou fala. Pedir review ou avisar atraso. A frase modelo só aparece depois.',
-    T.SLACKS,
+    SLACKS,
     abrirSlack,
     valor => { slackSessao = valor; }
   );
 }
 
 function abrirSlack(id) {
-  abrirCenaLista(id, T.slackPorId, cena => { slackSessao = cena; }, pintarSlack, telaSlacks);
+  abrirCenaLista(id, slackPorId, cena => { slackSessao = cena; }, pintarSlack, telaSlacks);
 }
 
 export function pintarSlack() {
@@ -436,7 +494,7 @@ export function pintarSlack() {
     rota: 'slack',
     aoLista: telaSlacks,
     repintar: pintarSlack,
-    avaliar: T.avaliarSlack,
+    avaliar: avaliarSlack,
     registrar: registrarSlack,
     tituloFim: 'Recado enviado!'
   });
@@ -447,14 +505,14 @@ export function telaSociais() {
     'social',
     '🍻 Happy hour',
     subCena('o papo e um detalhe. Happy hour, hobby e o Brasil'),
-    T.SOCIAIS,
+    SOCIAIS,
     abrirSocial,
     valor => { socialSessao = valor; }
   );
 }
 
 function abrirSocial(id) {
-  abrirCenaLista(id, T.socialPorId, cena => { socialSessao = cena; }, pintarSocial, telaSociais);
+  abrirCenaLista(id, socialPorId, cena => { socialSessao = cena; }, pintarSocial, telaSociais);
 }
 
 export function pintarSocial() {
@@ -462,7 +520,7 @@ export function pintarSocial() {
     rota: 'social',
     aoLista: telaSociais,
     repintar: pintarSocial,
-    avaliar: T.avaliarSocial,
+    avaliar: avaliarSocial,
     registrar: registrarSocial,
     tituloFim: 'Papo feito!'
   });
@@ -473,14 +531,14 @@ export function telaTermos() {
     'termo',
     '🔤 Termos técnicos',
     subCena('o som e uma frase. Cache, queue, SQL, GUI, height e width'),
-    T.TERMOS,
+    TERMOS,
     abrirTermo,
     valor => { termoSessao = valor; }
   );
 }
 
 function abrirTermo(id) {
-  abrirCenaLista(id, T.termoPorId, cena => { termoSessao = cena; }, pintarTermo, telaTermos);
+  abrirCenaLista(id, termoPorId, cena => { termoSessao = cena; }, pintarTermo, telaTermos);
 }
 
 export function pintarTermo() {
@@ -488,7 +546,7 @@ export function pintarTermo() {
     rota: 'termo',
     aoLista: telaTermos,
     repintar: pintarTermo,
-    avaliar: T.avaliarTermo,
+    avaliar: avaliarTermo,
     registrar: registrarTermo,
     tituloFim: 'Som dito!'
   });
@@ -499,14 +557,14 @@ export function telaGestores() {
     'gestor',
     '🗣️ Feedback 1:1',
     'Duas falas com o gestor: ouça o ponto e devolva um pedido. A frase modelo só aparece depois.',
-    T.GESTORES,
+    GESTORES,
     abrirGestor,
     valor => { gestorSessao = valor; }
   );
 }
 
 function abrirGestor(id) {
-  abrirCenaLista(id, T.gestorPorId, cena => { gestorSessao = cena; }, pintarGestor, telaGestores);
+  abrirCenaLista(id, gestorPorId, cena => { gestorSessao = cena; }, pintarGestor, telaGestores);
 }
 
 export function pintarGestor() {
@@ -514,7 +572,7 @@ export function pintarGestor() {
     rota: 'gestor',
     aoLista: telaGestores,
     repintar: pintarGestor,
-    avaliar: T.avaliarGestor,
+    avaliar: avaliarGestor,
     registrar: registrarGestor,
     tituloFim: 'Feedback feito!'
   });
@@ -525,14 +583,14 @@ export function telaFinais() {
     'final',
     '❓ Pergunta final',
     'Duas falas no fim da entrevista: a pergunta e um detalhe. A frase modelo só aparece depois.',
-    T.FINAIS,
+    FINAIS,
     abrirFinal,
     valor => { finalSessao = valor; }
   );
 }
 
 function abrirFinal(id) {
-  abrirCenaLista(id, T.finalPorId, cena => { finalSessao = cena; }, pintarFinal, telaFinais);
+  abrirCenaLista(id, finalPorId, cena => { finalSessao = cena; }, pintarFinal, telaFinais);
 }
 
 export function pintarFinal() {
@@ -540,7 +598,7 @@ export function pintarFinal() {
     rota: 'final',
     aoLista: telaFinais,
     repintar: pintarFinal,
-    avaliar: T.avaliarFinal,
+    avaliar: avaliarFinal,
     registrar: registrarFinal,
     tituloFim: 'Pergunta feita!'
   });
@@ -551,14 +609,14 @@ export function telaViagens() {
     'viagem',
     '🛫 Viagem a trabalho',
     subCena('a situação e o pedido. Conexão, imigração ou táxi'),
-    T.VIAGENS,
+    VIAGENS,
     abrirViagem,
     valor => { viagemSessao = valor; }
   );
 }
 
 function abrirViagem(id) {
-  abrirCenaLista(id, T.viagemPorId, cena => { viagemSessao = cena; }, pintarViagem, telaViagens);
+  abrirCenaLista(id, viagemPorId, cena => { viagemSessao = cena; }, pintarViagem, telaViagens);
 }
 
 export function pintarViagem() {
@@ -566,7 +624,7 @@ export function pintarViagem() {
     rota: 'viagem',
     aoLista: telaViagens,
     repintar: pintarViagem,
-    avaliar: T.avaliarViagem,
+    avaliar: avaliarViagem,
     registrar: registrarViagem,
     tituloFim: 'Viagem feita!'
   });

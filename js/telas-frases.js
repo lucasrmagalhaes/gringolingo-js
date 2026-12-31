@@ -7,10 +7,11 @@ import { avaliarResposta, pontuarSombra } from './conversa.js';
 import { CATEGORIAS, FRASES, frasesDaCategoria, itemDaFrase, avaliarFrase, escolherSombra, montarDesafioFala, falaConta, xpDaFala, ordenarSombra, textoDaSombra } from './frases.js';
 import { h, embaralhar } from './util.js';
 import { app, timerDeTela, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva, definirSessao, definirIntervaloFala } from './nucleo.js';
-import { topoVoltar, campoResposta, cartaoTutor, pintarFim } from './fala-comum.js';
+import { campoResposta, cartaoTutor, pintarFim } from './fala-comum.js';
 import { telaExercicio } from './telas-licao.js';
 import { telaConversa } from './telas-conversa.js';
 import { telaInicial } from './telas-inicio.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let sombraSessao = null;
 

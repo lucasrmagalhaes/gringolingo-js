@@ -13,7 +13,7 @@ export function cartaoSobre() {
   return h('div', { class: 'card sobre-card' },
     h('div', { class: 'sobre-textos' },
       h('div', { class: 'nivel-titulo' }, '🦜 Sobre o GringoLingo'),
-      h('div', { class: 'revisao-sub' }, 'Feito em JavaScript puro, sem frameworks: funciona offline, sincroniza na nuvem e é de graça.')
+      h('div', { class: 'revisao-sub' }, 'Feito em JavaScript puro, sem frameworks: as lições funcionam offline, sincroniza na nuvem e é de graça.')
     ),
     h('div', { class: 'sobre-botoes' },
       h('button', {
@@ -24,6 +24,50 @@ export function cartaoSobre() {
       h('button', { class: 'pilula btn-perfil', type: 'button', onclick: telaPrivacidade }, '🔒 Privacidade'),
       h('a', { class: 'pilula btn-perfil sobre-link', href: 'https://github.com/lucasrmagalhaes/gringolingo-js', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Código fonte. Abre em outra aba.' }, '🐙 Código')
     )
+  );
+}
+
+function perguntarAoSw(pergunta, aoResponder) {
+  const sw = navigator.serviceWorker?.controller;
+  if (!sw) return false;
+  const canal = new MessageChannel();
+  canal.port1.onmessage = ev => aoResponder(ev.data);
+  sw.postMessage(pergunta, [canal.port2]);
+  return true;
+}
+
+// As lições já ficam guardadas. Aqui a pessoa escolhe guardar também os treinos que ainda não abriu.
+export function cartaoOffline() {
+  if (!('serviceWorker' in navigator)) return '';
+  const texto = h('div', { class: 'revisao-sub', role: 'status' }, 'Conferindo o que já está neste aparelho…');
+  const botao = h('button', { class: 'btn btn-azul', type: 'button', hidden: true }, 'BAIXAR PARA USAR SEM INTERNET');
+  const mostrar = ({ total, faltam }) => {
+    botao.hidden = !faltam;
+    botao.disabled = false;
+    texto.textContent = faltam
+      ? `As lições e as revisões já funcionam sem internet. Dos treinos de fala, só os que você já abriu. Faltam ${faltam} de ${total} partes, menos de 1 MB no total.`
+      : 'Tudo guardado. O app inteiro abre sem internet.';
+  };
+  botao.addEventListener('click', () => {
+    if (navigator.onLine === false) {
+      texto.textContent = 'Sem internet agora. Conecte para baixar.';
+      return;
+    }
+    botao.disabled = true;
+    perguntarAoSw('baixar-tudo', r => {
+      if (!r.fim) {
+        texto.textContent = `Baixando… ${r.total - r.faltam} de ${r.total} partes.`;
+        return;
+      }
+      mostrar(r);
+      if (r.faltam) texto.textContent = `Não consegui baixar ${r.faltam} partes. O resto ficou guardado. Tente de novo.`;
+    });
+  });
+  if (!perguntarAoSw('quanto-falta', mostrar)) texto.textContent = 'O app ainda está se preparando para funcionar sem internet. Abra de novo em instantes.';
+  return h('div', { class: 'card offline-card' },
+    h('div', { class: 'nivel-titulo' }, '📶 Usar sem internet'),
+    texto,
+    botao
   );
 }
 
@@ -149,9 +193,6 @@ export function registrarServiceWorker() {
     location.reload();
   });
   navigator.serviceWorker.register('./sw.js').then(registro => {
-    const pedirTreinos = sw => { try { sw.postMessage('precache-treinos'); } catch { /* o cache em runtime cobre o buraco */ } };
-    if (registro.active) pedirTreinos(registro.active);
-    else navigator.serviceWorker.ready.then(pronto => { if (pronto.active) pedirTreinos(pronto.active); });
     if (registro.waiting && navigator.serviceWorker.controller) avisarAtualizacao(registro);
     registro.addEventListener('updatefound', () => {
       const novo = registro.installing;

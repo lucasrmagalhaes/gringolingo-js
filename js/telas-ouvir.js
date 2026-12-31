@@ -5,9 +5,10 @@ import { sons, falar, falarSequencia, temTts } from './audio.js';
 import { SONS, CLIPS, somPorId, clipPorId, montarItem, corrigirClip, TAXA_NORMAL, TAXA_DEVAGAR } from './pronuncia.js';
 import { h, embaralhar } from './util.js';
 import { app, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { topoVoltar, pintarFim, ligarTeclasDaFala } from './fala-comum.js';
+import { pintarFim, ligarTeclasDaFala } from './fala-comum.js';
 import { telaPainel } from './telas-painel.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let pronunciaSessao = null;
 export let ouvidoSessao = null;

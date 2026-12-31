@@ -23,7 +23,7 @@ describe('service worker', () => {
     }
   });
 
-  test('todo módulo js/ de primeiro nível está no precache (ou é sabidamente tardio)', () => {
+  test('todo módulo js/ de primeiro nível está numa lista do sw.js (ou é sabidamente tardio)', () => {
     const tardios = new Set(['dicionario-dados.js']);
     const modulos = readdirSync(join(RAIZ, 'js')).filter(f => f.endsWith('.js'));
     for (const m of modulos) {

@@ -5,7 +5,7 @@ import { estado, streakAtual, nivelInfo, resumoSurpresa, alternarEstrela, estrel
 import { ROTULO_NIVEL } from './fluencia.js';
 import { diaDaTrilha, textoDoDia, contaNaTrilha, treinoFeito, passoDaTrilha } from './trilha.js';
 import { termosDaFala } from './caderno.js';
-import { textoDaJunta } from './grafico.js';
+import { montarJunta, textoDaJunta } from './grafico.js';
 import { montarAbertas, textoDasAbertas } from './pista.js';
 import { montarMes, textoDoMes } from './visto.js';
 import { textoDaSurpresa } from './facil.js';
@@ -14,29 +14,26 @@ import { filaEspacada } from './espaco.js';
 import { CATEGORIAS as GRUPOS_HUB, TREINOS, filtrarTreinos, treinoRecomendado, ordenarTreinos, filtrarEstrelas, treinoContinuar, textoDoContinuar, estadoDoNo, estrelaVisivelNoNo } from './hub.js';
 import { h } from './util.js';
 import { diaLocalAgora } from './nucleo.js';
-import { telaNivel } from './treinos-fluencia.js';
-import { planoDaJunta } from './treinos-montados.js';
 import { cartaoLote, cartaoSaldo, cartaoPasso, cartaoMaior, cartaoMenor, cartaoDiferenca, cartaoMeio, cartaoVariedade, cartaoModa, cartaoRepeticao, cartaoExtensao, cartaoVao, cartaoProporcao, cartaoCobertura, cartaoIntervalo, cartaoCadencia, cartaoDensidade, cartaoPeso, cartaoSobra, cartaoResto, cartaoGrao, cartaoCurto, cartaoLongo, cartaoSalto, cartaoMediana, cartaoMosaico, cartaoTurno, cartaoVirada, cartaoFaixa, cartaoAbertura, cartaoEstacao, cartaoFecho } from './hub-cartoes-ritmo.js';
 import { cartaoBalanco, cartaoFila, cartaoHoje, cartaoEstreia, cartaoSequencia, cartaoComparacao, cartaoPalavra, cartaoGrupo, cartaoEstrela, cartaoAcerto, cartaoPico, cartaoApoio, cartaoNota, cartaoDias, cartaoRitmo, cartaoLacuna, cartaoFalta, cartaoDuracao, cartaoUltima, cartaoPrimeira, cartaoHiato, cartaoCostume, cartaoMarca, cartaoAuge, cartaoSete, cartaoSoma, cartaoPorDia, cartaoParte, cartaoFora, cartaoTotal } from './hub-cartoes-semana.js';
 import { cartaoAusencia, cartaoPratica, cartaoReforco, cartaoRecado, cartaoVez, cartaoRetorno, cartaoFicha, cartaoBaralho, cartaoSombra, cartaoPergunta, cartaoEscuta, cartaoSom, cartaoVerbo, cartaoNumero, cartaoReducao, cartaoExpressao, cartaoIdioma } from './hub-cartoes-memoria.js';
 import { abrirTreino } from './mapa-treinos.js';
 import { telaConversa } from './telas-conversa.js';
 
+export function planoDaJunta() {
+  const soma = somarSemana(estado.painel, diaLocalAgora());
+  return montarJunta({
+    erros: estado.errosFala,
+    agenda: estado.agendaFala,
+    hoje: diaLocalAgora(),
+    minutos: soma.minutos,
+    meta: estado.metaMinutos
+  });
+}
+
 export let filtroHub = { categoria: 'todos', busca: '', estrela: false };
 let uniHub = -1;
 const CORU = { trabalho: ['#1CB0F6', '#1899D6', 'Para o trampo'], entrevista: ['#7B61FF', '#5A45D6', 'Na mesa'], cotidiano: ['#58CC02', '#3D9B00', 'No corre'], pronuncia: ['#FF9600', '#D97E00', 'Na lingua'], revisao: ['#FFC800', '#D4A600', 'De novo'] };
-
-export function cartaoNivel() {
-  if (estado.nivelFala) return '';
-  return h('button', { class: 'card revisao nivel-atalho', type: 'button', onclick: telaNivel },
-    h('span', { class: 'revisao-emoji' }, '🎯'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Teste de nível'),
-      h('div', { class: 'revisao-sub' }, 'Oito perguntas. O app passa a sugerir o seu ponto, de A1 a B2.')
-    ),
-    h('span', { class: 'revisao-seta' }, '›')
-  );
-}
 
 function botaoFluencia(emoji, titulo, sub, onclick) {
   return h('button', { class: 'card revisao', type: 'button', onclick },

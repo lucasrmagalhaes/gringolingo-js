@@ -1,8 +1,18 @@
+import { importar } from './util.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
 export const nuvemConfigurada = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 let cliente = null;
+const ouvintes = [];
+
+// Sem sessão guardada nem volta de login na URL, não há conta para conferir.
+// Assim, quem joga sem conta não baixa o Supabase.
+function podeTerSessao() {
+  if (cliente) return true;
+  if (new URLSearchParams(location.search).has('code') || location.hash.includes('access_token')) return true;
+  return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.includes('auth-token'));
+}
 
 export const SENHA_MINIMA = 8;
 
@@ -66,8 +76,10 @@ async function obterCliente() {
   if (!nuvemConfigurada) return null;
   if (!cliente) {
     try {
-      const { createClient } = await import('./vendor/supabase.js');
+      const { createClient } = await importar('./vendor/supabase.js');
+      if (cliente) return cliente;
       cliente = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { flowType: 'pkce' } });
+      ouvintes.forEach(cb => cliente.auth.onAuthStateChange(cb));
     } catch {
       throw new Error('Nuvem indisponível no momento 📡');
     }
@@ -147,6 +159,7 @@ export async function provedoresDaConta() {
 }
 
 export async function sessaoAtual() {
+  if (!podeTerSessao()) return null;
   const c = await obterCliente();
   if (!c) return null;
   const { data } = await c.auth.getSession();
@@ -185,8 +198,12 @@ export async function sair() {
 }
 
 export async function aoMudarAuth(cb) {
-  const c = await obterCliente();
-  if (c) c.auth.onAuthStateChange((evento, sessao) => cb(evento, sessao));
+  const avisar = (evento, sessao) => cb(evento, sessao);
+  if (cliente) {
+    cliente.auth.onAuthStateChange(avisar);
+    return;
+  }
+  ouvintes.push(avisar);
 }
 
 async function usuarioDaSessao(c) {

@@ -6,9 +6,10 @@ import { preferirNivel } from './fluencia.js';
 import { OPINIOES, opiniaoPorId, avaliarOpiniao, CENAS_FALA, cenaPorId, avaliarCena, RAPIDOS, rapidoPorId, avaliarRapido, SEGUNDOS_RAPIDO } from './opiniao.js';
 import { h } from './util.js';
 import { app, telaAtiva, intervaloRapido, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva, definirIntervaloRapido } from './nucleo.js';
-import { topoVoltar, campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
+import { campoResposta, cartaoTutor, pintarFim, cartaoComNivel, filaAdaptada, fecharNota, ligarTeclasDaFala, descartarVoz, finalizarGravacao, barraGravar, barraModelo } from './fala-comum.js';
 import { novaCena, concluirCena, pintarCenaFala } from './motor-cenas.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let opiniaoSessao = null;
 export let descreverSessao = null;

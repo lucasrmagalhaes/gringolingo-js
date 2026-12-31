@@ -227,8 +227,8 @@ describe('disjuntor, aluguel e pulso', () => {
     assert.equal(regra.includes('#'), false);
     const atalho = css.slice(css.indexOf('.tropeco-btn {'), css.indexOf('.tropeco-btn {') + 80);
     assert.match(atalho, /min-height: 44px/);
-    assert.match(app, /type: 'button', onclick: abrirFala/);
-    assert.match(app, /type: 'button', onclick: telaPerguntaDia/);
+    assert.match(app, /type: 'button', onclick: \(\) => abrirTela\('abrirFala'\)/);
+    assert.match(app, /type: 'button', onclick: \(\) => abrirTela\('telaPerguntaDia'\)/);
     assert.match(app, /type: 'button', onclick: \(\) => abrirRapido\(\)/);
     assert.equal((app.match(/function cartaoMeta\(/g) || []).length, 1);
     assert.equal((app.match(/function cartaoMaior\(/g) || []).length, 1);

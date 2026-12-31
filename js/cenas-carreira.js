@@ -1,7 +1,11 @@
 // Cenas de carreira e produto, da cultura ao futuro.
 
 import { registrarFuturo, registrarCultura, registrarAumento, registrarRota as registrarFalaRota, registrarVivo, registrarProduto, registrarFecho, registrarMapa, registrarDuro, registrarProposta, registrarNarrar, registrarBanco, registrarRecusa } from './game.js';
-import { T } from './nucleo.js';
+import { CULTURAS, culturaPorId, avaliarCultura, AUMENTOS, aumentoPorId, avaliarAumento, ROTAS, rotaPorId, avaliarRota } from './cultura.js';
+import { VIVOS, vivoPorId, avaliarVivo, PRODUTOS, produtoPorId, avaliarProduto, FECHOS, fechoPorId, avaliarFecho } from './vivo.js';
+import { NARRAS, narraPorId, avaliarNarra, BANCOS, bancoPorId, avaliarBanco, RECUSAS, recusaPorId, avaliarRecusa } from './narra.js';
+import { MAPAS, mapaPorId, avaliarMapa, DUROS, duroPorId, avaliarDuro, PROPOSTAS, propostaPorId, avaliarProposta } from './time.js';
+import { FUTUROS, futuroPorId, avaliarFuturo } from './futuro.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export let futuroSessao = null;
@@ -18,19 +22,55 @@ export let narraSessao = null;
 export let bancoSessao = null;
 export let recusaSessao = null;
 
+export function telasDeCarreira() {
+  return {
+    futuro: telaFuturos,
+    cultura: telaCulturas,
+    aumento: telaAumentos,
+    rota: telaRotas,
+    vivo: telaVivos,
+    produto: telaProdutos,
+    fecho: telaFechos,
+    mapa: telaMapas,
+    duro: telaDuros,
+    proposta: telaPropostas,
+    narrar: telaNarras,
+    banco: telaBancos,
+    recusa: telaRecusas
+  };
+}
+
+export function rotasDeCarreira() {
+  return {
+    futuro: () => (futuroSessao && !futuroSessao.concluido ? pintarFuturo() : telaFuturos()),
+    cultura: () => (culturaSessao && !culturaSessao.concluido ? pintarCultura() : telaCulturas()),
+    aumento: () => (aumentoSessao && !aumentoSessao.concluido ? pintarAumento() : telaAumentos()),
+    rota: () => (rotaSessao && !rotaSessao.concluido ? pintarRota() : telaRotas()),
+    vivo: () => (vivoSessao && !vivoSessao.concluido ? pintarVivo() : telaVivos()),
+    produto: () => (produtoSessao && !produtoSessao.concluido ? pintarProduto() : telaProdutos()),
+    fecho: () => (fechoSessao && !fechoSessao.concluido ? pintarFecho() : telaFechos()),
+    mapa: () => (mapaSessao && !mapaSessao.concluido ? pintarMapa() : telaMapas()),
+    duro: () => (duroSessao && !duroSessao.concluido ? pintarDuro() : telaDuros()),
+    proposta: () => (propostaSessao && !propostaSessao.concluido ? pintarProposta() : telaPropostas()),
+    narrar: () => (narraSessao && !narraSessao.concluido ? pintarNarra() : telaNarras()),
+    banco: () => (bancoSessao && !bancoSessao.concluido ? pintarBanco() : telaBancos()),
+    recusa: () => (recusaSessao && !recusaSessao.concluido ? pintarRecusa() : telaRecusas())
+  };
+}
+
 export function telaCulturas() {
   listarCena(
     'cultura',
     '🎬 Esporte, filme e série',
     subCena('o assunto e um detalhe'),
-    T.CULTURAS,
+    CULTURAS,
     abrirCultura,
     valor => { culturaSessao = valor; }
   );
 }
 
 function abrirCultura(id) {
-  abrirCenaLista(id, T.culturaPorId, cena => { culturaSessao = cena; }, pintarCultura, telaCulturas);
+  abrirCenaLista(id, culturaPorId, cena => { culturaSessao = cena; }, pintarCultura, telaCulturas);
 }
 
 export function pintarCultura() {
@@ -38,7 +78,7 @@ export function pintarCultura() {
     rota: 'cultura',
     aoLista: telaCulturas,
     repintar: pintarCultura,
-    avaliar: T.avaliarCultura,
+    avaliar: avaliarCultura,
     registrar: registrarCultura,
     tituloFim: 'Papo feito!'
   });
@@ -49,14 +89,14 @@ export function telaAumentos() {
     'aumento',
     '🏆 O aumento',
     subCena('o pedido e a prova'),
-    T.AUMENTOS,
+    AUMENTOS,
     abrirAumento,
     valor => { aumentoSessao = valor; }
   );
 }
 
 function abrirAumento(id) {
-  abrirCenaLista(id, T.aumentoPorId, cena => { aumentoSessao = cena; }, pintarAumento, telaAumentos);
+  abrirCenaLista(id, aumentoPorId, cena => { aumentoSessao = cena; }, pintarAumento, telaAumentos);
 }
 
 export function pintarAumento() {
@@ -64,7 +104,7 @@ export function pintarAumento() {
     rota: 'aumento',
     aoLista: telaAumentos,
     repintar: pintarAumento,
-    avaliar: T.avaliarAumento,
+    avaliar: avaliarAumento,
     registrar: registrarAumento,
     tituloFim: 'Pedido feito!'
   });
@@ -75,14 +115,14 @@ export function telaRotas() {
     'rota',
     '🔌 A API',
     subCena('a rota e um detalhe'),
-    T.ROTAS,
+    ROTAS,
     abrirRota,
     valor => { rotaSessao = valor; }
   );
 }
 
 function abrirRota(id) {
-  abrirCenaLista(id, T.rotaPorId, cena => { rotaSessao = cena; }, pintarRota, telaRotas);
+  abrirCenaLista(id, rotaPorId, cena => { rotaSessao = cena; }, pintarRota, telaRotas);
 }
 
 export function pintarRota() {
@@ -90,7 +130,7 @@ export function pintarRota() {
     rota: 'rota',
     aoLista: telaRotas,
     repintar: pintarRota,
-    avaliar: T.avaliarRota,
+    avaliar: avaliarRota,
     registrar: registrarFalaRota,
     tituloFim: 'Rota explicada!'
   });
@@ -101,14 +141,14 @@ export function telaVivos() {
     'vivo',
     '🔥 Ao vivo',
     subCena('o status e um pedido'),
-    T.VIVOS,
+    VIVOS,
     abrirVivo,
     valor => { vivoSessao = valor; }
   );
 }
 
 function abrirVivo(id) {
-  abrirCenaLista(id, T.vivoPorId, cena => { vivoSessao = cena; }, pintarVivo, telaVivos);
+  abrirCenaLista(id, vivoPorId, cena => { vivoSessao = cena; }, pintarVivo, telaVivos);
 }
 
 export function pintarVivo() {
@@ -116,7 +156,7 @@ export function pintarVivo() {
     rota: 'vivo',
     aoLista: telaVivos,
     repintar: pintarVivo,
-    avaliar: T.avaliarVivo,
+    avaliar: avaliarVivo,
     registrar: registrarVivo,
     tituloFim: 'Status dado!'
   });
@@ -127,14 +167,14 @@ export function telaProdutos() {
     'produto',
     '📦 Com o produto',
     subCena('o prazo e o corte'),
-    T.PRODUTOS,
+    PRODUTOS,
     abrirProduto,
     valor => { produtoSessao = valor; }
   );
 }
 
 function abrirProduto(id) {
-  abrirCenaLista(id, T.produtoPorId, cena => { produtoSessao = cena; }, pintarProduto, telaProdutos);
+  abrirCenaLista(id, produtoPorId, cena => { produtoSessao = cena; }, pintarProduto, telaProdutos);
 }
 
 export function pintarProduto() {
@@ -142,7 +182,7 @@ export function pintarProduto() {
     rota: 'produto',
     aoLista: telaProdutos,
     repintar: pintarProduto,
-    avaliar: T.avaliarProduto,
+    avaliar: avaliarProduto,
     registrar: registrarProduto,
     tituloFim: 'Combinado!'
   });
@@ -153,14 +193,14 @@ export function telaFechos() {
     'fecho',
     '🙋 Suas perguntas',
     subCena('a pergunta e um detalhe'),
-    T.FECHOS,
+    FECHOS,
     abrirFecho,
     valor => { fechoSessao = valor; }
   );
 }
 
 function abrirFecho(id) {
-  abrirCenaLista(id, T.fechoPorId, cena => { fechoSessao = cena; }, pintarFecho, telaFechos);
+  abrirCenaLista(id, fechoPorId, cena => { fechoSessao = cena; }, pintarFecho, telaFechos);
 }
 
 export function pintarFecho() {
@@ -168,7 +208,7 @@ export function pintarFecho() {
     rota: 'fecho',
     aoLista: telaFechos,
     repintar: pintarFecho,
-    avaliar: T.avaliarFecho,
+    avaliar: avaliarFecho,
     registrar: registrarFecho,
     tituloFim: 'Pergunta feita!'
   });
@@ -179,14 +219,14 @@ export function telaNarras() {
     'narrar',
     '🎙️ O par narrado',
     subCena('o pensamento e a linha'),
-    T.NARRAS,
+    NARRAS,
     abrirNarra,
     valor => { narraSessao = valor; }
   );
 }
 
 function abrirNarra(id) {
-  abrirCenaLista(id, T.narraPorId, cena => { narraSessao = cena; }, pintarNarra, telaNarras);
+  abrirCenaLista(id, narraPorId, cena => { narraSessao = cena; }, pintarNarra, telaNarras);
 }
 
 export function pintarNarra() {
@@ -194,7 +234,7 @@ export function pintarNarra() {
     rota: 'narrar',
     aoLista: telaNarras,
     repintar: pintarNarra,
-    avaliar: T.avaliarNarra,
+    avaliar: avaliarNarra,
     registrar: registrarNarrar,
     tituloFim: 'Linha dita!'
   });
@@ -205,14 +245,14 @@ export function telaBancos() {
     'banco',
     '🗄️ Banco ou cache',
     subCena('onde guarda e a fonte'),
-    T.BANCOS,
+    BANCOS,
     abrirBanco,
     valor => { bancoSessao = valor; }
   );
 }
 
 function abrirBanco(id) {
-  abrirCenaLista(id, T.bancoPorId, cena => { bancoSessao = cena; }, pintarBanco, telaBancos);
+  abrirCenaLista(id, bancoPorId, cena => { bancoSessao = cena; }, pintarBanco, telaBancos);
 }
 
 export function pintarBanco() {
@@ -220,7 +260,7 @@ export function pintarBanco() {
     rota: 'banco',
     aoLista: telaBancos,
     repintar: pintarBanco,
-    avaliar: T.avaliarBanco,
+    avaliar: avaliarBanco,
     registrar: registrarBanco,
     tituloFim: 'Escolha dita!'
   });
@@ -231,14 +271,14 @@ export function telaRecusas() {
     'recusa',
     '🙅 O não educado',
     subCena('o não e o outro caminho'),
-    T.RECUSAS,
+    RECUSAS,
     abrirRecusa,
     valor => { recusaSessao = valor; }
   );
 }
 
 function abrirRecusa(id) {
-  abrirCenaLista(id, T.recusaPorId, cena => { recusaSessao = cena; }, pintarRecusa, telaRecusas);
+  abrirCenaLista(id, recusaPorId, cena => { recusaSessao = cena; }, pintarRecusa, telaRecusas);
 }
 
 export function pintarRecusa() {
@@ -246,7 +286,7 @@ export function pintarRecusa() {
     rota: 'recusa',
     aoLista: telaRecusas,
     repintar: pintarRecusa,
-    avaliar: T.avaliarRecusa,
+    avaliar: avaliarRecusa,
     registrar: registrarRecusa,
     tituloFim: 'Caminho dito!'
   });
@@ -257,14 +297,14 @@ export function telaMapas() {
     'mapa',
     '🗺️ O mapa',
     subCena('a arquitetura e o fluxo'),
-    T.MAPAS,
+    MAPAS,
     abrirMapa,
     valor => { mapaSessao = valor; }
   );
 }
 
 function abrirMapa(id) {
-  abrirCenaLista(id, T.mapaPorId, cena => { mapaSessao = cena; }, pintarMapa, telaMapas);
+  abrirCenaLista(id, mapaPorId, cena => { mapaSessao = cena; }, pintarMapa, telaMapas);
 }
 
 export function pintarMapa() {
@@ -272,7 +312,7 @@ export function pintarMapa() {
     rota: 'mapa',
     aoLista: telaMapas,
     repintar: pintarMapa,
-    avaliar: T.avaliarMapa,
+    avaliar: avaliarMapa,
     registrar: registrarMapa,
     tituloFim: 'Mapa dito!'
   });
@@ -283,14 +323,14 @@ export function telaDuros() {
     'duro',
     '🗣️ O ponto difícil',
     subCena('o ponto e o pedido'),
-    T.DUROS,
+    DUROS,
     abrirDuro,
     valor => { duroSessao = valor; }
   );
 }
 
 function abrirDuro(id) {
-  abrirCenaLista(id, T.duroPorId, cena => { duroSessao = cena; }, pintarDuro, telaDuros);
+  abrirCenaLista(id, duroPorId, cena => { duroSessao = cena; }, pintarDuro, telaDuros);
 }
 
 export function pintarDuro() {
@@ -298,7 +338,7 @@ export function pintarDuro() {
     rota: 'duro',
     aoLista: telaDuros,
     repintar: pintarDuro,
-    avaliar: T.avaliarDuro,
+    avaliar: avaliarDuro,
     registrar: registrarDuro,
     tituloFim: 'Ponto dito!'
   });
@@ -309,14 +349,14 @@ export function telaPropostas() {
     'proposta',
     '📐 A proposta',
     subCena('a proposta e a troca'),
-    T.PROPOSTAS,
+    PROPOSTAS,
     abrirProposta,
     valor => { propostaSessao = valor; }
   );
 }
 
 function abrirProposta(id) {
-  abrirCenaLista(id, T.propostaPorId, cena => { propostaSessao = cena; }, pintarProposta, telaPropostas);
+  abrirCenaLista(id, propostaPorId, cena => { propostaSessao = cena; }, pintarProposta, telaPropostas);
 }
 
 export function pintarProposta() {
@@ -324,7 +364,7 @@ export function pintarProposta() {
     rota: 'proposta',
     aoLista: telaPropostas,
     repintar: pintarProposta,
-    avaliar: T.avaliarProposta,
+    avaliar: avaliarProposta,
     registrar: registrarProposta,
     tituloFim: 'Proposta dita!'
   });
@@ -335,14 +375,14 @@ export function telaFuturos() {
     'futuro',
     '🚀 Daqui a cinco anos',
     subCena('a meta e o caminho'),
-    T.FUTUROS,
+    FUTUROS,
     abrirFuturo,
     valor => { futuroSessao = valor; }
   );
 }
 
 function abrirFuturo(id) {
-  abrirCenaLista(id, T.futuroPorId, cena => { futuroSessao = cena; }, pintarFuturo, telaFuturos);
+  abrirCenaLista(id, futuroPorId, cena => { futuroSessao = cena; }, pintarFuturo, telaFuturos);
 }
 
 export function pintarFuturo() {
@@ -350,7 +390,7 @@ export function pintarFuturo() {
     rota: 'futuro',
     aoLista: telaFuturos,
     repintar: pintarFuturo,
-    avaliar: T.avaliarFuturo,
+    avaliar: avaliarFuturo,
     registrar: registrarFuturo,
     tituloFim: 'Plano dito!'
   });

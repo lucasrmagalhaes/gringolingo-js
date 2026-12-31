@@ -1,7 +1,12 @@
 // Cenas de falhas de processo e de recursos, do impasse ao cadeado.
 
 import { registrarImpasse, registrarDominio, registrarMorta, registrarPonteiro, registrarEleicao, registrarFreio, registrarPausa, registrarDeriva, registrarDescritor, registrarReserva, registrarVarredura, registrarPorta, registrarInodo, registrarSaida, registrarManada, registrarGotejo, registrarFrio, registrarCadeado } from './game.js';
-import { T } from './nucleo.js';
+import { IMPASSES, impassePorId, avaliarImpasse, DOMINIOS, dominioPorId, avaliarDominio, MORTAS, mortaPorId, avaliarMorta } from './impasse.js';
+import { PONTEIROS, ponteiroPorId, avaliarPonteiro, ELEICOES, eleicaoPorId, avaliarEleicao, FREIOS, freioPorId, avaliarFreio } from './ponteiro.js';
+import { PAUSAS, pausaPorId, avaliarPausa, DERIVAS, derivaPorId, avaliarDeriva, DESCRITORES, descritorPorId, avaliarDescritor } from './pausa.js';
+import { RESERVAS, reservaPorId, avaliarReserva, VARREDURAS, varreduraPorId, avaliarVarredura, PORTAS, portaPorId, avaliarPorta } from './reserva.js';
+import { INODOS, inodoPorId, avaliarInodo, SAIDAS, saidaPorId, avaliarSaida, MANADAS, manadaPorId, avaliarManada } from './inodo.js';
+import { GOTEJOS, gotejoPorId, avaliarGotejo, FRIOS, frioPorId, avaliarFrio, CADEADOS, cadeadoPorId, avaliarCadeado } from './gotejo.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaImpasses() {
@@ -9,14 +14,14 @@ export function telaImpasses() {
     'impasse',
     '🪢 O impasse',
     subCena('a espera e a soltura'),
-    T.IMPASSES,
+    IMPASSES,
     abrirImpasse,
     valor => { impasseSessao = valor; }
   );
 }
 
 function abrirImpasse(id) {
-  abrirCenaLista(id, T.impassePorId, cena => { impasseSessao = cena; }, pintarImpasse, telaImpasses);
+  abrirCenaLista(id, impassePorId, cena => { impasseSessao = cena; }, pintarImpasse, telaImpasses);
 }
 
 export function pintarImpasse() {
@@ -24,7 +29,7 @@ export function pintarImpasse() {
     rota: 'impasse',
     aoLista: telaImpasses,
     repintar: pintarImpasse,
-    avaliar: T.avaliarImpasse,
+    avaliar: avaliarImpasse,
     registrar: registrarImpasse,
     tituloFim: 'Impasse solto!'
   });
@@ -35,14 +40,14 @@ export function telaDominios() {
     'dominio',
     '🏷️ O domínio',
     subCena('a falha e o endereço'),
-    T.DOMINIOS,
+    DOMINIOS,
     abrirDominio,
     valor => { dominioSessao = valor; }
   );
 }
 
 function abrirDominio(id) {
-  abrirCenaLista(id, T.dominioPorId, cena => { dominioSessao = cena; }, pintarDominio, telaDominios);
+  abrirCenaLista(id, dominioPorId, cena => { dominioSessao = cena; }, pintarDominio, telaDominios);
 }
 
 export function pintarDominio() {
@@ -50,7 +55,7 @@ export function pintarDominio() {
     rota: 'dominio',
     aoLista: telaDominios,
     repintar: pintarDominio,
-    avaliar: T.avaliarDominio,
+    avaliar: avaliarDominio,
     registrar: registrarDominio,
     tituloFim: 'Nome no ar!'
   });
@@ -61,14 +66,14 @@ export function telaMortas() {
     'morta',
     '📮 A carta morta',
     subCena('o desvio e o motivo'),
-    T.MORTAS,
+    MORTAS,
     abrirMorta,
     valor => { mortaSessao = valor; }
   );
 }
 
 function abrirMorta(id) {
-  abrirCenaLista(id, T.mortaPorId, cena => { mortaSessao = cena; }, pintarMorta, telaMortas);
+  abrirCenaLista(id, mortaPorId, cena => { mortaSessao = cena; }, pintarMorta, telaMortas);
 }
 
 export function pintarMorta() {
@@ -76,7 +81,7 @@ export function pintarMorta() {
     rota: 'morta',
     aoLista: telaMortas,
     repintar: pintarMorta,
-    avaliar: T.avaliarMorta,
+    avaliar: avaliarMorta,
     registrar: registrarMorta,
     tituloFim: 'Motivo lido!'
   });
@@ -87,14 +92,14 @@ export function telaPonteiros() {
     'ponteiro',
     '🕰️ Os ponteiros',
     subCena('a diferença e o alinhamento'),
-    T.PONTEIROS,
+    PONTEIROS,
     abrirPonteiro,
     valor => { ponteiroSessao = valor; }
   );
 }
 
 function abrirPonteiro(id) {
-  abrirCenaLista(id, T.ponteiroPorId, cena => { ponteiroSessao = cena; }, pintarPonteiro, telaPonteiros);
+  abrirCenaLista(id, ponteiroPorId, cena => { ponteiroSessao = cena; }, pintarPonteiro, telaPonteiros);
 }
 
 export function pintarPonteiro() {
@@ -102,7 +107,7 @@ export function pintarPonteiro() {
     rota: 'ponteiro',
     aoLista: telaPonteiros,
     repintar: pintarPonteiro,
-    avaliar: T.avaliarPonteiro,
+    avaliar: avaliarPonteiro,
     registrar: registrarPonteiro,
     tituloFim: 'Relógios alinhados!'
   });
@@ -113,14 +118,14 @@ export function telaEleicoes() {
     'eleicao',
     '🗳️ A eleição',
     subCena('o voto e o líder'),
-    T.ELEICOES,
+    ELEICOES,
     abrirEleicao,
     valor => { eleicaoSessao = valor; }
   );
 }
 
 function abrirEleicao(id) {
-  abrirCenaLista(id, T.eleicaoPorId, cena => { eleicaoSessao = cena; }, pintarEleicao, telaEleicoes);
+  abrirCenaLista(id, eleicaoPorId, cena => { eleicaoSessao = cena; }, pintarEleicao, telaEleicoes);
 }
 
 export function pintarEleicao() {
@@ -128,7 +133,7 @@ export function pintarEleicao() {
     rota: 'eleicao',
     aoLista: telaEleicoes,
     repintar: pintarEleicao,
-    avaliar: T.avaliarEleicao,
+    avaliar: avaliarEleicao,
     registrar: registrarEleicao,
     tituloFim: 'Líder eleito!'
   });
@@ -139,14 +144,14 @@ export function telaFreios() {
     'freio',
     '🛞 O freio',
     subCena('a fila e o ritmo'),
-    T.FREIOS,
+    FREIOS,
     abrirFreio,
     valor => { freioSessao = valor; }
   );
 }
 
 function abrirFreio(id) {
-  abrirCenaLista(id, T.freioPorId, cena => { freioSessao = cena; }, pintarFreio, telaFreios);
+  abrirCenaLista(id, freioPorId, cena => { freioSessao = cena; }, pintarFreio, telaFreios);
 }
 
 export function pintarFreio() {
@@ -154,7 +159,7 @@ export function pintarFreio() {
     rota: 'freio',
     aoLista: telaFreios,
     repintar: pintarFreio,
-    avaliar: T.avaliarFreio,
+    avaliar: avaliarFreio,
     registrar: registrarFreio,
     tituloFim: 'Ritmo menor!'
   });
@@ -165,14 +170,14 @@ export function telaPausas() {
     'pausa',
     '⌛ A pausa',
     subCena('a parada e a continuação'),
-    T.PAUSAS,
+    PAUSAS,
     abrirPausa,
     valor => { pausaSessao = valor; }
   );
 }
 
 function abrirPausa(id) {
-  abrirCenaLista(id, T.pausaPorId, cena => { pausaSessao = cena; }, pintarPausa, telaPausas);
+  abrirCenaLista(id, pausaPorId, cena => { pausaSessao = cena; }, pintarPausa, telaPausas);
 }
 
 export function pintarPausa() {
@@ -180,7 +185,7 @@ export function pintarPausa() {
     rota: 'pausa',
     aoLista: telaPausas,
     repintar: pintarPausa,
-    avaliar: T.avaliarPausa,
+    avaliar: avaliarPausa,
     registrar: registrarPausa,
     tituloFim: 'Pausa vista!'
   });
@@ -191,14 +196,14 @@ export function telaDerivas() {
     'deriva',
     '📄 A deriva',
     subCena('a diferença e o arquivo'),
-    T.DERIVAS,
+    DERIVAS,
     abrirDeriva,
     valor => { derivaSessao = valor; }
   );
 }
 
 function abrirDeriva(id) {
-  abrirCenaLista(id, T.derivaPorId, cena => { derivaSessao = cena; }, pintarDeriva, telaDerivas);
+  abrirCenaLista(id, derivaPorId, cena => { derivaSessao = cena; }, pintarDeriva, telaDerivas);
 }
 
 export function pintarDeriva() {
@@ -206,7 +211,7 @@ export function pintarDeriva() {
     rota: 'deriva',
     aoLista: telaDerivas,
     repintar: pintarDeriva,
-    avaliar: T.avaliarDeriva,
+    avaliar: avaliarDeriva,
     registrar: registrarDeriva,
     tituloFim: 'Configuração igual!'
   });
@@ -217,14 +222,14 @@ export function telaDescritores() {
     'descritor',
     '📁 O descritor',
     subCena('a abertura e o fechamento'),
-    T.DESCRITORES,
+    DESCRITORES,
     abrirDescritor,
     valor => { descritorSessao = valor; }
   );
 }
 
 function abrirDescritor(id) {
-  abrirCenaLista(id, T.descritorPorId, cena => { descritorSessao = cena; }, pintarDescritor, telaDescritores);
+  abrirCenaLista(id, descritorPorId, cena => { descritorSessao = cena; }, pintarDescritor, telaDescritores);
 }
 
 export function pintarDescritor() {
@@ -232,7 +237,7 @@ export function pintarDescritor() {
     rota: 'descritor',
     aoLista: telaDescritores,
     repintar: pintarDescritor,
-    avaliar: T.avaliarDescritor,
+    avaliar: avaliarDescritor,
     registrar: registrarDescritor,
     tituloFim: 'Arquivo livre!'
   });
@@ -243,14 +248,14 @@ export function telaReservas() {
     'reserva',
     '🪫 A reserva',
     subCena('o uso e a folga'),
-    T.RESERVAS,
+    RESERVAS,
     abrirReserva,
     valor => { reservaSessao = valor; }
   );
 }
 
 function abrirReserva(id) {
-  abrirCenaLista(id, T.reservaPorId, cena => { reservaSessao = cena; }, pintarReserva, telaReservas);
+  abrirCenaLista(id, reservaPorId, cena => { reservaSessao = cena; }, pintarReserva, telaReservas);
 }
 
 export function pintarReserva() {
@@ -258,7 +263,7 @@ export function pintarReserva() {
     rota: 'reserva',
     aoLista: telaReservas,
     repintar: pintarReserva,
-    avaliar: T.avaliarReserva,
+    avaliar: avaliarReserva,
     registrar: registrarReserva,
     tituloFim: 'Reserva livre!'
   });
@@ -269,14 +274,14 @@ export function telaVarreduras() {
     'varredura',
     '🧵 A varredura',
     subCena('a contagem e a junção'),
-    T.VARREDURAS,
+    VARREDURAS,
     abrirVarredura,
     valor => { varreduraSessao = valor; }
   );
 }
 
 function abrirVarredura(id) {
-  abrirCenaLista(id, T.varreduraPorId, cena => { varreduraSessao = cena; }, pintarVarredura, telaVarreduras);
+  abrirCenaLista(id, varreduraPorId, cena => { varreduraSessao = cena; }, pintarVarredura, telaVarreduras);
 }
 
 export function pintarVarredura() {
@@ -284,7 +289,7 @@ export function pintarVarredura() {
     rota: 'varredura',
     aoLista: telaVarreduras,
     repintar: pintarVarredura,
-    avaliar: T.avaliarVarredura,
+    avaliar: avaliarVarredura,
     registrar: registrarVarredura,
     tituloFim: 'Consulta junta!'
   });
@@ -295,14 +300,14 @@ export function telaPortas() {
     'porta',
     '🚪 A porta',
     subCena('a batida e a escuta'),
-    T.PORTAS,
+    PORTAS,
     abrirPorta,
     valor => { portaSessao = valor; }
   );
 }
 
 function abrirPorta(id) {
-  abrirCenaLista(id, T.portaPorId, cena => { portaSessao = cena; }, pintarPorta, telaPortas);
+  abrirCenaLista(id, portaPorId, cena => { portaSessao = cena; }, pintarPorta, telaPortas);
 }
 
 export function pintarPorta() {
@@ -310,7 +315,7 @@ export function pintarPorta() {
     rota: 'porta',
     aoLista: telaPortas,
     repintar: pintarPorta,
-    avaliar: T.avaliarPorta,
+    avaliar: avaliarPorta,
     registrar: registrarPorta,
     tituloFim: 'Porta aberta!'
   });
@@ -321,14 +326,14 @@ export function telaInodos() {
     'inodo',
     '📛 O inodo',
     subCena('acaba e volta'),
-    T.INODOS,
+    INODOS,
     abrirInodo,
     valor => { inodoSessao = valor; }
   );
 }
 
 function abrirInodo(id) {
-  abrirCenaLista(id, T.inodoPorId, cena => { inodoSessao = cena; }, pintarInodo, telaInodos);
+  abrirCenaLista(id, inodoPorId, cena => { inodoSessao = cena; }, pintarInodo, telaInodos);
 }
 
 export function pintarInodo() {
@@ -336,7 +341,7 @@ export function pintarInodo() {
     rota: 'inodo',
     aoLista: telaInodos,
     repintar: pintarInodo,
-    avaliar: T.avaliarInodo,
+    avaliar: avaliarInodo,
     registrar: registrarInodo,
     tituloFim: 'Nome livre!'
   });
@@ -347,14 +352,14 @@ export function telaSaidas() {
     'saida',
     '🛎️ A saída',
     subCena('recebe e espera'),
-    T.SAIDAS,
+    SAIDAS,
     abrirSaida,
     valor => { saidaSessao = valor; }
   );
 }
 
 function abrirSaida(id) {
-  abrirCenaLista(id, T.saidaPorId, cena => { saidaSessao = cena; }, pintarSaida, telaSaidas);
+  abrirCenaLista(id, saidaPorId, cena => { saidaSessao = cena; }, pintarSaida, telaSaidas);
 }
 
 export function pintarSaida() {
@@ -362,7 +367,7 @@ export function pintarSaida() {
     rota: 'saida',
     aoLista: telaSaidas,
     repintar: pintarSaida,
-    avaliar: T.avaliarSaida,
+    avaliar: avaliarSaida,
     registrar: registrarSaida,
     tituloFim: 'Serviço quieto!'
   });
@@ -373,14 +378,14 @@ export function telaManadas() {
     'manada',
     '🐑 A manada',
     subCena('cai e segura'),
-    T.MANADAS,
+    MANADAS,
     abrirManada,
     valor => { manadaSessao = valor; }
   );
 }
 
 function abrirManada(id) {
-  abrirCenaLista(id, T.manadaPorId, cena => { manadaSessao = cena; }, pintarManada, telaManadas);
+  abrirCenaLista(id, manadaPorId, cena => { manadaSessao = cena; }, pintarManada, telaManadas);
 }
 
 export function pintarManada() {
@@ -388,7 +393,7 @@ export function pintarManada() {
     rota: 'manada',
     aoLista: telaManadas,
     repintar: pintarManada,
-    avaliar: T.avaliarManada,
+    avaliar: avaliarManada,
     registrar: registrarManada,
     tituloFim: 'Cache calmo!'
   });
@@ -399,14 +404,14 @@ export function telaGotejos() {
     'gotejo',
     '💧 O gotejo',
     subCena('sobe e devolve'),
-    T.GOTEJOS,
+    GOTEJOS,
     abrirGotejo,
     valor => { gotejoSessao = valor; }
   );
 }
 
 function abrirGotejo(id) {
-  abrirCenaLista(id, T.gotejoPorId, cena => { gotejoSessao = cena; }, pintarGotejo, telaGotejos);
+  abrirCenaLista(id, gotejoPorId, cena => { gotejoSessao = cena; }, pintarGotejo, telaGotejos);
 }
 
 export function pintarGotejo() {
@@ -414,7 +419,7 @@ export function pintarGotejo() {
     rota: 'gotejo',
     aoLista: telaGotejos,
     repintar: pintarGotejo,
-    avaliar: T.avaliarGotejo,
+    avaliar: avaliarGotejo,
     registrar: registrarGotejo,
     tituloFim: 'Memória quieta!'
   });
@@ -425,14 +430,14 @@ export function telaFrios() {
     'frio',
     '🥶 O frio',
     subCena('dorme e acorda'),
-    T.FRIOS,
+    FRIOS,
     abrirFrio,
     valor => { frioSessao = valor; }
   );
 }
 
 function abrirFrio(id) {
-  abrirCenaLista(id, T.frioPorId, cena => { frioSessao = cena; }, pintarFrio, telaFrios);
+  abrirCenaLista(id, frioPorId, cena => { frioSessao = cena; }, pintarFrio, telaFrios);
 }
 
 export function pintarFrio() {
@@ -440,7 +445,7 @@ export function pintarFrio() {
     rota: 'frio',
     aoLista: telaFrios,
     repintar: pintarFrio,
-    avaliar: T.avaliarFrio,
+    avaliar: avaliarFrio,
     registrar: registrarFrio,
     tituloFim: 'Função quente!'
   });
@@ -451,14 +456,14 @@ export function telaCadeados() {
     'cadeado',
     '🔐 O cadeado',
     subCena('tenta e libera'),
-    T.CADEADOS,
+    CADEADOS,
     abrirCadeado,
     valor => { cadeadoSessao = valor; }
   );
 }
 
 function abrirCadeado(id) {
-  abrirCenaLista(id, T.cadeadoPorId, cena => { cadeadoSessao = cena; }, pintarCadeado, telaCadeados);
+  abrirCenaLista(id, cadeadoPorId, cena => { cadeadoSessao = cena; }, pintarCadeado, telaCadeados);
 }
 
 export function pintarCadeado() {
@@ -466,7 +471,7 @@ export function pintarCadeado() {
     rota: 'cadeado',
     aoLista: telaCadeados,
     repintar: pintarCadeado,
-    avaliar: T.avaliarCadeado,
+    avaliar: avaliarCadeado,
     registrar: registrarCadeado,
     tituloFim: 'Leitura livre!'
   });
@@ -490,3 +495,49 @@ export let manadaSessao = null;
 export let gotejoSessao = null;
 export let frioSessao = null;
 export let cadeadoSessao = null;
+
+export function telasDeProcessos() {
+  return {
+    impasse: telaImpasses,
+    dominio: telaDominios,
+    morta: telaMortas,
+    ponteiro: telaPonteiros,
+    eleicao: telaEleicoes,
+    freio: telaFreios,
+    pausa: telaPausas,
+    deriva: telaDerivas,
+    descritor: telaDescritores,
+    reserva: telaReservas,
+    varredura: telaVarreduras,
+    porta: telaPortas,
+    inodo: telaInodos,
+    saida: telaSaidas,
+    manada: telaManadas,
+    gotejo: telaGotejos,
+    frio: telaFrios,
+    cadeado: telaCadeados
+  };
+}
+
+export function rotasDeProcessos() {
+  return {
+    impasse: () => (impasseSessao && !impasseSessao.concluido ? pintarImpasse() : telaImpasses()),
+    dominio: () => (dominioSessao && !dominioSessao.concluido ? pintarDominio() : telaDominios()),
+    morta: () => (mortaSessao && !mortaSessao.concluido ? pintarMorta() : telaMortas()),
+    ponteiro: () => (ponteiroSessao && !ponteiroSessao.concluido ? pintarPonteiro() : telaPonteiros()),
+    eleicao: () => (eleicaoSessao && !eleicaoSessao.concluido ? pintarEleicao() : telaEleicoes()),
+    freio: () => (freioSessao && !freioSessao.concluido ? pintarFreio() : telaFreios()),
+    pausa: () => (pausaSessao && !pausaSessao.concluido ? pintarPausa() : telaPausas()),
+    deriva: () => (derivaSessao && !derivaSessao.concluido ? pintarDeriva() : telaDerivas()),
+    descritor: () => (descritorSessao && !descritorSessao.concluido ? pintarDescritor() : telaDescritores()),
+    reserva: () => (reservaSessao && !reservaSessao.concluido ? pintarReserva() : telaReservas()),
+    varredura: () => (varreduraSessao && !varreduraSessao.concluido ? pintarVarredura() : telaVarreduras()),
+    porta: () => (portaSessao && !portaSessao.concluido ? pintarPorta() : telaPortas()),
+    inodo: () => (inodoSessao && !inodoSessao.concluido ? pintarInodo() : telaInodos()),
+    saida: () => (saidaSessao && !saidaSessao.concluido ? pintarSaida() : telaSaidas()),
+    manada: () => (manadaSessao && !manadaSessao.concluido ? pintarManada() : telaManadas()),
+    gotejo: () => (gotejoSessao && !gotejoSessao.concluido ? pintarGotejo() : telaGotejos()),
+    frio: () => (frioSessao && !frioSessao.concluido ? pintarFrio() : telaFrios()),
+    cadeado: () => (cadeadoSessao && !cadeadoSessao.concluido ? pintarCadeado() : telaCadeados())
+  };
+}

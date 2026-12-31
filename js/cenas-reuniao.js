@@ -3,10 +3,17 @@
 import { estado, registrarRelato, registrarCortesia, registrarAquecer, registrarDemo, registrarPrazo, registrarStar, registrarDecisao, registrarPar, registrarPlantao, registrarRetro, registrarChegada, registrarLigacao, registrarEstimativa, registrarConsenso, registrarAtendimento, registrarRequisito, registrarMetrica, registrarAprendizado } from './game.js';
 import { preferirNivel } from './fluencia.js';
 import { h } from './util.js';
-import { T, app, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { topoVoltar, cartaoComNivel, descartarVoz } from './fala-comum.js';
+import { RELATOS, relatoPorId, avaliarRelato, CORTESIAS, cortesiaPorId, avaliarCortesia, AQUECIMENTOS, aquecerPorId, avaliarAquecer } from './call.js';
+import { DECISOES, decisaoPorId, avaliarDecisao, PARES, parPorId, avaliarPar, INCIDENTES, incidentePorId, avaliarIncidente } from './plantao.js';
+import { ESTIMATIVAS, estimativaPorId, avaliarEstimativa, CONSENSOS, consensoPorId, avaliarConsenso, ATENDIMENTOS, atendimentoPorId, avaliarAtendimento } from './cotidiano.js';
+import { REQUISITOS, requisitoPorId, avaliarRequisito, METRICAS, metricaPorId, avaliarMetrica, APRENDIZADOS, aprendizadoPorId, avaliarAprendizado } from './briefing.js';
+import { RETROS, retroPorId, avaliarRetro, CHEGADAS, chegadaPorId, avaliarChegada, LIGACOES, ligacaoPorId, avaliarLigacao } from './discurso.js';
+import { DEMOS, demoPorId, avaliarDemo, PRAZOS, prazoPorId, avaliarPrazo, STARS, starPorId, avaliarStar } from './palco.js';
+import { app, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
+import { cartaoComNivel, descartarVoz } from './fala-comum.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista, telaListaFala } from './motor-cenas.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 export let relatoSessao = null;
 export let cortesiaSessao = null;
@@ -27,6 +34,52 @@ export let requisitoSessao = null;
 export let metricaSessao = null;
 export let aprendizadoSessao = null;
 
+export function telasDeReuniao() {
+  return {
+    requisito: telaRequisitos,
+    metrica: telaMetricas,
+    aprendizado: telaAprendizados,
+    estimativa: telaEstimativas,
+    consenso: telaConsensos,
+    retro: telaRetros,
+    chegada: telaChegadas,
+    ligacao: telaLigacoes,
+    decisao: telaDecisoes,
+    par: telaPares,
+    plantao: telaPlantoes,
+    demo: telaDemos,
+    prazo: telaPrazos,
+    relato: telaRelatos,
+    cortesia: telaCortesias,
+    aquecer: telaAquecer,
+    star: telaStars,
+    atendimento: telaAtendimentos
+  };
+}
+
+export function rotasDeReuniao() {
+  return {
+    relato: () => (relatoSessao && !relatoSessao.concluido ? pintarRelato() : telaRelatos()),
+    cortesia: () => (cortesiaSessao && !cortesiaSessao.concluido ? pintarCortesia() : telaCortesias()),
+    aquecer: () => (aquecerSessao && !aquecerSessao.concluido ? pintarAquecer() : telaAquecer()),
+    demo: () => (demoSessao && !demoSessao.concluido ? pintarDemo() : telaDemos()),
+    prazo: () => (prazoSessao && !prazoSessao.concluido ? pintarPrazo() : telaPrazos()),
+    star: () => (starSessao && !starSessao.concluido ? pintarStar() : telaStars()),
+    decisao: () => (decisaoSessao && !decisaoSessao.concluido ? pintarDecisao() : telaDecisoes()),
+    par: () => (parSessao && !parSessao.concluido ? pintarPar() : telaPares()),
+    plantao: () => (plantaoSessao && !plantaoSessao.concluido ? pintarPlantao() : telaPlantoes()),
+    retro: () => (retroSessao && !retroSessao.concluido ? pintarRetro() : telaRetros()),
+    chegada: () => (chegadaSessao && !chegadaSessao.concluido ? pintarChegada() : telaChegadas()),
+    ligacao: () => (ligacaoSessao && !ligacaoSessao.concluido ? pintarLigacao() : telaLigacoes()),
+    estimativa: () => (estimativaSessao && !estimativaSessao.concluido ? pintarEstimativa() : telaEstimativas()),
+    consenso: () => (consensoSessao && !consensoSessao.concluido ? pintarConsenso() : telaConsensos()),
+    atendimento: () => (atendimentoSessao && !atendimentoSessao.concluido ? pintarAtendimento() : telaAtendimentos()),
+    requisito: () => (requisitoSessao && !requisitoSessao.concluido ? pintarRequisito() : telaRequisitos()),
+    metrica: () => (metricaSessao && !metricaSessao.concluido ? pintarMetrica() : telaMetricas()),
+    aprendizado: () => (aprendizadoSessao && !aprendizadoSessao.concluido ? pintarAprendizado() : telaAprendizados())
+  };
+}
+
 export function telaRelatos() {
   calar();
   limparTela();
@@ -35,7 +88,7 @@ export function telaRelatos() {
   definirTelaAtiva('relato');
   registrarRota('relato');
   relatoSessao = null;
-  const lista = preferirNivel(T.RELATOS, estado.nivelFala);
+  const lista = preferirNivel(RELATOS, estado.nivelFala);
   app.innerHTML = '';
   app.append(
     topoVoltar('🐛 Relatar um bug', () => voltarTela(telaConversa)),
@@ -46,7 +99,7 @@ export function telaRelatos() {
 }
 
 function abrirRelato(id) {
-  abrirCenaLista(id, T.relatoPorId, cena => { relatoSessao = cena; }, pintarRelato, telaRelatos);
+  abrirCenaLista(id, relatoPorId, cena => { relatoSessao = cena; }, pintarRelato, telaRelatos);
 }
 
 export function pintarRelato() {
@@ -54,7 +107,7 @@ export function pintarRelato() {
     rota: 'relato',
     aoLista: telaRelatos,
     repintar: pintarRelato,
-    avaliar: T.avaliarRelato,
+    avaliar: avaliarRelato,
     registrar: registrarRelato,
     tituloFim: 'Bug relatado!'
   });
@@ -68,7 +121,7 @@ export function telaCortesias() {
   definirTelaAtiva('cortesia');
   registrarRota('cortesia');
   cortesiaSessao = null;
-  const lista = preferirNivel(T.CORTESIAS, estado.nivelFala);
+  const lista = preferirNivel(CORTESIAS, estado.nivelFala);
   app.innerHTML = '';
   app.append(
     topoVoltar('🙏 Review com educação', () => voltarTela(telaConversa)),
@@ -79,7 +132,7 @@ export function telaCortesias() {
 }
 
 function abrirCortesia(id) {
-  abrirCenaLista(id, T.cortesiaPorId, cena => { cortesiaSessao = cena; }, pintarCortesia, telaCortesias);
+  abrirCenaLista(id, cortesiaPorId, cena => { cortesiaSessao = cena; }, pintarCortesia, telaCortesias);
 }
 
 export function pintarCortesia() {
@@ -87,7 +140,7 @@ export function pintarCortesia() {
     rota: 'cortesia',
     aoLista: telaCortesias,
     repintar: pintarCortesia,
-    avaliar: T.avaliarCortesia,
+    avaliar: avaliarCortesia,
     registrar: registrarCortesia,
     tituloFim: 'Review educado!'
   });
@@ -101,7 +154,7 @@ export function telaAquecer() {
   definirTelaAtiva('aquecer');
   registrarRota('aquecer');
   aquecerSessao = null;
-  const lista = preferirNivel(T.AQUECIMENTOS, estado.nivelFala);
+  const lista = preferirNivel(AQUECIMENTOS, estado.nivelFala);
   app.innerHTML = '';
   app.append(
     topoVoltar('☕ Antes da reunião', () => voltarTela(telaConversa)),
@@ -112,7 +165,7 @@ export function telaAquecer() {
 }
 
 function abrirAquecer(id) {
-  abrirCenaLista(id, T.aquecerPorId, cena => { aquecerSessao = cena; }, pintarAquecer, telaAquecer);
+  abrirCenaLista(id, aquecerPorId, cena => { aquecerSessao = cena; }, pintarAquecer, telaAquecer);
 }
 
 export function pintarAquecer() {
@@ -120,7 +173,7 @@ export function pintarAquecer() {
     rota: 'aquecer',
     aoLista: telaAquecer,
     repintar: pintarAquecer,
-    avaliar: T.avaliarAquecer,
+    avaliar: avaliarAquecer,
     registrar: registrarAquecer,
     tituloFim: 'Papo feito!'
   });
@@ -131,14 +184,14 @@ export function telaDecisoes() {
     'decisao',
     '🏗️ Decisão técnica',
     subCena('a escolha e a troca. We went with e the trade-off'),
-    T.DECISOES,
+    DECISOES,
     abrirDecisao,
     valor => { decisaoSessao = valor; }
   );
 }
 
 function abrirDecisao(id) {
-  abrirCenaLista(id, T.decisaoPorId, cena => { decisaoSessao = cena; }, pintarDecisao, telaDecisoes);
+  abrirCenaLista(id, decisaoPorId, cena => { decisaoSessao = cena; }, pintarDecisao, telaDecisoes);
 }
 
 export function pintarDecisao() {
@@ -146,7 +199,7 @@ export function pintarDecisao() {
     rota: 'decisao',
     aoLista: telaDecisoes,
     repintar: pintarDecisao,
-    avaliar: T.avaliarDecisao,
+    avaliar: avaliarDecisao,
     registrar: registrarDecisao,
     tituloFim: 'Decisão explicada!'
   });
@@ -157,14 +210,14 @@ export function telaPares() {
     'par',
     '👥 Pair',
     'Narre o que você está fazendo e peça ajuda. A frase modelo só aparece depois.',
-    T.PARES,
+    PARES,
     abrirPar,
     valor => { parSessao = valor; }
   );
 }
 
 function abrirPar(id) {
-  abrirCenaLista(id, T.parPorId, cena => { parSessao = cena; }, pintarPar, telaPares);
+  abrirCenaLista(id, parPorId, cena => { parSessao = cena; }, pintarPar, telaPares);
 }
 
 export function pintarPar() {
@@ -172,7 +225,7 @@ export function pintarPar() {
     rota: 'par',
     aoLista: telaPares,
     repintar: pintarPar,
-    avaliar: T.avaliarPar,
+    avaliar: avaliarPar,
     registrar: registrarPar,
     tituloFim: 'Ajuda pedida!'
   });
@@ -183,14 +236,14 @@ export function telaPlantoes() {
     'plantao',
     '🚨 Plantão',
     'Três falas: status, desculpa e o próximo passo. A frase modelo só aparece depois.',
-    T.INCIDENTES,
+    INCIDENTES,
     abrirPlantao,
     valor => { plantaoSessao = valor; }
   );
 }
 
 function abrirPlantao(id) {
-  abrirCenaLista(id, T.incidentePorId, cena => { plantaoSessao = cena; }, pintarPlantao, telaPlantoes);
+  abrirCenaLista(id, incidentePorId, cena => { plantaoSessao = cena; }, pintarPlantao, telaPlantoes);
 }
 
 export function pintarPlantao() {
@@ -198,7 +251,7 @@ export function pintarPlantao() {
     rota: 'plantao',
     aoLista: telaPlantoes,
     repintar: pintarPlantao,
-    avaliar: T.avaliarIncidente,
+    avaliar: avaliarIncidente,
     registrar: registrarPlantao,
     tituloFim: 'Plantão encerrado!'
   });
@@ -209,14 +262,14 @@ export function telaEstimativas() {
     'estimativa',
     '⏳ Estimativa',
     subCena('o prazo e a dúvida. It should take about e I am not sure yet'),
-    T.ESTIMATIVAS,
+    ESTIMATIVAS,
     abrirEstimativa,
     valor => { estimativaSessao = valor; }
   );
 }
 
 function abrirEstimativa(id) {
-  abrirCenaLista(id, T.estimativaPorId, cena => { estimativaSessao = cena; }, pintarEstimativa, telaEstimativas);
+  abrirCenaLista(id, estimativaPorId, cena => { estimativaSessao = cena; }, pintarEstimativa, telaEstimativas);
 }
 
 export function pintarEstimativa() {
@@ -224,7 +277,7 @@ export function pintarEstimativa() {
     rota: 'estimativa',
     aoLista: telaEstimativas,
     repintar: pintarEstimativa,
-    avaliar: T.avaliarEstimativa,
+    avaliar: avaliarEstimativa,
     registrar: registrarEstimativa,
     tituloFim: 'Prazo dito!'
   });
@@ -235,14 +288,14 @@ export function telaConsensos() {
     'consenso',
     '⚖️ Consenso',
     subCena('discorde e proponha um meio-termo'),
-    T.CONSENSOS,
+    CONSENSOS,
     abrirConsenso,
     valor => { consensoSessao = valor; }
   );
 }
 
 function abrirConsenso(id) {
-  abrirCenaLista(id, T.consensoPorId, cena => { consensoSessao = cena; }, pintarConsenso, telaConsensos);
+  abrirCenaLista(id, consensoPorId, cena => { consensoSessao = cena; }, pintarConsenso, telaConsensos);
 }
 
 export function pintarConsenso() {
@@ -250,7 +303,7 @@ export function pintarConsenso() {
     rota: 'consenso',
     aoLista: telaConsensos,
     repintar: pintarConsenso,
-    avaliar: T.avaliarConsenso,
+    avaliar: avaliarConsenso,
     registrar: registrarConsenso,
     tituloFim: 'Meio-termo feito!'
   });
@@ -261,14 +314,14 @@ export function telaAtendimentos() {
     'atendimento',
     '📞 Atendimento',
     'Três falas no telefone: o problema, o detalhe e o pedido. A frase modelo só aparece depois.',
-    T.ATENDIMENTOS,
+    ATENDIMENTOS,
     abrirAtendimento,
     valor => { atendimentoSessao = valor; }
   );
 }
 
 function abrirAtendimento(id) {
-  abrirCenaLista(id, T.atendimentoPorId, cena => { atendimentoSessao = cena; }, pintarAtendimento, telaAtendimentos);
+  abrirCenaLista(id, atendimentoPorId, cena => { atendimentoSessao = cena; }, pintarAtendimento, telaAtendimentos);
 }
 
 export function pintarAtendimento() {
@@ -276,7 +329,7 @@ export function pintarAtendimento() {
     rota: 'atendimento',
     aoLista: telaAtendimentos,
     repintar: pintarAtendimento,
-    avaliar: T.avaliarAtendimento,
+    avaliar: avaliarAtendimento,
     registrar: registrarAtendimento,
     tituloFim: 'Ligação feita!'
   });
@@ -287,14 +340,14 @@ export function telaRequisitos() {
     'requisito',
     '🗒️ Requisitos',
     'Pergunta de descoberta e depois a confirmação. A frase modelo só aparece depois.',
-    T.REQUISITOS,
+    REQUISITOS,
     abrirRequisito,
     valor => { requisitoSessao = valor; }
   );
 }
 
 function abrirRequisito(id) {
-  abrirCenaLista(id, T.requisitoPorId, cena => { requisitoSessao = cena; }, pintarRequisito, telaRequisitos);
+  abrirCenaLista(id, requisitoPorId, cena => { requisitoSessao = cena; }, pintarRequisito, telaRequisitos);
 }
 
 export function pintarRequisito() {
@@ -302,7 +355,7 @@ export function pintarRequisito() {
     rota: 'requisito',
     aoLista: telaRequisitos,
     repintar: pintarRequisito,
-    avaliar: T.avaliarRequisito,
+    avaliar: avaliarRequisito,
     registrar: registrarRequisito,
     tituloFim: 'Requisito dito!'
   });
@@ -313,14 +366,14 @@ export function telaMetricas() {
     'metrica',
     '📈 Métricas',
     'Números, porcentagens e crescimento. A frase modelo só aparece depois.',
-    T.METRICAS,
+    METRICAS,
     abrirMetrica,
     valor => { metricaSessao = valor; }
   );
 }
 
 function abrirMetrica(id) {
-  abrirCenaLista(id, T.metricaPorId, cena => { metricaSessao = cena; }, pintarMetrica, telaMetricas);
+  abrirCenaLista(id, metricaPorId, cena => { metricaSessao = cena; }, pintarMetrica, telaMetricas);
 }
 
 export function pintarMetrica() {
@@ -328,7 +381,7 @@ export function pintarMetrica() {
     rota: 'metrica',
     aoLista: telaMetricas,
     repintar: pintarMetrica,
-    avaliar: T.avaliarMetrica,
+    avaliar: avaliarMetrica,
     registrar: registrarMetrica,
     tituloFim: 'Métrica dita!'
   });
@@ -339,14 +392,14 @@ export function telaAprendizados() {
     'aprendizado',
     '📖 Um erro',
     'O erro, o efeito e a lição. A frase modelo só aparece depois.',
-    T.APRENDIZADOS,
+    APRENDIZADOS,
     abrirAprendizado,
     valor => { aprendizadoSessao = valor; }
   );
 }
 
 function abrirAprendizado(id) {
-  abrirCenaLista(id, T.aprendizadoPorId, cena => { aprendizadoSessao = cena; }, pintarAprendizado, telaAprendizados);
+  abrirCenaLista(id, aprendizadoPorId, cena => { aprendizadoSessao = cena; }, pintarAprendizado, telaAprendizados);
 }
 
 export function pintarAprendizado() {
@@ -354,7 +407,7 @@ export function pintarAprendizado() {
     rota: 'aprendizado',
     aoLista: telaAprendizados,
     repintar: pintarAprendizado,
-    avaliar: T.avaliarAprendizado,
+    avaliar: avaliarAprendizado,
     registrar: registrarAprendizado,
     tituloFim: 'Lição contada!'
   });
@@ -365,14 +418,14 @@ export function telaRetros() {
     'retro',
     '🔄 Retrospectiva',
     'Três falas: o que foi bem, o que melhorar e a ação. A frase modelo só aparece depois.',
-    T.RETROS,
+    RETROS,
     abrirRetro,
     valor => { retroSessao = valor; }
   );
 }
 
 function abrirRetro(id) {
-  abrirCenaLista(id, T.retroPorId, cena => { retroSessao = cena; }, pintarRetro, telaRetros);
+  abrirCenaLista(id, retroPorId, cena => { retroSessao = cena; }, pintarRetro, telaRetros);
 }
 
 export function pintarRetro() {
@@ -380,7 +433,7 @@ export function pintarRetro() {
     rota: 'retro',
     aoLista: telaRetros,
     repintar: pintarRetro,
-    avaliar: T.avaliarRetro,
+    avaliar: avaliarRetro,
     registrar: registrarRetro,
     tituloFim: 'Retro fechada!'
   });
@@ -391,14 +444,14 @@ export function telaChegadas() {
     'chegada',
     '🧭 Onboarding',
     'Três falas: o projeto, o fluxo e a primeira tarefa. A frase modelo só aparece depois.',
-    T.CHEGADAS,
+    CHEGADAS,
     abrirChegada,
     valor => { chegadaSessao = valor; }
   );
 }
 
 function abrirChegada(id) {
-  abrirCenaLista(id, T.chegadaPorId, cena => { chegadaSessao = cena; }, pintarChegada, telaChegadas);
+  abrirCenaLista(id, chegadaPorId, cena => { chegadaSessao = cena; }, pintarChegada, telaChegadas);
 }
 
 export function pintarChegada() {
@@ -406,7 +459,7 @@ export function pintarChegada() {
     rota: 'chegada',
     aoLista: telaChegadas,
     repintar: pintarChegada,
-    avaliar: T.avaliarChegada,
+    avaliar: avaliarChegada,
     registrar: registrarChegada,
     tituloFim: 'Boas-vindas feitas!'
   });
@@ -417,14 +470,14 @@ export function telaLigacoes() {
     'ligacao',
     '🔗 Conectores',
     subCena('o fato e a ligação. However, on the other hand ou that said'),
-    T.LIGACOES,
+    LIGACOES,
     abrirLigacao,
     valor => { ligacaoSessao = valor; }
   );
 }
 
 function abrirLigacao(id) {
-  abrirCenaLista(id, T.ligacaoPorId, cena => { ligacaoSessao = cena; }, pintarLigacao, telaLigacoes);
+  abrirCenaLista(id, ligacaoPorId, cena => { ligacaoSessao = cena; }, pintarLigacao, telaLigacoes);
 }
 
 export function pintarLigacao() {
@@ -432,7 +485,7 @@ export function pintarLigacao() {
     rota: 'ligacao',
     aoLista: telaLigacoes,
     repintar: pintarLigacao,
-    avaliar: T.avaliarLigacao,
+    avaliar: avaliarLigacao,
     registrar: registrarLigacao,
     tituloFim: 'Ideias ligadas!'
   });
@@ -443,14 +496,14 @@ export function telaDemos() {
     'demo',
     '🎬 Demo de produto',
     'Um minuto para apresentar a feature. Depois, duas perguntas da plateia. A frase modelo só aparece depois.',
-    T.DEMOS,
+    DEMOS,
     abrirDemo,
     valor => { demoSessao = valor; }
   );
 }
 
 function abrirDemo(id) {
-  abrirCenaLista(id, T.demoPorId, cena => { demoSessao = cena; }, pintarDemo, telaDemos);
+  abrirCenaLista(id, demoPorId, cena => { demoSessao = cena; }, pintarDemo, telaDemos);
 }
 
 export function pintarDemo() {
@@ -458,7 +511,7 @@ export function pintarDemo() {
     rota: 'demo',
     aoLista: telaDemos,
     repintar: pintarDemo,
-    avaliar: T.avaliarDemo,
+    avaliar: avaliarDemo,
     registrar: registrarDemo,
     tituloFim: 'Demo feita!'
   });
@@ -470,13 +523,13 @@ export function telaPrazos() {
     'prazo',
     '📌 Prazo e escopo',
     "Sugira um corte e peça outra data. I'd suggest e Could we. A frase modelo só aparece depois.",
-    preferirNivel(T.PRAZOS, estado.nivelFala),
+    preferirNivel(PRAZOS, estado.nivelFala),
     abrirPrazo
   );
 }
 
 function abrirPrazo(id) {
-  abrirCenaLista(id, T.prazoPorId, cena => { prazoSessao = cena; }, pintarPrazo, telaPrazos);
+  abrirCenaLista(id, prazoPorId, cena => { prazoSessao = cena; }, pintarPrazo, telaPrazos);
 }
 
 export function pintarPrazo() {
@@ -484,7 +537,7 @@ export function pintarPrazo() {
     rota: 'prazo',
     aoLista: telaPrazos,
     repintar: pintarPrazo,
-    avaliar: T.avaliarPrazo,
+    avaliar: avaliarPrazo,
     registrar: registrarPrazo,
     tituloFim: 'Prazo combinado!'
   });
@@ -495,14 +548,14 @@ export function telaStars() {
     'star',
     '⭐ Entrevista STAR',
     'Quatro falas: situação, tarefa, ação e resultado. A frase modelo só aparece depois.',
-    T.STARS,
+    STARS,
     abrirStar,
     valor => { starSessao = valor; }
   );
 }
 
 function abrirStar(id) {
-  abrirCenaLista(id, T.starPorId, cena => { starSessao = cena; }, pintarStar, telaStars);
+  abrirCenaLista(id, starPorId, cena => { starSessao = cena; }, pintarStar, telaStars);
 }
 
 export function pintarStar() {
@@ -510,7 +563,7 @@ export function pintarStar() {
     rota: 'star',
     aoLista: telaStars,
     repintar: pintarStar,
-    avaliar: T.avaliarStar,
+    avaliar: avaliarStar,
     registrar: registrarStar,
     tituloFim: 'Caso contado!'
   });

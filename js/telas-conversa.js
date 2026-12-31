@@ -2,126 +2,19 @@
 
 import { estado, streakAtual, nivelInfo, registrarDialogo } from './game.js';
 import { sons, falar } from './audio.js';
-import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, salvarIa, apagarIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa } from './conversa.js';
+import { CENARIOS, cenarioPorId, rodadasDo, avaliarResposta, avaliarEscolha, noDaCena, lerIa, iaPronta, lerPapo, salvarPapo, apagarPapo, conversaDoPapo, pedirParceiro, mensagemDeErroIa } from './conversa.js';
 import { noAppAndroid } from './android.js';
 import { h } from './util.js';
-import { app, telaAtiva, timerDeTela, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { chipSync, topoVoltar, campoResposta, cartaoTutor, pintarFim, descartarVoz } from './fala-comum.js';
+import { app, timerDeTela, limparTela, registrarRota, voltarTela, focarTela, calar, definirTelaAtiva } from './nucleo.js';
+import { campoResposta, cartaoTutor, pintarFim, descartarVoz } from './fala-comum.js';
 import { telaPronuncia, telaOuvido } from './telas-ouvir.js';
-import { abrirSombra, telaFrases, abrirFala } from './telas-frases.js';
+import { abrirSombra, telaFrases } from './telas-frases.js';
 import { telaPainel } from './telas-painel.js';
-import { telaPerfil } from './telas-perfil.js';
 import { pintarListaHub, blocoFluencia } from './hub-treinos.js';
 import { botaoPerfil } from './telas-inicio.js';
+import { chipSync, topoVoltar, cartaoIa } from './telas-atalhos.js';
 
 export let dialogo = null;
-
-export function botaoConversa() {
-  const feitas = CENARIOS.filter(c => (estado.conversas?.[c.id]?.vezes ?? 0) > 0).length;
-  const nivel = estado.nivelFala ? ` Nível de fala ${estado.nivelFala}.` : '';
-  const sub = feitas
-    ? `${feitas} de ${CENARIOS.length} diálogos feitos.${nivel}`
-    : (estado.nivelFala
-      ? `Nível de fala ${estado.nivelFala}. Cenas, perguntas e o resumo da semana.`
-      : 'Cenas com caminhos, pronúncia, escuta e um painel da sua fala.');
-  return h('button', { class: 'card revisao conversa-atalho', type: 'button', onclick: telaConversa },
-    h('span', { class: 'revisao-emoji' }, '💬'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Conversar'),
-      h('div', { class: 'revisao-sub' }, sub)
-    ),
-    h('span', { class: 'revisao-seta' }, '🗣️')
-  );
-}
-
-export function cartaoPronuncia() {
-  const feitas = estado.stats.pronuncias ?? 0;
-  return h('button', { class: 'card revisao pronuncia-atalho', type: 'button', onclick: telaPronuncia },
-    h('span', { class: 'revisao-emoji' }, '👅'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, 'Pronúncia'),
-      h('div', { class: 'revisao-sub' }, feitas
-        ? `${feitas} treino${feitas > 1 ? 's' : ''}. TH, -ed, vogais e acento.`
-        : 'Sons difíceis para quem fala português. Ouça o par e escolha.')
-    ),
-    h('span', { class: 'revisao-seta' }, '🎯')
-  );
-}
-
-function formularioIa(aoSalvar) {
-  const atual = lerIa();
-  const status = h('div', { class: 'ia-aviso', role: 'status' }, atual.ligada
-    ? 'Parceiro ligado neste aparelho.'
-    : 'Parceiro desligado. Diálogos e sombra não precisam dele.');
-  const chave = h('input', {
-    type: 'password',
-    class: 'entrada',
-    autocomplete: 'off',
-    spellcheck: 'false',
-    placeholder: atual.chave ? 'Chave já salva. Digite outra só para trocar.' : 'Cole a chave do Google AI Studio',
-    'aria-label': 'Chave da API, só neste aparelho'
-  });
-  const modelo = h('input', {
-    class: 'entrada',
-    value: atual.modelo,
-    autocomplete: 'off',
-    spellcheck: 'false',
-    'aria-label': 'Nome do modelo'
-  });
-  const salvarCampos = ligada => salvarIa({
-    ligada,
-    chave: chave.value.trim() ? chave.value : undefined,
-    modelo: modelo.value
-  });
-  return h('div', {},
-    h('p', { class: 'ia-aviso' }, 'A chave não entra no backup nem na nuvem. O app segue inteiro sem ela.'),
-    chave,
-    h('div', { class: 'revisao-sub' }, 'Modelo'),
-    modelo,
-    status,
-    h('div', { class: 'fila-botoes' },
-      h('button', {
-        class: 'btn ' + (atual.ligada ? 'btn-branco' : 'btn-verde'),
-        type: 'button',
-        onclick() {
-          const salva = salvarCampos(!atual.ligada);
-          if (!atual.ligada && !salva.ligada) {
-            status.textContent = 'Cole uma chave com pelo menos 20 caracteres para ligar.';
-            return;
-          }
-          aoSalvar();
-        }
-      }, atual.ligada ? 'DESLIGAR' : 'LIGAR'),
-      h('button', {
-        class: 'btn btn-branco',
-        type: 'button',
-        onclick() {
-          salvarCampos(atual.ligada);
-          status.textContent = 'Salvo neste aparelho.';
-          aoSalvar();
-        }
-      }, 'SALVAR'),
-      h('button', {
-        class: 'btn btn-branco',
-        type: 'button',
-        onclick() {
-          apagarIa();
-          aoSalvar();
-        }
-      }, 'APAGAR CHAVE')
-    )
-  );
-}
-
-export function cartaoIa() {
-  return h('div', { class: 'card' },
-    h('div', { class: 'nivel-titulo' }, '🤖 Parceiro de conversa'),
-    formularioIa(() => {
-      if (telaAtiva === 'perfil') telaPerfil();
-      else if (telaAtiva === 'parceiro') telaParceiro();
-    })
-  );
-}
 
 export function telaConversa() {
   calar();
@@ -545,20 +438,6 @@ export function telaParceiro() {
     )
   );
   focarTela();
-}
-
-export function cartaoFala() {
-  const feito = estado.falaDia === diaLocalAgora();
-  return h('button', { class: 'card revisao fala-atalho', type: 'button', onclick: abrirFala },
-    h('span', { class: 'revisao-emoji' }, '⏱️'),
-    h('div', { class: 'revisao-textos' },
-      h('div', { class: 'revisao-titulo' }, feito ? 'Desafio de 5 minutos feito' : 'Desafio de 5 minutos'),
-      h('div', { class: 'revisao-sub' }, feito
-        ? 'Feito hoje. Repetir soma mais XP.'
-        : 'Um diálogo, sombra e frases para se virar. Vale a sequência e XP.')
-    ),
-    h('span', { class: 'revisao-seta' }, feito ? '✓' : '🗣️')
-  );
 }
 
 let papoEsperando = null;

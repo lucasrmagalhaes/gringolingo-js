@@ -1,7 +1,12 @@
 // Cenas de concorrência e acesso, da amostra à revogação.
 
 import { registrarAmostra, registrarNicho, registrarLacre, registrarSemaforo, registrarBarreira, registrarTrinco, registrarRecuo, registrarVigia, registrarAmpulheta, registrarCarona, registrarVeneno, registrarFarol, registrarAncora, registrarMalha, registrarFenda, registrarCofre, registrarAudiencia, registrarRevogacao } from './game.js';
-import { T } from './nucleo.js';
+import { AMOSTRAS, amostraPorId, avaliarAmostra, NICHOS, nichoPorId, avaliarNicho, LACRES, lacrePorId, avaliarLacre } from './amostra.js';
+import { SEMAFOROS, semaforoPorId, avaliarSemaforo, BARREIRAS, barreiraPorId, avaliarBarreira, TRINCOS, trincoPorId, avaliarTrinco } from './semaforo.js';
+import { RECUOS, recuoPorId, avaliarRecuo, VIGIAS, vigiaPorId, avaliarVigia, AMPULHETAS, ampulhetaPorId, avaliarAmpulheta } from './recuo.js';
+import { CARONAS, caronaPorId, avaliarCarona, VENENOS, venenoPorId, avaliarVeneno, FAROIS, farolPorId, avaliarFarol } from './carona.js';
+import { ANCORAS, ancoraPorId, avaliarAncora, MALHAS, malhaPorId, avaliarMalha, FENDAS, fendaPorId, avaliarFenda } from './ancora.js';
+import { COFRES, cofrePorId, avaliarCofre, AUDIENCIAS, audienciaPorId, avaliarAudiencia, REVOGACOES, revogacaoPorId, avaliarRevogacao } from './cofre.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaAmostras() {
@@ -9,14 +14,14 @@ export function telaAmostras() {
     'amostra',
     '🧫 A amostra',
     subCena('guarda e solta'),
-    T.AMOSTRAS,
+    AMOSTRAS,
     abrirAmostra,
     valor => { amostraSessao = valor; }
   );
 }
 
 function abrirAmostra(id) {
-  abrirCenaLista(id, T.amostraPorId, cena => { amostraSessao = cena; }, pintarAmostra, telaAmostras);
+  abrirCenaLista(id, amostraPorId, cena => { amostraSessao = cena; }, pintarAmostra, telaAmostras);
 }
 
 export function pintarAmostra() {
@@ -24,7 +29,7 @@ export function pintarAmostra() {
     rota: 'amostra',
     aoLista: telaAmostras,
     repintar: pintarAmostra,
-    avaliar: T.avaliarAmostra,
+    avaliar: avaliarAmostra,
     registrar: registrarAmostra,
     tituloFim: 'Amostra no alvo!'
   });
@@ -35,14 +40,14 @@ export function telaNichos() {
     'nicho',
     '🪺 O nicho',
     subCena('cai e quieto'),
-    T.NICHOS,
+    NICHOS,
     abrirNicho,
     valor => { nichoSessao = valor; }
   );
 }
 
 function abrirNicho(id) {
-  abrirCenaLista(id, T.nichoPorId, cena => { nichoSessao = cena; }, pintarNicho, telaNichos);
+  abrirCenaLista(id, nichoPorId, cena => { nichoSessao = cena; }, pintarNicho, telaNichos);
 }
 
 export function pintarNicho() {
@@ -50,7 +55,7 @@ export function pintarNicho() {
     rota: 'nicho',
     aoLista: telaNichos,
     repintar: pintarNicho,
-    avaliar: T.avaliarNicho,
+    avaliar: avaliarNicho,
     registrar: registrarNicho,
     tituloFim: 'Nicho no alvo!'
   });
@@ -61,14 +66,14 @@ export function telaLacres() {
     'lacre',
     '🔒 O lacre',
     subCena('muda e sai'),
-    T.LACRES,
+    LACRES,
     abrirLacre,
     valor => { lacreSessao = valor; }
   );
 }
 
 function abrirLacre(id) {
-  abrirCenaLista(id, T.lacrePorId, cena => { lacreSessao = cena; }, pintarLacre, telaLacres);
+  abrirCenaLista(id, lacrePorId, cena => { lacreSessao = cena; }, pintarLacre, telaLacres);
 }
 
 export function pintarLacre() {
@@ -76,7 +81,7 @@ export function pintarLacre() {
     rota: 'lacre',
     aoLista: telaLacres,
     repintar: pintarLacre,
-    avaliar: T.avaliarLacre,
+    avaliar: avaliarLacre,
     registrar: registrarLacre,
     tituloFim: 'Lacre no alvo!'
   });
@@ -87,14 +92,14 @@ export function telaSemaforos() {
     'semaforo',
     '🚦 O semáforo',
     subCena('entra e solta'),
-    T.SEMAFOROS,
+    SEMAFOROS,
     abrirSemaforo,
     valor => { semaforoSessao = valor; }
   );
 }
 
 function abrirSemaforo(id) {
-  abrirCenaLista(id, T.semaforoPorId, cena => { semaforoSessao = cena; }, pintarSemaforo, telaSemaforos);
+  abrirCenaLista(id, semaforoPorId, cena => { semaforoSessao = cena; }, pintarSemaforo, telaSemaforos);
 }
 
 export function pintarSemaforo() {
@@ -102,7 +107,7 @@ export function pintarSemaforo() {
     rota: 'semaforo',
     aoLista: telaSemaforos,
     repintar: pintarSemaforo,
-    avaliar: T.avaliarSemaforo,
+    avaliar: avaliarSemaforo,
     registrar: registrarSemaforo,
     tituloFim: 'Semáforo no alvo!'
   });
@@ -113,14 +118,14 @@ export function telaBarreiras() {
     'barreira',
     '🏁 A barreira',
     subCena('chega e segue'),
-    T.BARREIRAS,
+    BARREIRAS,
     abrirBarreira,
     valor => { barreiraSessao = valor; }
   );
 }
 
 function abrirBarreira(id) {
-  abrirCenaLista(id, T.barreiraPorId, cena => { barreiraSessao = cena; }, pintarBarreira, telaBarreiras);
+  abrirCenaLista(id, barreiraPorId, cena => { barreiraSessao = cena; }, pintarBarreira, telaBarreiras);
 }
 
 export function pintarBarreira() {
@@ -128,7 +133,7 @@ export function pintarBarreira() {
     rota: 'barreira',
     aoLista: telaBarreiras,
     repintar: pintarBarreira,
-    avaliar: T.avaliarBarreira,
+    avaliar: avaliarBarreira,
     registrar: registrarBarreira,
     tituloFim: 'Barreira no alvo!'
   });
@@ -139,14 +144,14 @@ export function telaTrincos() {
     'trinco',
     '🪝 O trinco',
     subCena('desce e abre'),
-    T.TRINCOS,
+    TRINCOS,
     abrirTrinco,
     valor => { trincoSessao = valor; }
   );
 }
 
 function abrirTrinco(id) {
-  abrirCenaLista(id, T.trincoPorId, cena => { trincoSessao = cena; }, pintarTrinco, telaTrincos);
+  abrirCenaLista(id, trincoPorId, cena => { trincoSessao = cena; }, pintarTrinco, telaTrincos);
 }
 
 export function pintarTrinco() {
@@ -154,7 +159,7 @@ export function pintarTrinco() {
     rota: 'trinco',
     aoLista: telaTrincos,
     repintar: pintarTrinco,
-    avaliar: T.avaliarTrinco,
+    avaliar: avaliarTrinco,
     registrar: registrarTrinco,
     tituloFim: 'Trinco no alvo!'
   });
@@ -165,14 +170,14 @@ export function telaRecuos() {
     'recuo',
     '⏬ O recuo',
     subCena('dobra e espera'),
-    T.RECUOS,
+    RECUOS,
     abrirRecuo,
     valor => { recuoSessao = valor; }
   );
 }
 
 function abrirRecuo(id) {
-  abrirCenaLista(id, T.recuoPorId, cena => { recuoSessao = cena; }, pintarRecuo, telaRecuos);
+  abrirCenaLista(id, recuoPorId, cena => { recuoSessao = cena; }, pintarRecuo, telaRecuos);
 }
 
 export function pintarRecuo() {
@@ -180,7 +185,7 @@ export function pintarRecuo() {
     rota: 'recuo',
     aoLista: telaRecuos,
     repintar: pintarRecuo,
-    avaliar: T.avaliarRecuo,
+    avaliar: avaliarRecuo,
     registrar: registrarRecuo,
     tituloFim: 'Recuo no alvo!'
   });
@@ -191,14 +196,14 @@ export function telaVigias() {
     'vigia',
     '🐕 O vigia',
     subCena('olha e encerra'),
-    T.VIGIAS,
+    VIGIAS,
     abrirVigia,
     valor => { vigiaSessao = valor; }
   );
 }
 
 function abrirVigia(id) {
-  abrirCenaLista(id, T.vigiaPorId, cena => { vigiaSessao = cena; }, pintarVigia, telaVigias);
+  abrirCenaLista(id, vigiaPorId, cena => { vigiaSessao = cena; }, pintarVigia, telaVigias);
 }
 
 export function pintarVigia() {
@@ -206,7 +211,7 @@ export function pintarVigia() {
     rota: 'vigia',
     aoLista: telaVigias,
     repintar: pintarVigia,
-    avaliar: T.avaliarVigia,
+    avaliar: avaliarVigia,
     registrar: registrarVigia,
     tituloFim: 'Vigia no alvo!'
   });
@@ -217,14 +222,14 @@ export function telaAmpulhetas() {
     'ampulheta',
     '🏺 A ampulheta',
     subCena('vence e troca'),
-    T.AMPULHETAS,
+    AMPULHETAS,
     abrirAmpulheta,
     valor => { ampulhetaSessao = valor; }
   );
 }
 
 function abrirAmpulheta(id) {
-  abrirCenaLista(id, T.ampulhetaPorId, cena => { ampulhetaSessao = cena; }, pintarAmpulheta, telaAmpulhetas);
+  abrirCenaLista(id, ampulhetaPorId, cena => { ampulhetaSessao = cena; }, pintarAmpulheta, telaAmpulhetas);
 }
 
 export function pintarAmpulheta() {
@@ -232,7 +237,7 @@ export function pintarAmpulheta() {
     rota: 'ampulheta',
     aoLista: telaAmpulhetas,
     repintar: pintarAmpulheta,
-    avaliar: T.avaliarAmpulheta,
+    avaliar: avaliarAmpulheta,
     registrar: registrarAmpulheta,
     tituloFim: 'Ampulheta no alvo!'
   });
@@ -243,14 +248,14 @@ export function telaCaronas() {
     'carona',
     '🚕 A carona',
     subCena('viaja e confirma'),
-    T.CARONAS,
+    CARONAS,
     abrirCarona,
     valor => { caronaSessao = valor; }
   );
 }
 
 function abrirCarona(id) {
-  abrirCenaLista(id, T.caronaPorId, cena => { caronaSessao = cena; }, pintarCarona, telaCaronas);
+  abrirCenaLista(id, caronaPorId, cena => { caronaSessao = cena; }, pintarCarona, telaCaronas);
 }
 
 export function pintarCarona() {
@@ -258,7 +263,7 @@ export function pintarCarona() {
     rota: 'carona',
     aoLista: telaCaronas,
     repintar: pintarCarona,
-    avaliar: T.avaliarCarona,
+    avaliar: avaliarCarona,
     registrar: registrarCarona,
     tituloFim: 'Carona no alvo!'
   });
@@ -269,14 +274,14 @@ export function telaVenenos() {
     'veneno',
     '☠️ O veneno',
     subCena('sai e isola'),
-    T.VENENOS,
+    VENENOS,
     abrirVeneno,
     valor => { venenoSessao = valor; }
   );
 }
 
 function abrirVeneno(id) {
-  abrirCenaLista(id, T.venenoPorId, cena => { venenoSessao = cena; }, pintarVeneno, telaVenenos);
+  abrirCenaLista(id, venenoPorId, cena => { venenoSessao = cena; }, pintarVeneno, telaVenenos);
 }
 
 export function pintarVeneno() {
@@ -284,7 +289,7 @@ export function pintarVeneno() {
     rota: 'veneno',
     aoLista: telaVenenos,
     repintar: pintarVeneno,
-    avaliar: T.avaliarVeneno,
+    avaliar: avaliarVeneno,
     registrar: registrarVeneno,
     tituloFim: 'Veneno no alvo!'
   });
@@ -295,14 +300,14 @@ export function telaFarois() {
     'farol',
     '🗼 O farol',
     subCena('pisca e vive'),
-    T.FAROIS,
+    FAROIS,
     abrirFarol,
     valor => { farolSessao = valor; }
   );
 }
 
 function abrirFarol(id) {
-  abrirCenaLista(id, T.farolPorId, cena => { farolSessao = cena; }, pintarFarol, telaFarois);
+  abrirCenaLista(id, farolPorId, cena => { farolSessao = cena; }, pintarFarol, telaFarois);
 }
 
 export function pintarFarol() {
@@ -310,7 +315,7 @@ export function pintarFarol() {
     rota: 'farol',
     aoLista: telaFarois,
     repintar: pintarFarol,
-    avaliar: T.avaliarFarol,
+    avaliar: avaliarFarol,
     registrar: registrarFarol,
     tituloFim: 'Farol no alvo!'
   });
@@ -321,14 +326,14 @@ export function telaAncoras() {
     'ancora',
     '⚓ A âncora',
     subCena('marca e volta'),
-    T.ANCORAS,
+    ANCORAS,
     abrirAncora,
     valor => { ancoraSessao = valor; }
   );
 }
 
 function abrirAncora(id) {
-  abrirCenaLista(id, T.ancoraPorId, cena => { ancoraSessao = cena; }, pintarAncora, telaAncoras);
+  abrirCenaLista(id, ancoraPorId, cena => { ancoraSessao = cena; }, pintarAncora, telaAncoras);
 }
 
 export function pintarAncora() {
@@ -336,7 +341,7 @@ export function pintarAncora() {
     rota: 'ancora',
     aoLista: telaAncoras,
     repintar: pintarAncora,
-    avaliar: T.avaliarAncora,
+    avaliar: avaliarAncora,
     registrar: registrarAncora,
     tituloFim: 'Âncora no alvo!'
   });
@@ -347,14 +352,14 @@ export function telaMalhas() {
     'malha',
     '🕸️ A malha',
     subCena('liga e passa'),
-    T.MALHAS,
+    MALHAS,
     abrirMalha,
     valor => { malhaSessao = valor; }
   );
 }
 
 function abrirMalha(id) {
-  abrirCenaLista(id, T.malhaPorId, cena => { malhaSessao = cena; }, pintarMalha, telaMalhas);
+  abrirCenaLista(id, malhaPorId, cena => { malhaSessao = cena; }, pintarMalha, telaMalhas);
 }
 
 export function pintarMalha() {
@@ -362,7 +367,7 @@ export function pintarMalha() {
     rota: 'malha',
     aoLista: telaMalhas,
     repintar: pintarMalha,
-    avaliar: T.avaliarMalha,
+    avaliar: avaliarMalha,
     registrar: registrarMalha,
     tituloFim: 'Malha no alvo!'
   });
@@ -373,14 +378,14 @@ export function telaFendas() {
     'fenda',
     '🪓 A fenda',
     subCena('divide e mede'),
-    T.FENDAS,
+    FENDAS,
     abrirFenda,
     valor => { fendaSessao = valor; }
   );
 }
 
 function abrirFenda(id) {
-  abrirCenaLista(id, T.fendaPorId, cena => { fendaSessao = cena; }, pintarFenda, telaFendas);
+  abrirCenaLista(id, fendaPorId, cena => { fendaSessao = cena; }, pintarFenda, telaFendas);
 }
 
 export function pintarFenda() {
@@ -388,7 +393,7 @@ export function pintarFenda() {
     rota: 'fenda',
     aoLista: telaFendas,
     repintar: pintarFenda,
-    avaliar: T.avaliarFenda,
+    avaliar: avaliarFenda,
     registrar: registrarFenda,
     tituloFim: 'Fenda no alvo!'
   });
@@ -399,14 +404,14 @@ export function telaCofres() {
     'cofre',
     '🏦 O cofre',
     subCena('guarda e tira'),
-    T.COFRES,
+    COFRES,
     abrirCofre,
     valor => { cofreSessao = valor; }
   );
 }
 
 function abrirCofre(id) {
-  abrirCenaLista(id, T.cofrePorId, cena => { cofreSessao = cena; }, pintarCofre, telaCofres);
+  abrirCenaLista(id, cofrePorId, cena => { cofreSessao = cena; }, pintarCofre, telaCofres);
 }
 
 export function pintarCofre() {
@@ -414,7 +419,7 @@ export function pintarCofre() {
     rota: 'cofre',
     aoLista: telaCofres,
     repintar: pintarCofre,
-    avaliar: T.avaliarCofre,
+    avaliar: avaliarCofre,
     registrar: registrarCofre,
     tituloFim: 'Cofre no alvo!'
   });
@@ -425,14 +430,14 @@ export function telaAudiencias() {
     'audiencia',
     '👂 A audiência',
     subCena('vale e recusa'),
-    T.AUDIENCIAS,
+    AUDIENCIAS,
     abrirAudiencia,
     valor => { audienciaSessao = valor; }
   );
 }
 
 function abrirAudiencia(id) {
-  abrirCenaLista(id, T.audienciaPorId, cena => { audienciaSessao = cena; }, pintarAudiencia, telaAudiencias);
+  abrirCenaLista(id, audienciaPorId, cena => { audienciaSessao = cena; }, pintarAudiencia, telaAudiencias);
 }
 
 export function pintarAudiencia() {
@@ -440,7 +445,7 @@ export function pintarAudiencia() {
     rota: 'audiencia',
     aoLista: telaAudiencias,
     repintar: pintarAudiencia,
-    avaliar: T.avaliarAudiencia,
+    avaliar: avaliarAudiencia,
     registrar: registrarAudiencia,
     tituloFim: 'Audiência no alvo!'
   });
@@ -451,14 +456,14 @@ export function telaRevogacoes() {
     'revogacao',
     '🚫 A revogação',
     subCena('corta e sai'),
-    T.REVOGACOES,
+    REVOGACOES,
     abrirRevogacao,
     valor => { revogacaoSessao = valor; }
   );
 }
 
 function abrirRevogacao(id) {
-  abrirCenaLista(id, T.revogacaoPorId, cena => { revogacaoSessao = cena; }, pintarRevogacao, telaRevogacoes);
+  abrirCenaLista(id, revogacaoPorId, cena => { revogacaoSessao = cena; }, pintarRevogacao, telaRevogacoes);
 }
 
 export function pintarRevogacao() {
@@ -466,7 +471,7 @@ export function pintarRevogacao() {
     rota: 'revogacao',
     aoLista: telaRevogacoes,
     repintar: pintarRevogacao,
-    avaliar: T.avaliarRevogacao,
+    avaliar: avaliarRevogacao,
     registrar: registrarRevogacao,
     tituloFim: 'Revogação no alvo!'
   });
@@ -490,3 +495,49 @@ export let fendaSessao = null;
 export let cofreSessao = null;
 export let audienciaSessao = null;
 export let revogacaoSessao = null;
+
+export function telasDeAcesso() {
+  return {
+    amostra: telaAmostras,
+    nicho: telaNichos,
+    lacre: telaLacres,
+    semaforo: telaSemaforos,
+    barreira: telaBarreiras,
+    trinco: telaTrincos,
+    recuo: telaRecuos,
+    vigia: telaVigias,
+    ampulheta: telaAmpulhetas,
+    carona: telaCaronas,
+    veneno: telaVenenos,
+    farol: telaFarois,
+    ancora: telaAncoras,
+    malha: telaMalhas,
+    fenda: telaFendas,
+    cofre: telaCofres,
+    audiencia: telaAudiencias,
+    revogacao: telaRevogacoes
+  };
+}
+
+export function rotasDeAcesso() {
+  return {
+    amostra: () => (amostraSessao && !amostraSessao.concluido ? pintarAmostra() : telaAmostras()),
+    nicho: () => (nichoSessao && !nichoSessao.concluido ? pintarNicho() : telaNichos()),
+    lacre: () => (lacreSessao && !lacreSessao.concluido ? pintarLacre() : telaLacres()),
+    semaforo: () => (semaforoSessao && !semaforoSessao.concluido ? pintarSemaforo() : telaSemaforos()),
+    barreira: () => (barreiraSessao && !barreiraSessao.concluido ? pintarBarreira() : telaBarreiras()),
+    trinco: () => (trincoSessao && !trincoSessao.concluido ? pintarTrinco() : telaTrincos()),
+    recuo: () => (recuoSessao && !recuoSessao.concluido ? pintarRecuo() : telaRecuos()),
+    vigia: () => (vigiaSessao && !vigiaSessao.concluido ? pintarVigia() : telaVigias()),
+    ampulheta: () => (ampulhetaSessao && !ampulhetaSessao.concluido ? pintarAmpulheta() : telaAmpulhetas()),
+    carona: () => (caronaSessao && !caronaSessao.concluido ? pintarCarona() : telaCaronas()),
+    veneno: () => (venenoSessao && !venenoSessao.concluido ? pintarVeneno() : telaVenenos()),
+    farol: () => (farolSessao && !farolSessao.concluido ? pintarFarol() : telaFarois()),
+    ancora: () => (ancoraSessao && !ancoraSessao.concluido ? pintarAncora() : telaAncoras()),
+    malha: () => (malhaSessao && !malhaSessao.concluido ? pintarMalha() : telaMalhas()),
+    fenda: () => (fendaSessao && !fendaSessao.concluido ? pintarFenda() : telaFendas()),
+    cofre: () => (cofreSessao && !cofreSessao.concluido ? pintarCofre() : telaCofres()),
+    audiencia: () => (audienciaSessao && !audienciaSessao.concluido ? pintarAudiencia() : telaAudiencias()),
+    revogacao: () => (revogacaoSessao && !revogacaoSessao.concluido ? pintarRevogacao() : telaRevogacoes())
+  };
+}

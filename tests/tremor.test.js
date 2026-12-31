@@ -250,7 +250,7 @@ describe('tremor, portaria e cola', () => {
     assert.match(atalho, /min-height: 44px/);
     assert.match(app, /type: 'button', onclick: \(\) => telaCategoria\(c\.id\)/);
     assert.match(app, /type: 'button',\s*onclick: seguirFala/);
-    assert.match(app, /class: 'card revisao', type: 'button', onclick: telaDeslizes/);
+    assert.match(app, /class: 'card revisao', type: 'button', onclick: \(\) => abrirTela\('telaDeslizes'\)/);
     assert.equal((app.match(/function cartaoMeta\(/g) || []).length, 1);
     assert.equal((app.match(/function cartaoDiferenca\(/g) || []).length, 1);
   });

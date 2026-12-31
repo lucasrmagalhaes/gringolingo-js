@@ -240,7 +240,7 @@ describe('piscina, balde e cerca', () => {
     assert.equal(regra.includes('#'), false);
     const atalho = css.slice(css.indexOf('.nivel-atalho {'), css.indexOf('.nivel-atalho {') + 80);
     assert.match(atalho, /min-height: 44px/);
-    assert.match(app, /class: 'card revisao nivel-atalho', type: 'button', onclick: telaNivel/);
+    assert.match(app, /class: 'card revisao nivel-atalho', type: 'button', onclick: \(\) => abrirTela\('telaNivel'\)/);
     assert.match(app, /type: 'button', onclick: \(\) => abrirPronuncia\(s\.id\)/);
     assert.match(app, /type: 'button', onclick: \(\) => abrirOuvido\(\[c\.id\]\)/);
     assert.equal((app.match(/function cartaoMeta\(/g) || []).length, 1);

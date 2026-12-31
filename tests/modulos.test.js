@@ -71,8 +71,8 @@ describe('módulos do app', () => {
   });
 
   test('todo módulo do app abre offline e é visto pelos testes do código', () => {
-    const essenciais = fatia(sw, 'const ESSENCIAIS', 'const TREINOS');
-    for (const nome of nomes) assert.ok(essenciais.includes(`'./js/${nome}'`), nome);
+    const guardados = fatia(sw, 'const ESSENCIAIS', 'const OPCIONAIS');
+    for (const nome of nomes) assert.ok(guardados.includes(`'./js/${nome}'`), nome);
     for (const nome of readdirSync(new URL('../js/', import.meta.url)).filter(n => n.endsWith('.js'))) {
       if (nomes.includes(nome)) continue;
       const deTela = importados(lerModulo(nome)).filter(i => nomes.includes(i.de)).map(i => i.de);

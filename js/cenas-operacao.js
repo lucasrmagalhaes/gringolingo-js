@@ -1,7 +1,10 @@
 // Cenas de operação, da sonda ao estouro.
 
 import { registrarSonda, registrarSemente, registrarRegistro, registrarRastro, registrarParada, registrarPod, registrarLint, registrarOrigem, registrarLink, registrarCpu, registrarCopia, registrarEstouro } from './game.js';
-import { T } from './nucleo.js';
+import { SONDAS, sondaPorId, avaliarSonda, SEMENTES, sementePorId, avaliarSemente, REGISTROS, registroPorId, avaliarRegistro } from './pulso.js';
+import { RASTROS, rastroPorId, avaliarRastro, PARADAS, paradaPorId, avaliarParada, PODS, podPorId, avaliarPod } from './guarda.js';
+import { LINTS, lintPorId, avaliarLint, ORIGENS, origemPorId, avaliarOrigem, LINKS, linkPorId, avaliarLink } from './cerca.js';
+import { CPUS, cpuPorId, avaliarCpu, COPIAS, copiaPorId, avaliarCopia, ESTOUROS, estouroPorId, avaliarEstouro } from './maquina.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaSondas() {
@@ -9,14 +12,14 @@ export function telaSondas() {
     'sonda',
     '🩺 A sonda',
     subCena('a falha e a volta'),
-    T.SONDAS,
+    SONDAS,
     abrirSonda,
     valor => { sondaSessao = valor; }
   );
 }
 
 function abrirSonda(id) {
-  abrirCenaLista(id, T.sondaPorId, cena => { sondaSessao = cena; }, pintarSonda, telaSondas);
+  abrirCenaLista(id, sondaPorId, cena => { sondaSessao = cena; }, pintarSonda, telaSondas);
 }
 
 export function pintarSonda() {
@@ -24,7 +27,7 @@ export function pintarSonda() {
     rota: 'sonda',
     aoLista: telaSondas,
     repintar: pintarSonda,
-    avaliar: T.avaliarSonda,
+    avaliar: avaliarSonda,
     registrar: registrarSonda,
     tituloFim: 'Sonda explicada!'
   });
@@ -35,14 +38,14 @@ export function telaSementes() {
     'semente',
     '🌱 A semente',
     subCena('o banco e as linhas'),
-    T.SEMENTES,
+    SEMENTES,
     abrirSemente,
     valor => { sementeSessao = valor; }
   );
 }
 
 function abrirSemente(id) {
-  abrirCenaLista(id, T.sementePorId, cena => { sementeSessao = cena; }, pintarSemente, telaSementes);
+  abrirCenaLista(id, sementePorId, cena => { sementeSessao = cena; }, pintarSemente, telaSementes);
 }
 
 export function pintarSemente() {
@@ -50,7 +53,7 @@ export function pintarSemente() {
     rota: 'semente',
     aoLista: telaSementes,
     repintar: pintarSemente,
-    avaliar: T.avaliarSemente,
+    avaliar: avaliarSemente,
     registrar: registrarSemente,
     tituloFim: 'Semente plantada!'
   });
@@ -61,14 +64,14 @@ export function telaRegistros() {
     'registro',
     '📋 O registro',
     subCena('o nível e a volta'),
-    T.REGISTROS,
+    REGISTROS,
     abrirRegistro,
     valor => { registroSessao = valor; }
   );
 }
 
 function abrirRegistro(id) {
-  abrirCenaLista(id, T.registroPorId, cena => { registroSessao = cena; }, pintarRegistro, telaRegistros);
+  abrirCenaLista(id, registroPorId, cena => { registroSessao = cena; }, pintarRegistro, telaRegistros);
 }
 
 export function pintarRegistro() {
@@ -76,7 +79,7 @@ export function pintarRegistro() {
     rota: 'registro',
     aoLista: telaRegistros,
     repintar: pintarRegistro,
-    avaliar: T.avaliarRegistro,
+    avaliar: avaliarRegistro,
     registrar: registrarRegistro,
     tituloFim: 'Registro ajustado!'
   });
@@ -87,14 +90,14 @@ export function telaRastros() {
     'rastro',
     '🔎 O rastro',
     subCena('o pedido e a cópia'),
-    T.RASTROS,
+    RASTROS,
     abrirRastro,
     valor => { rastroSessao = valor; }
   );
 }
 
 function abrirRastro(id) {
-  abrirCenaLista(id, T.rastroPorId, cena => { rastroSessao = cena; }, pintarRastro, telaRastros);
+  abrirCenaLista(id, rastroPorId, cena => { rastroSessao = cena; }, pintarRastro, telaRastros);
 }
 
 export function pintarRastro() {
@@ -102,7 +105,7 @@ export function pintarRastro() {
     rota: 'rastro',
     aoLista: telaRastros,
     repintar: pintarRastro,
-    avaliar: T.avaliarRastro,
+    avaliar: avaliarRastro,
     registrar: registrarRastro,
     tituloFim: 'Rastro copiado!'
   });
@@ -113,14 +116,14 @@ export function telaParadas() {
     'parada',
     '🕛 A parada',
     subCena('o início e o fim'),
-    T.PARADAS,
+    PARADAS,
     abrirParada,
     valor => { paradaSessao = valor; }
   );
 }
 
 function abrirParada(id) {
-  abrirCenaLista(id, T.paradaPorId, cena => { paradaSessao = cena; }, pintarParada, telaParadas);
+  abrirCenaLista(id, paradaPorId, cena => { paradaSessao = cena; }, pintarParada, telaParadas);
 }
 
 export function pintarParada() {
@@ -128,7 +131,7 @@ export function pintarParada() {
     rota: 'parada',
     aoLista: telaParadas,
     repintar: pintarParada,
-    avaliar: T.avaliarParada,
+    avaliar: avaliarParada,
     registrar: registrarParada,
     tituloFim: 'Parada marcada!'
   });
@@ -139,14 +142,14 @@ export function telaPods() {
     'pod',
     '🫛 O pod',
     subCena('a queda e o ar'),
-    T.PODS,
+    PODS,
     abrirPod,
     valor => { podSessao = valor; }
   );
 }
 
 function abrirPod(id) {
-  abrirCenaLista(id, T.podPorId, cena => { podSessao = cena; }, pintarPod, telaPods);
+  abrirCenaLista(id, podPorId, cena => { podSessao = cena; }, pintarPod, telaPods);
 }
 
 export function pintarPod() {
@@ -154,7 +157,7 @@ export function pintarPod() {
     rota: 'pod',
     aoLista: telaPods,
     repintar: pintarPod,
-    avaliar: T.avaliarPod,
+    avaliar: avaliarPod,
     registrar: registrarPod,
     tituloFim: 'Pod no ar!'
   });
@@ -165,14 +168,14 @@ export function telaLints() {
     'lint',
     '🧹 O lint',
     subCena('a falha e a volta'),
-    T.LINTS,
+    LINTS,
     abrirLint,
     valor => { lintSessao = valor; }
   );
 }
 
 function abrirLint(id) {
-  abrirCenaLista(id, T.lintPorId, cena => { lintSessao = cena; }, pintarLint, telaLints);
+  abrirCenaLista(id, lintPorId, cena => { lintSessao = cena; }, pintarLint, telaLints);
 }
 
 export function pintarLint() {
@@ -180,7 +183,7 @@ export function pintarLint() {
     rota: 'lint',
     aoLista: telaLints,
     repintar: pintarLint,
-    avaliar: T.avaliarLint,
+    avaliar: avaliarLint,
     registrar: registrarLint,
     tituloFim: 'Lint limpo!'
   });
@@ -191,14 +194,14 @@ export function telaOrigens() {
     'origem',
     '🌐 A origem',
     subCena('o bloqueio e a liberação'),
-    T.ORIGENS,
+    ORIGENS,
     abrirOrigem,
     valor => { origemSessao = valor; }
   );
 }
 
 function abrirOrigem(id) {
-  abrirCenaLista(id, T.origemPorId, cena => { origemSessao = cena; }, pintarOrigem, telaOrigens);
+  abrirCenaLista(id, origemPorId, cena => { origemSessao = cena; }, pintarOrigem, telaOrigens);
 }
 
 export function pintarOrigem() {
@@ -206,7 +209,7 @@ export function pintarOrigem() {
     rota: 'origem',
     aoLista: telaOrigens,
     repintar: pintarOrigem,
-    avaliar: T.avaliarOrigem,
+    avaliar: avaliarOrigem,
     registrar: registrarOrigem,
     tituloFim: 'Origem liberada!'
   });
@@ -217,14 +220,14 @@ export function telaLinks() {
     'link',
     '🔗 O link',
     subCena('o prazo e a troca'),
-    T.LINKS,
+    LINKS,
     abrirLink,
     valor => { linkSessao = valor; }
   );
 }
 
 function abrirLink(id) {
-  abrirCenaLista(id, T.linkPorId, cena => { linkSessao = cena; }, pintarLink, telaLinks);
+  abrirCenaLista(id, linkPorId, cena => { linkSessao = cena; }, pintarLink, telaLinks);
 }
 
 export function pintarLink() {
@@ -232,7 +235,7 @@ export function pintarLink() {
     rota: 'link',
     aoLista: telaLinks,
     repintar: pintarLink,
-    avaliar: T.avaliarLink,
+    avaliar: avaliarLink,
     registrar: registrarLink,
     tituloFim: 'Link enviado!'
   });
@@ -243,14 +246,14 @@ export function telaCpus() {
     'cpu',
     '🧮 O processador',
     subCena('o pico e a calma'),
-    T.CPUS,
+    CPUS,
     abrirCpu,
     valor => { cpuSessao = valor; }
   );
 }
 
 function abrirCpu(id) {
-  abrirCenaLista(id, T.cpuPorId, cena => { cpuSessao = cena; }, pintarCpu, telaCpus);
+  abrirCenaLista(id, cpuPorId, cena => { cpuSessao = cena; }, pintarCpu, telaCpus);
 }
 
 export function pintarCpu() {
@@ -258,7 +261,7 @@ export function pintarCpu() {
     rota: 'cpu',
     aoLista: telaCpus,
     repintar: pintarCpu,
-    avaliar: T.avaliarCpu,
+    avaliar: avaliarCpu,
     registrar: registrarCpu,
     tituloFim: 'Processador calmo!'
   });
@@ -269,14 +272,14 @@ export function telaCopias() {
     'copia',
     '💾 A cópia',
     subCena('a noite e a manhã'),
-    T.COPIAS,
+    COPIAS,
     abrirCopia,
     valor => { copiaSessao = valor; }
   );
 }
 
 function abrirCopia(id) {
-  abrirCenaLista(id, T.copiaPorId, cena => { copiaSessao = cena; }, pintarCopia, telaCopias);
+  abrirCenaLista(id, copiaPorId, cena => { copiaSessao = cena; }, pintarCopia, telaCopias);
 }
 
 export function pintarCopia() {
@@ -284,7 +287,7 @@ export function pintarCopia() {
     rota: 'copia',
     aoLista: telaCopias,
     repintar: pintarCopia,
-    avaliar: T.avaliarCopia,
+    avaliar: avaliarCopia,
     registrar: registrarCopia,
     tituloFim: 'Cópia pronta!'
   });
@@ -295,14 +298,14 @@ export function telaEstouros() {
     'estouro',
     '💥 O estouro',
     subCena('o estouro e o teto'),
-    T.ESTOUROS,
+    ESTOUROS,
     abrirEstouro,
     valor => { estouroSessao = valor; }
   );
 }
 
 function abrirEstouro(id) {
-  abrirCenaLista(id, T.estouroPorId, cena => { estouroSessao = cena; }, pintarEstouro, telaEstouros);
+  abrirCenaLista(id, estouroPorId, cena => { estouroSessao = cena; }, pintarEstouro, telaEstouros);
 }
 
 export function pintarEstouro() {
@@ -310,7 +313,7 @@ export function pintarEstouro() {
     rota: 'estouro',
     aoLista: telaEstouros,
     repintar: pintarEstouro,
-    avaliar: T.avaliarEstouro,
+    avaliar: avaliarEstouro,
     registrar: registrarEstouro,
     tituloFim: 'Memória livre!'
   });
@@ -328,3 +331,37 @@ export let linkSessao = null;
 export let cpuSessao = null;
 export let copiaSessao = null;
 export let estouroSessao = null;
+
+export function telasDeOperacao() {
+  return {
+    sonda: telaSondas,
+    semente: telaSementes,
+    registro: telaRegistros,
+    rastro: telaRastros,
+    parada: telaParadas,
+    pod: telaPods,
+    lint: telaLints,
+    origem: telaOrigens,
+    link: telaLinks,
+    cpu: telaCpus,
+    copia: telaCopias,
+    estouro: telaEstouros
+  };
+}
+
+export function rotasDeOperacao() {
+  return {
+    sonda: () => (sondaSessao && !sondaSessao.concluido ? pintarSonda() : telaSondas()),
+    semente: () => (sementeSessao && !sementeSessao.concluido ? pintarSemente() : telaSementes()),
+    registro: () => (registroSessao && !registroSessao.concluido ? pintarRegistro() : telaRegistros()),
+    rastro: () => (rastroSessao && !rastroSessao.concluido ? pintarRastro() : telaRastros()),
+    parada: () => (paradaSessao && !paradaSessao.concluido ? pintarParada() : telaParadas()),
+    pod: () => (podSessao && !podSessao.concluido ? pintarPod() : telaPods()),
+    lint: () => (lintSessao && !lintSessao.concluido ? pintarLint() : telaLints()),
+    origem: () => (origemSessao && !origemSessao.concluido ? pintarOrigem() : telaOrigens()),
+    link: () => (linkSessao && !linkSessao.concluido ? pintarLink() : telaLinks()),
+    cpu: () => (cpuSessao && !cpuSessao.concluido ? pintarCpu() : telaCpus()),
+    copia: () => (copiaSessao && !copiaSessao.concluido ? pintarCopia() : telaCopias()),
+    estouro: () => (estouroSessao && !estouroSessao.concluido ? pintarEstouro() : telaEstouros())
+  };
+}

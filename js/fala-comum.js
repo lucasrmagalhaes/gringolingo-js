@@ -1,12 +1,12 @@
 // Peças das telas de fala: topo, campo com microfone, gravação, teclado, tutor e a tela de fim.
 
-import { estado, statusDaSync } from './game.js';
+import { estado } from './game.js';
 import { falar } from './audio.js';
 import { temFala } from './exercises.js';
 import { montarSessao } from './fluencia.js';
 import { podeGravar, urlDaGravacao, soltarUrl, LIMITE_GRAVACAO_MS, rotuloGravacao } from './voz.js';
 import { h } from './util.js';
-import { app, semRede, atalhosAtivos, profundidade, recAtivo, pararReconhecimento, limparTela, voltarTela, focarTela, calar, definirRecAtivo, definirMostrarResultado, definirTelaAtiva, definirAtalhosAtivos } from './nucleo.js';
+import { app, atalhosAtivos, profundidade, recAtivo, pararReconhecimento, limparTela, voltarTela, focarTela, calar, definirRecAtivo, definirMostrarResultado, definirTelaAtiva, definirAtalhosAtivos, definirSoltarGravacao } from './nucleo.js';
 import { telaPainel, telaResumo } from './telas-painel.js';
 import { telaConversa } from './telas-conversa.js';
 
@@ -55,34 +55,6 @@ export function reconhecerFala(status, entrada) {
     status.textContent = 'O microfone não abriu. Escreva a frase no lugar.';
     entrada.focus();
   }
-}
-
-export function chipSync() {
-  const status = statusDaSync({ online: !semRede });
-  const rotulo = status === 'offline' ? 'Offline' : status === 'pendente' ? 'Pendente' : '';
-  const aria = status === 'offline'
-    ? 'Progresso offline neste aparelho'
-    : status === 'pendente'
-      ? 'Progresso pendente de envio'
-      : 'Progresso sincronizado';
-  return h('div', {
-    class: 'status-sync ' + status,
-    role: 'status',
-    'aria-label': aria,
-    title: aria
-  },
-    h('span', { class: 'status-ponto', 'aria-hidden': 'true' }),
-    rotulo ? h('span', { class: 'status-rotulo' }, rotulo) : ''
-  );
-}
-
-export function topoVoltar(titulo, aoVoltar) {
-  return h('div', { class: 'topo' },
-    h('button', { class: 'pilula btn-perfil', type: 'button', 'aria-label': 'Voltar', onclick: aoVoltar }, '← Voltar'),
-    h('div', { class: 'espaco' }),
-    chipSync(),
-    h('div', { class: 'logo logo-tela', role: 'heading', 'aria-level': '1' }, titulo)
-  );
 }
 
 export function campoResposta(placeholder) {
@@ -276,6 +248,7 @@ async function comecarGravacao(botao, status) {
     status.textContent = 'Este navegador não grava áudio. Dá para escrever e ouvir o modelo.';
     return;
   }
+  definirSoltarGravacao(descartarVoz);
   const geracao = vozGeracao;
   let stream;
   try {

@@ -5,15 +5,17 @@ import { serieFala, resumoFala } from './pronuncia.js';
 import { resumoSemana, sugestaoSemana } from './fluencia.js';
 import { contarFaladas, lembreteMeta } from './opiniao.js';
 import { somarSemana, textoMinutos, textoGrupo, lembreteMinutos, METAS_MINUTOS } from './semana.js';
-import { CATEGORIAS as GRUPOS_HUB } from './hub.js';
 import { h } from './util.js';
-import { T, carregarTreinos, app, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva } from './nucleo.js';
-import { topoVoltar } from './fala-comum.js';
+import { CATEGORIAS as GRUPOS_HUB } from './hub.js';
+import { historicoFala, rotuloHistorico } from './cotidiano.js';
+import { planoDaSemana, nomeDoTreino } from './plantao.js';
+import { app, limparTela, registrarRota, voltarTela, diaLocalAgora, focarTela, calar, definirTelaAtiva } from './nucleo.js';
 import { telaNivel, telaLivres } from './treinos-fluencia.js';
 import { telaRapidos } from './treinos-opiniao.js';
 import { telaContos, telaClaros, telaEnfases } from './treinos-escuta.js';
 import { telaDeslizes } from './treinos-tecnico.js';
 import { telaConversa } from './telas-conversa.js';
+import { topoVoltar } from './telas-atalhos.js';
 
 const LETRAS_SEMANA = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const NOMES_SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -71,7 +73,6 @@ function cartaoSemana() {
 }
 
 export function telaPainel() {
-  if (!T) { carregarTreinos().then(() => telaPainel()); return; }
   calar();
   limparTela();
   window.scrollTo(0, 0);
@@ -79,7 +80,7 @@ export function telaPainel() {
   registrarRota('painel');
   const serie = serieFala(estado.painel, diaLocalAgora());
   const resumo = resumoFala(serie);
-  const historia = T.historicoFala(estado.painel, diaLocalAgora(), 14);
+  const historia = historicoFala(estado.painel, diaLocalAgora(), 14);
   const erros = errosMaisComuns(5);
   const fraseSemana = textoMinutos(somarSemana(estado.painel, diaLocalAgora()).segundos);
   const avisoSemana = lembreteMinutos(somarSemana(estado.painel, diaLocalAgora()).minutos, estado.metaMinutos, diaLocalAgora());
@@ -154,7 +155,6 @@ function barrasDaSemana(dias) {
 }
 
 export function telaResumo() {
-  if (!T) { carregarTreinos().then(() => telaResumo()); return; }
   calar();
   limparTela();
   window.scrollTo(0, 0);
@@ -326,7 +326,7 @@ export function telaResumo() {
 }
 
 function cartaoPlano() {
-  const plano = T.planoDaSemana({
+  const plano = planoDaSemana({
     deslizes: deslizesVencidos().length,
     padroes: estado.padroes
   });
@@ -339,7 +339,7 @@ function cartaoPlano() {
       h('button', {
         class: 'btn btn-branco',
         type: 'button',
-        'aria-label': T.nomeDoTreino(item.titulo),
+        'aria-label': nomeDoTreino(item.titulo),
         onclick: () => abrirPlano(item.id)
       }, 'TREINAR')
     ))
@@ -362,7 +362,7 @@ function cartaoHistorico(dias) {
   const maxTreinos = Math.max(1, ...dias.map(d => d.treinos));
   return h('div', { class: 'card' },
     h('div', { class: 'nivel-titulo' }, 'Últimos 14 dias'),
-    h('p', {}, T.rotuloHistorico(dias)),
+    h('p', {}, rotuloHistorico(dias)),
     h('div', { class: 'historico-fala', 'aria-hidden': 'true' },
       dias.map(d => h('div', { class: 'historico-col' },
         h('div', {

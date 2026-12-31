@@ -1,0 +1,58 @@
+// A conta da semana que a tela inicial e o progresso usam. O resto fica no semana.js, que só o hub baixa.
+
+import { TREINOS, CATEGORIAS } from './hub.js';
+import { diasDaSemana } from './fluencia.js';
+
+export const SEGUNDOS_POR_RESPOSTA = 12;
+export const TETO_SESSAO = 1800;
+export const METAS_MINUTOS = [10, 20, 30, 45];
+export const GRUPOS = CATEGORIAS.map(c => c.id);
+const ALIAS = { perguntaDia: 'dia', verbo: 'frasal' };
+const POR_ID = new Map(TREINOS.map(t => [t.id, t.categoria]));
+
+export function grupoDoTipo(tipo) {
+  const id = ALIAS[tipo] || String(tipo || '');
+  return POR_ID.get(id) || '';
+}
+
+export function segundosDaFala(respostas, segundos) {
+  if (Number.isFinite(Number(segundos))) {
+    return Math.max(0, Math.min(Math.round(Number(segundos)), TETO_SESSAO));
+  }
+  const n = Math.max(0, Number(respostas) || 0);
+  return Math.min(TETO_SESSAO, n * SEGUNDOS_POR_RESPOSTA);
+}
+
+export function somarSemana(painel, diaIso) {
+  const grupos = Object.fromEntries(GRUPOS.map(id => [id, 0]));
+  let segundos = 0;
+  let treinos = 0;
+  for (const data of diasDaSemana(diaIso)) {
+    if (!data || data > diaIso) continue;
+    const row = painel?.[data];
+    if (!row) continue;
+    segundos += Math.max(0, Number(row.segundos) || 0);
+    treinos += Math.max(0, Number(row.n) || 0);
+    for (const id of GRUPOS) grupos[id] += Math.max(0, Number(row.grupos?.[id]) || 0);
+  }
+  return {
+    segundos,
+    minutos: Math.floor(segundos / 60),
+    treinos,
+    grupos
+  };
+}
+
+export function lembreteMinutos(minutos, meta, diaIso) {
+  const feito = Math.max(0, Math.floor(Number(minutos) || 0));
+  const alvo = Math.max(0, Number(meta) || 0);
+  if (alvo > 0 && feito >= alvo) return `Meta de minutos batida: ${feito} de ${alvo}.`;
+  const base = new Date(`${diaIso}T12:00:00`);
+  const tarde = !Number.isNaN(base.getTime()) && ((base.getDay() + 6) % 7) >= 3;
+  const falta = Math.max(0, alvo - feito);
+  if (tarde) {
+    if (falta === 1) return 'Ainda dá tempo. Falta 1 minuto.';
+    return `Ainda dá tempo. Faltam ${falta} minutos.`;
+  }
+  return `${feito} de ${alvo} minutos nesta semana.`;
+}

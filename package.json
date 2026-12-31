@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node servidor.js",
+    "sw": "node atualizar-sw.js",
     "test": "node --test"
   }
 }

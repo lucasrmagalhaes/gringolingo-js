@@ -3597,6 +3597,37 @@ button.caixa-treinavel:hover {
   box-shadow: 0 4px 0 var(--azul-esc);
 }
 
+.offline-card .btn {
+  margin-top: 12px;
+}
+
+/* Aviso de parte que ainda não foi baixada. Fica acima da tela para aparecer em qualquer rolagem. */
+.aviso-parte {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+  border-radius: var(--raio-md);
+  box-shadow: 0 4px 0 var(--borda);
+}
+
+.aviso-parte p {
+  flex: 1 1 200px;
+  margin: 0;
+  font-weight: 700;
+}
+
 .aviso-versao:active {
   transform: translateX(-50%) translateY(4px);
   box-shadow: 0 4px 0 var(--borda);

@@ -1,7 +1,14 @@
 // Cenas de shards, votos e armazenamento, do shard ao fence.
 
 import { registrarShard, registrarRebalance, registrarSplit, registrarWatermark, registrarBarrier, registrarAlign, registrarWitness, registrarVoter, registrarLearner, registrarChecksum, registrarBulkhead, registrarFallback, registrarTombstone, registrarPurge, registrarReclaim, registrarJournal, registrarSegment, registrarSpill, registrarStripe, registrarParity, registrarRebuild, registrarEpoch, registrarBallot, registrarFence } from './game.js';
-import { T } from './nucleo.js';
+import { SHARDS, shardPorId, avaliarShard, REBALANCES, rebalancePorId, avaliarRebalance, SPLITS, splitPorId, avaliarSplit } from './shard.js';
+import { WATERMARKS, watermarkPorId, avaliarWatermark, BARRIERS, barrierPorId, avaliarBarrier, ALIGNS, alignPorId, avaliarAlign } from './watermark.js';
+import { WITNESSES, witnessPorId, avaliarWitness, VOTERS, voterPorId, avaliarVoter, LEARNERS, learnerPorId, avaliarLearner } from './witness.js';
+import { CHECKSUMS, checksumPorId, avaliarChecksum, BULKHEADS, bulkheadPorId, avaliarBulkhead, FALLBACKS, fallbackPorId, avaliarFallback } from './checksum.js';
+import { TOMBSTONES, tombstonePorId, avaliarTombstone, PURGES, purgePorId, avaliarPurge, RECLAIMS, reclaimPorId, avaliarReclaim } from './tombstone.js';
+import { JOURNALS, journalPorId, avaliarJournal, SEGMENTS, segmentPorId, avaliarSegment, SPILLS, spillPorId, avaliarSpill } from './journal.js';
+import { STRIPES, stripePorId, avaliarStripe, PARITIES, parityPorId, avaliarParity, REBUILDS, rebuildPorId, avaliarRebuild } from './stripe.js';
+import { EPOCHS, epochPorId, avaliarEpoch, BALLOTS, ballotPorId, avaliarBallot, FENCES, fencePorId, avaliarFence } from './epoch.js';
 import { subCena, listarCena, abrirCenaLista, pintarCenaLista } from './motor-cenas.js';
 
 export function telaShards() {
@@ -9,14 +16,14 @@ export function telaShards() {
     'shard',
     '🧩 O shard',
     subCena('guarda e segue'),
-    T.SHARDS,
+    SHARDS,
     abrirShard,
     valor => { shardSessao = valor; }
   );
 }
 
 function abrirShard(id) {
-  abrirCenaLista(id, T.shardPorId, cena => { shardSessao = cena; }, pintarShard, telaShards);
+  abrirCenaLista(id, shardPorId, cena => { shardSessao = cena; }, pintarShard, telaShards);
 }
 
 export function pintarShard() {
@@ -24,7 +31,7 @@ export function pintarShard() {
     rota: 'shard',
     aoLista: telaShards,
     repintar: pintarShard,
-    avaliar: T.avaliarShard,
+    avaliar: avaliarShard,
     registrar: registrarShard,
     tituloFim: 'Shard no alvo!'
   });
@@ -35,14 +42,14 @@ export function telaRebalances() {
     'rebalance',
     '⚖️ O rebalance',
     subCena('troca e segue'),
-    T.REBALANCES,
+    REBALANCES,
     abrirRebalance,
     valor => { rebalanceSessao = valor; }
   );
 }
 
 function abrirRebalance(id) {
-  abrirCenaLista(id, T.rebalancePorId, cena => { rebalanceSessao = cena; }, pintarRebalance, telaRebalances);
+  abrirCenaLista(id, rebalancePorId, cena => { rebalanceSessao = cena; }, pintarRebalance, telaRebalances);
 }
 
 export function pintarRebalance() {
@@ -50,7 +57,7 @@ export function pintarRebalance() {
     rota: 'rebalance',
     aoLista: telaRebalances,
     repintar: pintarRebalance,
-    avaliar: T.avaliarRebalance,
+    avaliar: avaliarRebalance,
     registrar: registrarRebalance,
     tituloFim: 'Rebalance no alvo!'
   });
@@ -61,14 +68,14 @@ export function telaSplits() {
     'split',
     '🪓 O split',
     subCena('divide e segue'),
-    T.SPLITS,
+    SPLITS,
     abrirSplit,
     valor => { splitSessao = valor; }
   );
 }
 
 function abrirSplit(id) {
-  abrirCenaLista(id, T.splitPorId, cena => { splitSessao = cena; }, pintarSplit, telaSplits);
+  abrirCenaLista(id, splitPorId, cena => { splitSessao = cena; }, pintarSplit, telaSplits);
 }
 
 export function pintarSplit() {
@@ -76,7 +83,7 @@ export function pintarSplit() {
     rota: 'split',
     aoLista: telaSplits,
     repintar: pintarSplit,
-    avaliar: T.avaliarSplit,
+    avaliar: avaliarSplit,
     registrar: registrarSplit,
     tituloFim: 'Split no alvo!'
   });
@@ -87,14 +94,14 @@ export function telaWatermarks() {
     'watermark',
     '🪧 O watermark',
     subCena('marca e segue'),
-    T.WATERMARKS,
+    WATERMARKS,
     abrirWatermark,
     valor => { watermarkSessao = valor; }
   );
 }
 
 function abrirWatermark(id) {
-  abrirCenaLista(id, T.watermarkPorId, cena => { watermarkSessao = cena; }, pintarWatermark, telaWatermarks);
+  abrirCenaLista(id, watermarkPorId, cena => { watermarkSessao = cena; }, pintarWatermark, telaWatermarks);
 }
 
 export function pintarWatermark() {
@@ -102,7 +109,7 @@ export function pintarWatermark() {
     rota: 'watermark',
     aoLista: telaWatermarks,
     repintar: pintarWatermark,
-    avaliar: T.avaliarWatermark,
+    avaliar: avaliarWatermark,
     registrar: registrarWatermark,
     tituloFim: 'Watermark no alvo!'
   });
@@ -113,14 +120,14 @@ export function telaBarriers() {
     'barrier',
     '🚧 O barrier',
     subCena('espera e segue'),
-    T.BARRIERS,
+    BARRIERS,
     abrirBarrier,
     valor => { barrierSessao = valor; }
   );
 }
 
 function abrirBarrier(id) {
-  abrirCenaLista(id, T.barrierPorId, cena => { barrierSessao = cena; }, pintarBarrier, telaBarriers);
+  abrirCenaLista(id, barrierPorId, cena => { barrierSessao = cena; }, pintarBarrier, telaBarriers);
 }
 
 export function pintarBarrier() {
@@ -128,7 +135,7 @@ export function pintarBarrier() {
     rota: 'barrier',
     aoLista: telaBarriers,
     repintar: pintarBarrier,
-    avaliar: T.avaliarBarrier,
+    avaliar: avaliarBarrier,
     registrar: registrarBarrier,
     tituloFim: 'Barrier no alvo!'
   });
@@ -139,14 +146,14 @@ export function telaAligns() {
     'align',
     '📐 O align',
     subCena('alinha e segue'),
-    T.ALIGNS,
+    ALIGNS,
     abrirAlign,
     valor => { alignSessao = valor; }
   );
 }
 
 function abrirAlign(id) {
-  abrirCenaLista(id, T.alignPorId, cena => { alignSessao = cena; }, pintarAlign, telaAligns);
+  abrirCenaLista(id, alignPorId, cena => { alignSessao = cena; }, pintarAlign, telaAligns);
 }
 
 export function pintarAlign() {
@@ -154,7 +161,7 @@ export function pintarAlign() {
     rota: 'align',
     aoLista: telaAligns,
     repintar: pintarAlign,
-    avaliar: T.avaliarAlign,
+    avaliar: avaliarAlign,
     registrar: registrarAlign,
     tituloFim: 'Align no alvo!'
   });
@@ -165,14 +172,14 @@ export function telaWitnesses() {
     'witness',
     '👁️ O witness',
     subCena('viu e segue'),
-    T.WITNESSES,
+    WITNESSES,
     abrirWitness,
     valor => { witnessSessao = valor; }
   );
 }
 
 function abrirWitness(id) {
-  abrirCenaLista(id, T.witnessPorId, cena => { witnessSessao = cena; }, pintarWitness, telaWitnesses);
+  abrirCenaLista(id, witnessPorId, cena => { witnessSessao = cena; }, pintarWitness, telaWitnesses);
 }
 
 export function pintarWitness() {
@@ -180,7 +187,7 @@ export function pintarWitness() {
     rota: 'witness',
     aoLista: telaWitnesses,
     repintar: pintarWitness,
-    avaliar: T.avaliarWitness,
+    avaliar: avaliarWitness,
     registrar: registrarWitness,
     tituloFim: 'Witness no alvo!'
   });
@@ -191,14 +198,14 @@ export function telaVoters() {
     'voter',
     '🗳️ O voter',
     subCena('vota e segue'),
-    T.VOTERS,
+    VOTERS,
     abrirVoter,
     valor => { voterSessao = valor; }
   );
 }
 
 function abrirVoter(id) {
-  abrirCenaLista(id, T.voterPorId, cena => { voterSessao = cena; }, pintarVoter, telaVoters);
+  abrirCenaLista(id, voterPorId, cena => { voterSessao = cena; }, pintarVoter, telaVoters);
 }
 
 export function pintarVoter() {
@@ -206,7 +213,7 @@ export function pintarVoter() {
     rota: 'voter',
     aoLista: telaVoters,
     repintar: pintarVoter,
-    avaliar: T.avaliarVoter,
+    avaliar: avaliarVoter,
     registrar: registrarVoter,
     tituloFim: 'Voter no alvo!'
   });
@@ -217,14 +224,14 @@ export function telaLearners() {
     'learner',
     '🎓 O learner',
     subCena('ouve e segue'),
-    T.LEARNERS,
+    LEARNERS,
     abrirLearner,
     valor => { learnerSessao = valor; }
   );
 }
 
 function abrirLearner(id) {
-  abrirCenaLista(id, T.learnerPorId, cena => { learnerSessao = cena; }, pintarLearner, telaLearners);
+  abrirCenaLista(id, learnerPorId, cena => { learnerSessao = cena; }, pintarLearner, telaLearners);
 }
 
 export function pintarLearner() {
@@ -232,7 +239,7 @@ export function pintarLearner() {
     rota: 'learner',
     aoLista: telaLearners,
     repintar: pintarLearner,
-    avaliar: T.avaliarLearner,
+    avaliar: avaliarLearner,
     registrar: registrarLearner,
     tituloFim: 'Learner no alvo!'
   });
@@ -243,14 +250,14 @@ export function telaChecksums() {
     'checksum',
     '🧾 O checksum',
     subCena('confere e segue'),
-    T.CHECKSUMS,
+    CHECKSUMS,
     abrirChecksum,
     valor => { checksumSessao = valor; }
   );
 }
 
 function abrirChecksum(id) {
-  abrirCenaLista(id, T.checksumPorId, cena => { checksumSessao = cena; }, pintarChecksum, telaChecksums);
+  abrirCenaLista(id, checksumPorId, cena => { checksumSessao = cena; }, pintarChecksum, telaChecksums);
 }
 
 export function pintarChecksum() {
@@ -258,7 +265,7 @@ export function pintarChecksum() {
     rota: 'checksum',
     aoLista: telaChecksums,
     repintar: pintarChecksum,
-    avaliar: T.avaliarChecksum,
+    avaliar: avaliarChecksum,
     registrar: registrarChecksum,
     tituloFim: 'Checksum no alvo!'
   });
@@ -269,14 +276,14 @@ export function telaBulkheads() {
     'bulkhead',
     '🛡️ O bulkhead',
     subCena('isola e segue'),
-    T.BULKHEADS,
+    BULKHEADS,
     abrirBulkhead,
     valor => { bulkheadSessao = valor; }
   );
 }
 
 function abrirBulkhead(id) {
-  abrirCenaLista(id, T.bulkheadPorId, cena => { bulkheadSessao = cena; }, pintarBulkhead, telaBulkheads);
+  abrirCenaLista(id, bulkheadPorId, cena => { bulkheadSessao = cena; }, pintarBulkhead, telaBulkheads);
 }
 
 export function pintarBulkhead() {
@@ -284,7 +291,7 @@ export function pintarBulkhead() {
     rota: 'bulkhead',
     aoLista: telaBulkheads,
     repintar: pintarBulkhead,
-    avaliar: T.avaliarBulkhead,
+    avaliar: avaliarBulkhead,
     registrar: registrarBulkhead,
     tituloFim: 'Bulkhead no alvo!'
   });
@@ -295,14 +302,14 @@ export function telaFallbacks() {
     'fallback',
     '🛟 O fallback',
     subCena('entra e segue'),
-    T.FALLBACKS,
+    FALLBACKS,
     abrirFallback,
     valor => { fallbackSessao = valor; }
   );
 }
 
 function abrirFallback(id) {
-  abrirCenaLista(id, T.fallbackPorId, cena => { fallbackSessao = cena; }, pintarFallback, telaFallbacks);
+  abrirCenaLista(id, fallbackPorId, cena => { fallbackSessao = cena; }, pintarFallback, telaFallbacks);
 }
 
 export function pintarFallback() {
@@ -310,7 +317,7 @@ export function pintarFallback() {
     rota: 'fallback',
     aoLista: telaFallbacks,
     repintar: pintarFallback,
-    avaliar: T.avaliarFallback,
+    avaliar: avaliarFallback,
     registrar: registrarFallback,
     tituloFim: 'Fallback no alvo!'
   });
@@ -321,14 +328,14 @@ export function telaTombstones() {
     'tombstone',
     '🪦 O tombstone',
     subCena('marca e segue'),
-    T.TOMBSTONES,
+    TOMBSTONES,
     abrirTombstone,
     valor => { tombstoneSessao = valor; }
   );
 }
 
 function abrirTombstone(id) {
-  abrirCenaLista(id, T.tombstonePorId, cena => { tombstoneSessao = cena; }, pintarTombstone, telaTombstones);
+  abrirCenaLista(id, tombstonePorId, cena => { tombstoneSessao = cena; }, pintarTombstone, telaTombstones);
 }
 
 export function pintarTombstone() {
@@ -336,7 +343,7 @@ export function pintarTombstone() {
     rota: 'tombstone',
     aoLista: telaTombstones,
     repintar: pintarTombstone,
-    avaliar: T.avaliarTombstone,
+    avaliar: avaliarTombstone,
     registrar: registrarTombstone,
     tituloFim: 'Tombstone no alvo!'
   });
@@ -347,14 +354,14 @@ export function telaPurges() {
     'purge',
     '🗑️ O purge',
     subCena('tira e segue'),
-    T.PURGES,
+    PURGES,
     abrirPurge,
     valor => { purgeSessao = valor; }
   );
 }
 
 function abrirPurge(id) {
-  abrirCenaLista(id, T.purgePorId, cena => { purgeSessao = cena; }, pintarPurge, telaPurges);
+  abrirCenaLista(id, purgePorId, cena => { purgeSessao = cena; }, pintarPurge, telaPurges);
 }
 
 export function pintarPurge() {
@@ -362,7 +369,7 @@ export function pintarPurge() {
     rota: 'purge',
     aoLista: telaPurges,
     repintar: pintarPurge,
-    avaliar: T.avaliarPurge,
+    avaliar: avaliarPurge,
     registrar: registrarPurge,
     tituloFim: 'Purge no alvo!'
   });
@@ -373,14 +380,14 @@ export function telaReclaims() {
     'reclaim',
     '♻️ O reclaim',
     subCena('volta e segue'),
-    T.RECLAIMS,
+    RECLAIMS,
     abrirReclaim,
     valor => { reclaimSessao = valor; }
   );
 }
 
 function abrirReclaim(id) {
-  abrirCenaLista(id, T.reclaimPorId, cena => { reclaimSessao = cena; }, pintarReclaim, telaReclaims);
+  abrirCenaLista(id, reclaimPorId, cena => { reclaimSessao = cena; }, pintarReclaim, telaReclaims);
 }
 
 export function pintarReclaim() {
@@ -388,7 +395,7 @@ export function pintarReclaim() {
     rota: 'reclaim',
     aoLista: telaReclaims,
     repintar: pintarReclaim,
-    avaliar: T.avaliarReclaim,
+    avaliar: avaliarReclaim,
     registrar: registrarReclaim,
     tituloFim: 'Reclaim no alvo!'
   });
@@ -399,14 +406,14 @@ export function telaJournals() {
     'journal',
     '📓 O journal',
     subCena('anota e segue'),
-    T.JOURNALS,
+    JOURNALS,
     abrirJournal,
     valor => { journalSessao = valor; }
   );
 }
 
 function abrirJournal(id) {
-  abrirCenaLista(id, T.journalPorId, cena => { journalSessao = cena; }, pintarJournal, telaJournals);
+  abrirCenaLista(id, journalPorId, cena => { journalSessao = cena; }, pintarJournal, telaJournals);
 }
 
 export function pintarJournal() {
@@ -414,7 +421,7 @@ export function pintarJournal() {
     rota: 'journal',
     aoLista: telaJournals,
     repintar: pintarJournal,
-    avaliar: T.avaliarJournal,
+    avaliar: avaliarJournal,
     registrar: registrarJournal,
     tituloFim: 'Journal no alvo!'
   });
@@ -425,14 +432,14 @@ export function telaSegments() {
     'segment',
     '🗂️ O segment',
     subCena('fecha e segue'),
-    T.SEGMENTS,
+    SEGMENTS,
     abrirSegment,
     valor => { segmentSessao = valor; }
   );
 }
 
 function abrirSegment(id) {
-  abrirCenaLista(id, T.segmentPorId, cena => { segmentSessao = cena; }, pintarSegment, telaSegments);
+  abrirCenaLista(id, segmentPorId, cena => { segmentSessao = cena; }, pintarSegment, telaSegments);
 }
 
 export function pintarSegment() {
@@ -440,7 +447,7 @@ export function pintarSegment() {
     rota: 'segment',
     aoLista: telaSegments,
     repintar: pintarSegment,
-    avaliar: T.avaliarSegment,
+    avaliar: avaliarSegment,
     registrar: registrarSegment,
     tituloFim: 'Segment no alvo!'
   });
@@ -451,14 +458,14 @@ export function telaSpills() {
     'spill',
     '💧 O spill',
     subCena('solta e segue'),
-    T.SPILLS,
+    SPILLS,
     abrirSpill,
     valor => { spillSessao = valor; }
   );
 }
 
 function abrirSpill(id) {
-  abrirCenaLista(id, T.spillPorId, cena => { spillSessao = cena; }, pintarSpill, telaSpills);
+  abrirCenaLista(id, spillPorId, cena => { spillSessao = cena; }, pintarSpill, telaSpills);
 }
 
 export function pintarSpill() {
@@ -466,7 +473,7 @@ export function pintarSpill() {
     rota: 'spill',
     aoLista: telaSpills,
     repintar: pintarSpill,
-    avaliar: T.avaliarSpill,
+    avaliar: avaliarSpill,
     registrar: registrarSpill,
     tituloFim: 'Spill no alvo!'
   });
@@ -477,14 +484,14 @@ export function telaStripes() {
     'stripe',
     '🧵 O stripe',
     subCena('espalha e segue'),
-    T.STRIPES,
+    STRIPES,
     abrirStripe,
     valor => { stripeSessao = valor; }
   );
 }
 
 function abrirStripe(id) {
-  abrirCenaLista(id, T.stripePorId, cena => { stripeSessao = cena; }, pintarStripe, telaStripes);
+  abrirCenaLista(id, stripePorId, cena => { stripeSessao = cena; }, pintarStripe, telaStripes);
 }
 
 export function pintarStripe() {
@@ -492,7 +499,7 @@ export function pintarStripe() {
     rota: 'stripe',
     aoLista: telaStripes,
     repintar: pintarStripe,
-    avaliar: T.avaliarStripe,
+    avaliar: avaliarStripe,
     registrar: registrarStripe,
     tituloFim: 'Stripe no alvo!'
   });
@@ -503,14 +510,14 @@ export function telaParities() {
     'parity',
     '🔁 O parity',
     subCena('recupera e segue'),
-    T.PARITIES,
+    PARITIES,
     abrirParity,
     valor => { paritySessao = valor; }
   );
 }
 
 function abrirParity(id) {
-  abrirCenaLista(id, T.parityPorId, cena => { paritySessao = cena; }, pintarParity, telaParities);
+  abrirCenaLista(id, parityPorId, cena => { paritySessao = cena; }, pintarParity, telaParities);
 }
 
 export function pintarParity() {
@@ -518,7 +525,7 @@ export function pintarParity() {
     rota: 'parity',
     aoLista: telaParities,
     repintar: pintarParity,
-    avaliar: T.avaliarParity,
+    avaliar: avaliarParity,
     registrar: registrarParity,
     tituloFim: 'Parity no alvo!'
   });
@@ -529,14 +536,14 @@ export function telaRebuilds() {
     'rebuild',
     '🔨 O rebuild',
     subCena('refaz e segue'),
-    T.REBUILDS,
+    REBUILDS,
     abrirRebuild,
     valor => { rebuildSessao = valor; }
   );
 }
 
 function abrirRebuild(id) {
-  abrirCenaLista(id, T.rebuildPorId, cena => { rebuildSessao = cena; }, pintarRebuild, telaRebuilds);
+  abrirCenaLista(id, rebuildPorId, cena => { rebuildSessao = cena; }, pintarRebuild, telaRebuilds);
 }
 
 export function pintarRebuild() {
@@ -544,7 +551,7 @@ export function pintarRebuild() {
     rota: 'rebuild',
     aoLista: telaRebuilds,
     repintar: pintarRebuild,
-    avaliar: T.avaliarRebuild,
+    avaliar: avaliarRebuild,
     registrar: registrarRebuild,
     tituloFim: 'Rebuild no alvo!'
   });
@@ -555,14 +562,14 @@ export function telaEpochs() {
     'epoch',
     '🌅 O epoch',
     subCena('abre e segue'),
-    T.EPOCHS,
+    EPOCHS,
     abrirEpoch,
     valor => { epochSessao = valor; }
   );
 }
 
 function abrirEpoch(id) {
-  abrirCenaLista(id, T.epochPorId, cena => { epochSessao = cena; }, pintarEpoch, telaEpochs);
+  abrirCenaLista(id, epochPorId, cena => { epochSessao = cena; }, pintarEpoch, telaEpochs);
 }
 
 export function pintarEpoch() {
@@ -570,7 +577,7 @@ export function pintarEpoch() {
     rota: 'epoch',
     aoLista: telaEpochs,
     repintar: pintarEpoch,
-    avaliar: T.avaliarEpoch,
+    avaliar: avaliarEpoch,
     registrar: registrarEpoch,
     tituloFim: 'Epoch no alvo!'
   });
@@ -581,14 +588,14 @@ export function telaBallots() {
     'ballot',
     '🗳️ O ballot',
     subCena('conta e segue'),
-    T.BALLOTS,
+    BALLOTS,
     abrirBallot,
     valor => { ballotSessao = valor; }
   );
 }
 
 function abrirBallot(id) {
-  abrirCenaLista(id, T.ballotPorId, cena => { ballotSessao = cena; }, pintarBallot, telaBallots);
+  abrirCenaLista(id, ballotPorId, cena => { ballotSessao = cena; }, pintarBallot, telaBallots);
 }
 
 export function pintarBallot() {
@@ -596,7 +603,7 @@ export function pintarBallot() {
     rota: 'ballot',
     aoLista: telaBallots,
     repintar: pintarBallot,
-    avaliar: T.avaliarBallot,
+    avaliar: avaliarBallot,
     registrar: registrarBallot,
     tituloFim: 'Ballot no alvo!'
   });
@@ -607,14 +614,14 @@ export function telaFences() {
     'fence',
     '🪵 A fence',
     subCena('segura e segue'),
-    T.FENCES,
+    FENCES,
     abrirFence,
     valor => { fenceSessao = valor; }
   );
 }
 
 function abrirFence(id) {
-  abrirCenaLista(id, T.fencePorId, cena => { fenceSessao = cena; }, pintarFence, telaFences);
+  abrirCenaLista(id, fencePorId, cena => { fenceSessao = cena; }, pintarFence, telaFences);
 }
 
 export function pintarFence() {
@@ -622,7 +629,7 @@ export function pintarFence() {
     rota: 'fence',
     aoLista: telaFences,
     repintar: pintarFence,
-    avaliar: T.avaliarFence,
+    avaliar: avaliarFence,
     registrar: registrarFence,
     tituloFim: 'Fence no alvo!'
   });
@@ -652,3 +659,61 @@ export let rebuildSessao = null;
 export let epochSessao = null;
 export let ballotSessao = null;
 export let fenceSessao = null;
+
+export function telasDeShards() {
+  return {
+    shard: telaShards,
+    rebalance: telaRebalances,
+    split: telaSplits,
+    watermark: telaWatermarks,
+    barrier: telaBarriers,
+    align: telaAligns,
+    witness: telaWitnesses,
+    voter: telaVoters,
+    learner: telaLearners,
+    checksum: telaChecksums,
+    bulkhead: telaBulkheads,
+    fallback: telaFallbacks,
+    tombstone: telaTombstones,
+    purge: telaPurges,
+    reclaim: telaReclaims,
+    journal: telaJournals,
+    segment: telaSegments,
+    spill: telaSpills,
+    stripe: telaStripes,
+    parity: telaParities,
+    rebuild: telaRebuilds,
+    epoch: telaEpochs,
+    ballot: telaBallots,
+    fence: telaFences
+  };
+}
+
+export function rotasDeShards() {
+  return {
+    shard: () => (shardSessao && !shardSessao.concluido ? pintarShard() : telaShards()),
+    rebalance: () => (rebalanceSessao && !rebalanceSessao.concluido ? pintarRebalance() : telaRebalances()),
+    split: () => (splitSessao && !splitSessao.concluido ? pintarSplit() : telaSplits()),
+    watermark: () => (watermarkSessao && !watermarkSessao.concluido ? pintarWatermark() : telaWatermarks()),
+    barrier: () => (barrierSessao && !barrierSessao.concluido ? pintarBarrier() : telaBarriers()),
+    align: () => (alignSessao && !alignSessao.concluido ? pintarAlign() : telaAligns()),
+    witness: () => (witnessSessao && !witnessSessao.concluido ? pintarWitness() : telaWitnesses()),
+    voter: () => (voterSessao && !voterSessao.concluido ? pintarVoter() : telaVoters()),
+    learner: () => (learnerSessao && !learnerSessao.concluido ? pintarLearner() : telaLearners()),
+    checksum: () => (checksumSessao && !checksumSessao.concluido ? pintarChecksum() : telaChecksums()),
+    bulkhead: () => (bulkheadSessao && !bulkheadSessao.concluido ? pintarBulkhead() : telaBulkheads()),
+    fallback: () => (fallbackSessao && !fallbackSessao.concluido ? pintarFallback() : telaFallbacks()),
+    tombstone: () => (tombstoneSessao && !tombstoneSessao.concluido ? pintarTombstone() : telaTombstones()),
+    purge: () => (purgeSessao && !purgeSessao.concluido ? pintarPurge() : telaPurges()),
+    reclaim: () => (reclaimSessao && !reclaimSessao.concluido ? pintarReclaim() : telaReclaims()),
+    journal: () => (journalSessao && !journalSessao.concluido ? pintarJournal() : telaJournals()),
+    segment: () => (segmentSessao && !segmentSessao.concluido ? pintarSegment() : telaSegments()),
+    spill: () => (spillSessao && !spillSessao.concluido ? pintarSpill() : telaSpills()),
+    stripe: () => (stripeSessao && !stripeSessao.concluido ? pintarStripe() : telaStripes()),
+    parity: () => (paritySessao && !paritySessao.concluido ? pintarParity() : telaParities()),
+    rebuild: () => (rebuildSessao && !rebuildSessao.concluido ? pintarRebuild() : telaRebuilds()),
+    epoch: () => (epochSessao && !epochSessao.concluido ? pintarEpoch() : telaEpochs()),
+    ballot: () => (ballotSessao && !ballotSessao.concluido ? pintarBallot() : telaBallots()),
+    fence: () => (fenceSessao && !fenceSessao.concluido ? pintarFence() : telaFences())
+  };
+}
