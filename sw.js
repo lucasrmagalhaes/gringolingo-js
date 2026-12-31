@@ -1,6 +1,6 @@
 const VERSAO = 'gringolingo-v163';
 // Listas e marca são escritas por atualizar-sw.js. Não edite à mão.
-const CONTEUDO = 'fa1eb220a5';
+const CONTEUDO = '3ed7dda18d';
 const CACHE = `${VERSAO}-${CONTEUDO}`;
 
 // Guardado na instalação: tela inicial, lições, revisões e perfil.
@@ -273,6 +273,100 @@ self.addEventListener('activate', evento => {
   );
 });
 
+// Se alguém publica uma correção e esquece a marca, o sw.js não muda e o navegador não percebe nada.
+// Por isso o app também compara o que está guardado com o que está no ar. O que mudou fica separado,
+// completo, até a pessoa aceitar ou abrir o app de novo.
+const TROCA = `${CACHE}-troca`;
+const PRONTA = 'troca-pronta';
+let procurando = null;
+
+async function haTroca() {
+  return (await caches.has(TROCA)) && !!(await (await caches.open(TROCA)).match(PRONTA));
+}
+
+// Devolve a resposta nova, ou null se o arquivo é o mesmo ou saiu do ar.
+async function versaoDiferente(cache, pedido) {
+  const resposta = await fetch(buscar(pedido.url));
+  if (resposta.status === 404) return null;
+  if (resposta.status !== 200) throw new Error(`${pedido.url} respondeu ${resposta.status}`);
+  const nova = new Uint8Array(await resposta.clone().arrayBuffer());
+  const salva = new Uint8Array(await (await cache.match(pedido)).arrayBuffer());
+  return nova.length === salva.length && nova.every((b, i) => b === salva[i]) ? null : resposta;
+}
+
+// Arquivo que a correção criou: sem ele, o app trocado não abriria sem internet.
+async function trazerImportsNovos(cache, mudaram) {
+  const vistos = new Set(mudaram.map(([p]) => p.url));
+  for (const [pedido, resposta] of mudaram) {
+    if (!pedido.url.endsWith('.js')) continue;
+    const texto = await resposta.clone().text();
+    for (const m of texto.matchAll(/^(?:import|export)\s(?:[^;'"]*\sfrom\s+)?'(\.\/[^']+)'/gm)) {
+      const url = new URL(m[1], pedido.url).href;
+      if (vistos.has(url) || await cache.match(url)) continue;
+      vistos.add(url);
+      const nova = await fetch(buscar(url));
+      if (nova.status !== 200) throw new Error(`${url} respondeu ${nova.status}`);
+      mudaram.push([new Request(url), nova]);
+    }
+  }
+}
+
+async function procurarTroca() {
+  const cache = await caches.open(CACHE);
+  const fila = [...await cache.keys()];
+  const mudaram = [];
+  const proximo = async () => {
+    for (let p = fila.shift(); p; p = fila.shift()) {
+      const nova = await versaoDiferente(cache, p);
+      if (nova) mudaram.push([p, nova]);
+    }
+  };
+  await Promise.all([proximo(), proximo(), proximo(), proximo()]);
+  await trazerImportsNovos(cache, mudaram);
+  await caches.delete(TROCA);
+  if (!mudaram.length) return false;
+  const troca = await caches.open(TROCA);
+  for (const [pedido, nova] of mudaram) await troca.put(pedido, nova);
+  await troca.put(PRONTA, new Response('ok'));
+  return true;
+}
+
+// Se parar no meio, a troca continua pronta e é refeita na próxima abertura.
+async function trocar() {
+  if (!(await haTroca())) return;
+  const cache = await caches.open(CACHE);
+  const troca = await caches.open(TROCA);
+  const pronta = new URL(PRONTA, self.location).href;
+  for (const pedido of await troca.keys()) {
+    if (pedido.url !== pronta) await cache.put(pedido, await troca.match(pedido));
+  }
+  await caches.delete(TROCA);
+}
+
+async function trocarSeNinguemUsa(evento) {
+  if (!(await haTroca())) return;
+  const abertas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  if (abertas.every(c => c.id === evento.resultingClientId)) await trocar();
+}
+
+async function responderTroca(procurar, responder) {
+  try {
+    if (procurar) {
+      procurando ??= procurarTroca().finally(() => { procurando = null; });
+      await procurando;
+    }
+    responder({ troca: await haTroca() });
+  } catch {
+    responder({ troca: await haTroca(), falhou: true });
+  }
+}
+
+async function trocarEAvisar() {
+  await procurando?.catch(() => {});
+  await trocar();
+  for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage('trocada');
+}
+
 function ehDaNuvem(url) {
   return url.hostname.endsWith('.supabase.co') || url.hostname.endsWith('.supabase.in');
 }
@@ -291,6 +385,7 @@ function ehAPaginaDoApp(url) {
 async function navegar(evento) {
   const cache = await caches.open(CACHE);
   if (ehAPaginaDoApp(new URL(evento.request.url))) {
+    await trocarSeNinguemUsa(evento).catch(() => {});
     const salva = await cache.match('./index.html');
     if (salva) return salva;
   }
@@ -354,6 +449,11 @@ async function prepararOffline(baixar, responder) {
 
 self.addEventListener('message', evento => {
   if (evento.data === 'atualizar') self.skipWaiting();
+  if (evento.data === 'trocar') evento.waitUntil(trocarEAvisar());
+  if (evento.data === 'ha-troca' || evento.data === 'procurar-troca') {
+    const porta = evento.ports[0];
+    if (porta) evento.waitUntil(responderTroca(evento.data === 'procurar-troca', m => porta.postMessage(m)));
+  }
   if (evento.data === 'quanto-falta' || evento.data === 'baixar-tudo') {
     const porta = evento.ports[0];
     if (porta) evento.waitUntil(prepararOffline(evento.data === 'baixar-tudo', m => porta.postMessage(m)));

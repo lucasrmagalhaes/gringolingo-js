@@ -5,7 +5,7 @@ import { metricasLigadas, definirMetricas } from './metricas.js';
 import { noAppAndroid } from './android.js';
 import { h } from './util.js';
 import { logSalvo, limparLog } from './erros.js';
-import { app, limparTela, registrarRota, voltarTela, focarTela, definirTelaAtiva } from './nucleo.js';
+import { app, limparTela, registrarRota, voltarTela, focarTela, definirTelaAtiva, telaAtiva } from './nucleo.js';
 import { telaPerfil } from './telas-perfil.js';
 
 export function cartaoSobre() {
@@ -164,8 +164,29 @@ export function telaNovidades() {
   focarTela();
 }
 
+// Fora destas telas pode haver um exercício no meio: o aviso e a recarga esperam.
+const TELAS_SEM_EXERCICIO = new Set(['inicial', 'conversa', 'perfil', 'painel', 'dicionario', 'vocabulario', 'novidades', 'privacidade', 'debug']);
+
+function acompanharTela(fazer) {
+  fazer();
+  new MutationObserver(fazer).observe(app, { childList: true });
+}
+
+let recargaPedida = false;
+
+function recarregarSemInterromper() {
+  if (recargaPedida) return;
+  recargaPedida = true;
+  let foi = false;
+  acompanharTela(() => {
+    if (foi || !TELAS_SEM_EXERCICIO.has(telaAtiva)) return;
+    foi = true;
+    location.reload();
+  });
+}
+
 function avisarAtualizacao(registro) {
-  if (document.querySelector('.aviso-versao')) return;
+  if (document.querySelector('.aviso-versao:not(.aviso-metricas)')) return;
   const btn = h('button', {
     class: 'aviso-versao',
     type: 'button',
@@ -173,24 +194,39 @@ function avisarAtualizacao(registro) {
       btn.disabled = true;
       btn.textContent = 'Atualizando…';
       if (registro.waiting) registro.waiting.postMessage('atualizar');
-      else location.reload();
+      else if (!perguntarAoSw('trocar', () => {})) location.reload();
     }
   }, '✨ Nova versão disponível. Tocar para atualizar');
   document.body.append(btn);
+  acompanharTela(() => { btn.hidden = !TELAS_SEM_EXERCICIO.has(telaAtiva); });
+}
+
+const CHAVE_CONFERIDA = 'gringolingo:versao-conferida';
+const ENTRE_CONFERENCIAS = 12 * 60 * 60 * 1000;
+
+// O navegador só olha o sw.js. Duas vezes por dia, o app confere também os arquivos guardados.
+function conferirArquivos(registro) {
+  if (registro.installing || registro.waiting || navigator.onLine === false) return;
+  const passou = Date.now() - Number(localStorage.getItem(CHAVE_CONFERIDA) || 0);
+  const procurar = passou < 0 || passou >= ENTRE_CONFERENCIAS;
+  perguntarAoSw(procurar ? 'procurar-troca' : 'ha-troca', r => {
+    if (r.troca) avisarAtualizacao(registro);
+    if (!procurar || r.falhou) return;
+    try {
+      localStorage.setItem(CHAVE_CONFERIDA, String(Date.now()));
+    } catch {}
+  });
 }
 
 export function registrarServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
-  let recarregou = false;
   let tinhaControlador = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!tinhaControlador) {
-      tinhaControlador = true;
-      return;
-    }
-    if (recarregou) return;
-    recarregou = true;
-    location.reload();
+    if (tinhaControlador) recarregarSemInterromper();
+    tinhaControlador = true;
+  });
+  navigator.serviceWorker.addEventListener('message', evento => {
+    if (evento.data === 'trocada') recarregarSemInterromper();
   });
   navigator.serviceWorker.register('./sw.js').then(registro => {
     if (registro.waiting && navigator.serviceWorker.controller) avisarAtualizacao(registro);
@@ -200,6 +236,13 @@ export function registrarServiceWorker() {
       novo.addEventListener('statechange', () => {
         if (novo.state === 'installed' && navigator.serviceWorker.controller) avisarAtualizacao(registro);
       });
+    });
+    // Espera a abertura terminar, para não disputar a rede com ela.
+    setTimeout(() => conferirArquivos(registro), 4000);
+    // No celular o app fica dias aberto em segundo plano, sem carregar a página de novo.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      registro.update().then(() => conferirArquivos(registro)).catch(() => {});
     });
   }).catch(() => {});
 }

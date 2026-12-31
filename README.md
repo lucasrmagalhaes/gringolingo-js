@@ -830,7 +830,7 @@ redesenha esse nó. O helper `h()`. 30 linhas em `js/util.js`. Faz as vezes de J
 | `js/erros.js` | Log em anel dos últimos 30 erros no `localStorage`, alimentado por `error` e `unhandledrejection`, exposto em `?debug`. |
 | `js/util.js` | `h()`, embaralhar, amostra, aleatório. É só isso. |
 | `js/config.js` | URL e anon key do projeto Supabase. |
-| `sw.js` | Service worker: precache versionado, network-first na navegação, stale-while-revalidate nos assets. |
+| `sw.js` | Service worker: guarda cada versão inteira, abre dela e troca quando há versão nova. |
 | `servidor.js` | Servidor estático mínimo em Node, só para desenvolvimento. |
 | `tests/` | A suíte do `node --test`, sem dependências. |
 | `docs/supabase.sql` | O schema do backend versionado: tabela, RLS, trigger de carimbo e a RPC de exclusão de conta. |
@@ -865,12 +865,16 @@ Os deslizes do tutor (contagem por palavra e por padrão de erro) mesclam pelo m
 espírito das estatísticas. Backup antigo, sem esses campos, abre normal: as listas nascem vazias. O
 formato da nuvem está na versão 3; um app antigo não sobrescreve esse payload.
 
-**Service worker versionado à mão.** A constante `VERSAO` no topo do `sw.js` nomeia o cache; o `activate`
+**Service worker versionado.** A constante `VERSAO` no topo do `sw.js` nomeia o cache; o `activate`
 apaga os anteriores. Junto dela vai `CONTEUDO`, uma marca do conteúdo dos arquivos. Mudou qualquer arquivo
 do app, rode `node atualizar-sw.js`: ele refaz a marca, as listas do `sw.js` e os `modulepreload` do
 `index.html`. Se alguém esquecer, `tests/carregamento.test.js` falha. O que está no cache não muda até a
 próxima versão, então nunca se juntam arquivos velhos e novos. Quem está com o app aberto vê o aviso de
 atualização e resolve com um toque, e o que a pessoa já tinha baixado é baixado de novo na versão nova.
+
+Se a marca for esquecida numa publicação, a correção ainda chega: duas vezes por dia o app compara os arquivos
+guardados com os do ar. O que mudou fica separado no cache `-troca`, e o mesmo aviso aparece. A troca vale no
+toque ou quando a pessoa fecha e abre o app. O aviso e a recarga esperam sair do exercício.
 Requisições para o Supabase nunca passam pelo service worker.
 
 Se mesmo assim o app não abrir por causa de arquivo velho no aparelho, o `js/resgate.js` busca a versão nova
@@ -1061,6 +1065,7 @@ O que a suíte cobre:
   palavras de cada caixa de Leitner.
 - **`tests/carregamento.test.js`**: a abertura sem treinos e com menos de 800 KB, uma parte para cada treino e
   o `sw.js` em dia com os arquivos.
+- **`tests/versao-nova.test.js`**: o `sw.js` percebe arquivo novo no ar mesmo sem marca nova e troca tudo de uma vez.
 - **`tests/trilhas.test.js`**: cada treino numa trilha só, sem perder nenhum, e os três minutos sem misturar.
 - **`tests/fonte-app.js`**: junta o código do `js/app.js` e dos módulos de tela na ordem de
   `tests/ordem-app.json`, para os testes que conferem o texto do código. Marca que não existe dá erro.
@@ -1078,7 +1083,7 @@ Android/Chrome mostra o convite sozinho; no iPhone é pelo menu Compartilhar do 
 ícone próprio, abre em tela cheia e funciona offline. As lições ficam em cache e o progresso sobe
 para a nuvem quando a rede volta.
 
-> Ao publicar uma versão nova, incremente `VERSAO` no topo do `sw.js`. Quem já tem o app aberto vê o
+> Ao publicar uma versão nova, rode `node atualizar-sw.js`. Quem já tem o app aberto vê o
 > aviso “✨ Nova versão disponível” e atualiza com um toque.
 
 ---
