@@ -52,6 +52,9 @@ describe('sistema visual 3.15', () => {
     assert.match(emoji, /height: 44px/);
     const foco = css.slice(css.indexOf('\n:focus-visible {'), css.indexOf('}', css.indexOf('\n:focus-visible {')));
     assert.match(foco, /outline: 3px solid var\(--foco\)/);
+    // Só o foco que o app põe no título, sem teclado, pode ficar sem anel.
+    const semAnel = [...css.matchAll(/([^{}]+)\{[^}]*outline: none/g)].map(m => m[1].replace(/\/\*[^]*?\*\//g, '').trim());
+    assert.deepEqual(semAnel, ['[tabindex="-1"]:focus:not(:focus-visible),\n[tabindex="-1"][data-sem-anel]:focus']);
     const progresso = css.slice(css.indexOf('\n.progresso {'), css.indexOf('}', css.indexOf('\n.progresso {')));
     assert.match(progresso, /height: 16px/);
     const card = css.slice(css.indexOf('\n.card {'), css.indexOf('}', css.indexOf('\n.card {')));

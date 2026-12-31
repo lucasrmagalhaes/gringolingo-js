@@ -1636,7 +1636,6 @@ button.conta-entrar {
   font-size: 18px;
   font-family: inherit;
   font-weight: 800;
-  outline: none;
   background: var(--superficie);
   color: var(--texto);
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -2790,9 +2789,8 @@ input.busca-dic::-webkit-search-cancel-button {
   outline-offset: 3px;
 }
 
-.entrada:focus,
-.entrada:focus-visible {
-  outline: none;
+/* O brilho azul sozinho tinha 2,4:1 de contraste: o anel do :focus-visible fica junto. */
+.entrada:focus {
   border-color: var(--azul);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--azul) 16%, transparent);
 }
@@ -4094,8 +4092,9 @@ button.caixa-treinavel:hover {
 }
 
 /* Foco programático das trocas de tela (focarTela): anunciado pelo leitor de
-   tela, sem desenhar anel em quem navega por toque/mouse. */
-[tabindex="-1"]:focus {
+   tela, sem desenhar anel em quem navega por toque/mouse. No teclado, o anel aparece. */
+[tabindex="-1"]:focus:not(:focus-visible),
+[tabindex="-1"][data-sem-anel]:focus {
   outline: none;
 }
 

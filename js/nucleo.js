@@ -326,6 +326,8 @@ export function focarTela() {
   const alvo = app.querySelector('[data-foco]') || app.querySelector('h1, .enunciado, .logo, .nivel-titulo');
   if (!alvo) return;
   alvo.setAttribute('tabindex', '-1');
+  // Na abertura ninguém tocou em nada ainda, e o navegador mostraria o anel à toa.
+  alvo.toggleAttribute('data-sem-anel', navigator.userActivation?.hasBeenActive === false);
   alvo.focus({ preventScroll: true });
 }
 
