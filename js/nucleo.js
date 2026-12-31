@@ -39,21 +39,22 @@ function fecharAvisoDeParte() {
   document.getElementById('aviso-parte')?.remove();
 }
 
-function avisarParte(texto, recarregar) {
+function avisarParte(texto, { tentar = null, recarregar = false } = {}) {
   fecharAvisoDeParte();
   document.body.append(h('div', { id: 'aviso-parte', class: 'aviso-parte', role: 'status' },
     h('p', {}, texto),
+    tentar ? h('button', { class: 'btn btn-azul btn-compacto', type: 'button', onclick: tentar }, 'TENTAR DE NOVO') : '',
     recarregar ? h('button', { class: 'btn btn-branco btn-compacto', type: 'button', onclick: () => location.reload() }, 'RECARREGAR') : '',
     h('button', { class: 'btn btn-branco btn-compacto', type: 'button', onclick: fecharAvisoDeParte }, 'FECHAR')
   ));
 }
 
-function avisarParteAusente(erro) {
+function avisarParteAusente(erro, tentar) {
   registrar(erro, 'parte');
   if (navigator.onLine === false) {
-    avisarParte('Esta parte ainda não está neste aparelho. Conecte à internet para abrir pela primeira vez.', false);
+    avisarParte('Esta parte ainda não está neste aparelho. Conecte à internet para abrir pela primeira vez.', { tentar });
   } else {
-    avisarParte('Não consegui baixar esta parte. Confira a internet e tente de novo.', true);
+    avisarParte('Não consegui baixar esta parte. Confira a internet e tente de novo.', { tentar, recarregar: true });
   }
 }
 
@@ -64,13 +65,13 @@ export async function abrirDepois(buscar, args = []) {
   const aindaVale = () => meu === pedidoDeTela && daqui === telaAtiva;
   fecharAvisoDeParte();
   const espera = setTimeout(() => {
-    if (aindaVale()) avisarParte('Abrindo…', false);
+    if (aindaVale()) avisarParte('Abrindo…');
   }, 400);
   let tela = null;
   try {
     tela = await buscar();
   } catch (erro) {
-    if (aindaVale()) avisarParteAusente(erro);
+    if (aindaVale()) avisarParteAusente(erro, () => abrirDepois(buscar, args));
     return;
   } finally {
     clearTimeout(espera);

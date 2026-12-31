@@ -31,12 +31,28 @@ export function aleatorio(arr) {
 
 // O Chrome guarda a falha de um import() e não tenta de novo até a página recarregar.
 // Por isso o arquivo é conferido antes: sem internet, a falha acontece aqui e a próxima tentativa vale.
+const conferidos = new Set();
+
+// O arquivo e tudo o que ele importa: se só um deles faltar, o navegador guarda a falha do mesmo jeito.
+// O que já veio na abertura fica de fora.
+async function conferir(endereco, vistos) {
+  if (vistos.has(endereco)) return;
+  vistos.add(endereco);
+  if (conferidos.has(endereco)) return;
+  const resposta = await fetch(endereco);
+  if (!resposta.ok) throw new Error(`${endereco} respondeu ${resposta.status}`);
+  await Promise.all(importsFixos(await resposta.text()).map(nome => conferir(new URL(nome, endereco).href, vistos)));
+  conferidos.add(endereco);
+}
+
+export function importsFixos(texto) {
+  return [...texto.matchAll(/^(?:import|export)\s(?:[^;'"]*\sfrom\s+)?'(\.\/[^']+)'/gm)].map(m => m[1]);
+}
+
 export async function importar(caminho) {
   const endereco = new URL(caminho, import.meta.url);
   if (endereco.protocol.startsWith('http')) {
-    const resposta = await fetch(endereco);
-    if (!resposta.ok) throw new Error(`${caminho} respondeu ${resposta.status}`);
-    await resposta.arrayBuffer();
+    await conferir(endereco.href, new Set(Array.from(document.querySelectorAll('link[rel="modulepreload"]'), l => l.href)));
   }
   return import(endereco);
 }

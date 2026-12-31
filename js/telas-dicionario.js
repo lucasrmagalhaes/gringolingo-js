@@ -152,6 +152,7 @@ export function telaDicionario() {
   }, 'Limpar');
   const lista = h('div', { class: 'dic-lista', role: 'list' });
   const contador = h('div', { class: 'dic-contador', role: 'status', 'aria-live': 'polite' });
+  const aviso = h('div', { role: 'status' });
   const filtros = ['todas', 'curso', 'aprendidas', 'revisar'];
   const nomes = { todas: 'Todas', curso: 'Do curso', aprendidas: 'Aprendidas', revisar: 'Revisar' };
   let filtro = 'todas';
@@ -218,22 +219,34 @@ export function telaDicionario() {
     ),
     chips,
     contador,
+    aviso,
     lista
   );
-  if (!bancoCarregado()) {
+  function carregar() {
+    aviso.replaceChildren();
     contador.classList.add('estado-carregando');
     contador.replaceChildren(
       h('span', { class: 'carregando-anel', 'aria-hidden': 'true' }),
       h('span', {}, 'Carregando o banco de palavras…')
     );
-    lista.append(...Array.from({ length: 6 }, () => esqueleto()));
+    lista.replaceChildren(...Array.from({ length: 6 }, () => esqueleto()));
     carregarBanco().then(() => {
-      if (telaAtiva === 'dicionario') desenhar();
+      if (telaAtiva !== 'dicionario') return;
+      desenhar();
+      if (!bancoCarregado()) aviso.replaceChildren(avisoSemBanco(carregar));
     });
-  } else {
-    desenhar();
   }
+  if (bancoCarregado()) desenhar();
+  else carregar();
   busca.focus({ preventScroll: true });
+}
+
+function avisoSemBanco(tentar) {
+  return h('div', { class: 'card' },
+    h('div', { class: 'nivel-titulo' }, '📡 O banco de palavras não carregou'),
+    h('div', { class: 'revisao-sub' }, 'Por enquanto, a busca mostra só as palavras do curso. Confira a internet e tente de novo.'),
+    h('div', { class: 'vocab-botoes' }, h('button', { class: 'btn btn-azul', type: 'button', onclick: tentar }, 'TENTAR DE NOVO'))
+  );
 }
 
 function esqueleto() {

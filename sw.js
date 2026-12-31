@@ -1,6 +1,6 @@
 const VERSAO = 'gringolingo-v163';
 // Listas e marca são escritas por atualizar-sw.js. Não edite à mão.
-const CONTEUDO = '3ab19819e5';
+const CONTEUDO = 'fa1eb220a5';
 const CACHE = `${VERSAO}-${CONTEUDO}`;
 
 // Guardado na instalação: tela inicial, lições, revisões e perfil.
